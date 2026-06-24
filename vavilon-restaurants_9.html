@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.workers.dev; form-action 'self' mailto: https://t.me; frame-ancestors 'none'; frame-src 'none'; object-src 'none'; base-uri 'self';">
+<title>Vavilon — More reservations for your restaurant in 14 days</title>
+<meta name="description" content="We build your restaurant's landing page and run Google & Meta ads. Live in 14 days, €1,490 fixed. If 60 days pass without a qualified booking, we keep working for free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* The world of a restaurant table: awning, ticket paper, ink, rush stamp, mustard */
+    --green: #16382B;
+    --green-2: #1D4837;
+    --green-line: rgba(251,248,241,0.16);
+    --green-text: #CFE0D2;
+    --paper: #FBF8F1;
+    --panel: #F2EBDC;
+    --card: #FFFEF9;
+    --ink: #1F1B16;
+    --ink-soft: #5B5347;
+    --ink-faint: #8C8273;
+    --rule: rgba(31,27,22,0.16);
+    --rule-strong: rgba(31,27,22,0.55);
+    --red: #C03B22;
+    --mustard: #E2A93B;
+
+    --disp: 'Young Serif', Georgia, serif;
+    --body: 'Instrument Sans', -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --hand: 'Caveat', cursive;
+
+    --w: 1140px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--mustard); color: var(--ink); }
+
+  img, svg { display: block; }
+  a { color: inherit; }
+
+  /* ---------- designer cursor ---------- */
+  @media (hover: hover) and (pointer: fine) {
+    body.cursor-on { cursor: none; }
+    body.cursor-on a, body.cursor-on button, body.cursor-on summary,
+    body.cursor-on input, body.cursor-on label, body.cursor-on .btn { cursor: none; }
+
+    .cur-dot, .cur-ring {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      pointer-events: none; border-radius: 50%;
+      mix-blend-mode: normal;
+      will-change: transform;
+    }
+    .cur-dot {
+      width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+      background: var(--red);
+      transition: width 0.18s ease, height 0.18s ease, background 0.18s ease, margin 0.18s ease;
+    }
+    .cur-ring {
+      width: 30px; height: 30px; margin: -15px 0 0 -15px;
+      border: 1.5px solid var(--ink);
+      transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease, margin 0.22s ease;
+    }
+    /* on dark green sections the ring should be light */
+    body.cur-light .cur-ring { border-color: var(--paper); }
+    body.cur-light .cur-dot { background: var(--mustard); }
+    /* hover state over interactives: ring fills mustard, dot hides */
+    body.cur-hot .cur-ring {
+      width: 46px; height: 46px; margin: -23px 0 0 -23px;
+      background: var(--mustard); border-color: var(--ink);
+    }
+    body.cur-hot .cur-dot { width: 0; height: 0; margin: 0; }
+  }
+
+  /* ---------- logo mark ---------- */
+  .logo-img { height: 30px; width: auto; }
+  footer .logo-img { height: 26px; }
+
+  .wrap { max-width: var(--w); margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- type ---------- */
+  h1, h2, .disp { font-family: var(--disp); font-weight: 400; letter-spacing: -0.005em; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--rule-strong); }
+  .hand { font-family: var(--hand); font-weight: 600; }
+
+  /* ---------- buttons: printed & stamped, hard offset shadow ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--body); font-weight: 600; font-size: 15.5px;
+    padding: 15px 26px; border-radius: 4px;
+    text-decoration: none; cursor: pointer; border: 1.5px solid var(--ink);
+    transition: transform 0.13s ease, box-shadow 0.13s ease;
+    white-space: nowrap;
+  }
+  .btn .arr { transition: transform 0.13s ease; }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  .btn-green { background: var(--green); color: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+  .btn-green:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn-green:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+
+  .btn-paper { background: var(--paper); color: var(--ink); border-color: var(--paper); box-shadow: 3px 3px 0 rgba(0,0,0,0.45); }
+  .btn-paper:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 rgba(0,0,0,0.45); }
+  .btn-paper:active { transform: translate(3px,3px); box-shadow: 0 0 0 rgba(0,0,0,0.45); }
+
+  .btn-red { background: var(--red); color: #FFF6EC; border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); width: 100%; justify-content: center; font-size: 16.5px; padding: 17px 26px; }
+  .btn-red:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn-red:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+
+  .btn-ghost-green {
+    background: transparent; color: var(--paper);
+    border: 1.5px solid var(--green-line); box-shadow: none;
+  }
+  .btn-ghost-green:hover { border-color: var(--paper); }
+
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: 2.5px solid var(--mustard); outline-offset: 2px; border-radius: 3px;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 90;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  header.scrolled { box-shadow: 0 1px 0 var(--rule), 0 8px 24px rgba(31,27,22,0.07); }
+  .header-in {
+    max-width: var(--w); margin: 0 auto; padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .logo { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+  .logo-word { font-family: var(--disp); font-size: 21px; letter-spacing: 0.02em; color: var(--ink); }
+  .logo-tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+  .nav { display: flex; align-items: center; gap: 26px; }
+  .nav a:not(.btn) {
+    font-size: 14.5px; font-weight: 500; color: var(--ink-soft); text-decoration: none;
+    border-bottom: 1.5px solid transparent; padding-bottom: 2px;
+  }
+  .nav a:not(.btn):hover { color: var(--ink); border-bottom-color: var(--mustard); }
+  .nav .btn { padding: 10px 18px; font-size: 14px; }
+  .nav-back {
+    font-family: var(--mono) !important;
+    font-size: 12px !important;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint) !important;
+    text-transform: uppercase;
+    border-bottom: none !important;
+  }
+  .nav-back:hover { color: var(--green) !important; }
+
+  /* ---------- form status & honeypot ---------- */
+  .hp-field {
+    position: absolute !important; left: -9999px !important;
+    width: 1px !important; height: 1px !important; opacity: 0 !important;
+    pointer-events: none !important; tab-index: -1;
+  }
+  .form-status {
+    margin-top: 16px; padding: 12px 14px; border-radius: 5px;
+    font-family: var(--mono); font-size: 13px; line-height: 1.5;
+    display: none;
+  }
+  .form-status.show { display: block; }
+  .form-status-success { background: #E8F0E2; color: #2B5A1F; border: 1px solid #B3CFA0; }
+  .form-status-error { background: #FBE6E0; color: #8C2516; border: 1px solid #E1B2A6; }
+  .form-status-info { background: #F2EBDC; color: var(--ink-soft); border: 1px solid var(--rule); }
+  .field input.err { border-color: var(--red); background: #FFF7F4; }
+  .btn[disabled] { opacity: 0.6; cursor: wait; }
+
+  /* ---------- hero: the awning ---------- */
+  .hero { background: var(--green); color: var(--paper); position: relative; }
+  .hero-in {
+    max-width: var(--w); margin: 0 auto; padding: 84px 28px 96px;
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+    gap: 56px; align-items: center;
+  }
+  .hero .eyebrow { color: var(--mustard); }
+  .hero .eyebrow::before { background: var(--mustard); }
+  .hero h1 {
+    margin-top: 26px;
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1.04;
+  }
+  .hero h1 .u {
+    position: relative; white-space: nowrap;
+  }
+  .hero h1 .u svg {
+    position: absolute; left: -2%; bottom: -0.14em; width: 104%; height: 0.34em;
+    overflow: visible;
+  }
+  .hero h1 .u svg path {
+    fill: none; stroke: var(--mustard); stroke-width: 7; stroke-linecap: round;
+    stroke-dasharray: 620; stroke-dashoffset: 620;
+    animation: draw 0.9s 1s ease forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .hero-sub {
+    margin-top: 26px; max-width: 560px;
+    font-size: 18px; line-height: 1.65; color: var(--green-text);
+  }
+  .hero-sub strong { color: var(--paper); font-weight: 600; }
+  .hero-cta { margin-top: 36px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .hero-micro {
+    margin-top: 18px; font-family: var(--mono); font-size: 12.5px;
+    color: var(--green-text); letter-spacing: 0.02em;
+  }
+  .hero-micro b { color: var(--mustard); font-weight: 600; }
+
+  /* "Reserved" table tent */
+  .tent-zone { position: relative; justify-self: center; }
+  .tent {
+    background: var(--card); color: var(--ink);
+    width: min(330px, 100%);
+    border-radius: 6px;
+    transform: rotate(-2.2deg);
+    box-shadow: 0 24px 50px rgba(0,0,0,0.38), 0 3px 0 rgba(0,0,0,0.2);
+    padding: 26px 26px 22px;
+    position: relative;
+  }
+  .tent::before { /* fold line */
+    content: ''; position: absolute; top: 12px; left: 18px; right: 18px;
+    border-top: 1.5px dashed var(--rule);
+  }
+  .tent-reserved {
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.34em; text-transform: uppercase; color: var(--red);
+    text-align: center; margin-top: 8px;
+  }
+  .tent-for {
+    font-family: var(--hand); font-weight: 600; font-size: 31px; line-height: 1.1;
+    text-align: center; margin: 8px 0 18px;
+  }
+  .tent-rows { border-top: 1.5px solid var(--ink); }
+  .tent-row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+    padding: 11px 2px; border-bottom: 1px solid var(--rule);
+    font-family: var(--mono); font-size: 13px;
+  }
+  .tent-row:last-child { border-bottom: 1.5px solid var(--ink); }
+  .tent-row dt { color: var(--ink-faint); letter-spacing: 0.04em; }
+  .tent-row dd { font-weight: 600; }
+  .tent-note {
+    margin-top: 14px; text-align: center;
+    font-family: var(--hand); font-size: 19px; color: var(--ink-soft);
+  }
+
+  /* scalloped awning edge */
+  .awning-edge {
+    height: 18px; background: var(--green);
+    -webkit-mask: radial-gradient(14px at 50% 0, #000 98%, transparent 100%) 50% 100% / 36px 100% repeat-x;
+            mask: radial-gradient(14px at 50% 0, #000 98%, transparent 100%) 50% 100% / 36px 100% repeat-x;
+    transform: scaleY(-1);
+  }
+
+  /* ---------- generic section ---------- */
+  section { padding: 96px 0; }
+  .sec-head { max-width: 760px; }
+  .sec-head h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; margin-top: 22px; }
+  .sec-head .lede { margin-top: 18px; font-size: 17.5px; color: var(--ink-soft); }
+
+  /* ---------- problem ---------- */
+  .problem-grid {
+    margin-top: 56px;
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.9fr);
+    gap: 64px; align-items: start;
+  }
+  .p-item { padding: 24px 0; border-top: 1px solid var(--rule); display: flex; gap: 18px; }
+  .p-item:last-child { border-bottom: 1px solid var(--rule); }
+  .p-x {
+    font-family: var(--mono); font-weight: 600; font-size: 15px; color: var(--red);
+    width: 26px; height: 26px; flex: 0 0 26px; border: 1.5px solid var(--red); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .p-item h3 { font-family: var(--body); font-weight: 600; font-size: 17px; }
+  .p-item p { margin-top: 5px; font-size: 15.5px; color: var(--ink-soft); }
+  .p-item p strong { color: var(--ink); font-weight: 600; }
+
+  /* napkin calculator */
+  .napkin {
+    position: sticky; top: 96px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 6px var(--card), inset 0 0 0 7px var(--rule), 0 14px 30px rgba(31,27,22,0.10);
+    padding: 30px 28px 26px;
+    transform: rotate(0.6deg);
+  }
+  .napkin-title { font-family: var(--hand); font-size: 28px; line-height: 1; }
+  .napkin-sub { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-top: 6px; }
+  .napkin label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 14px; font-weight: 500; color: var(--ink-soft);
+    margin-top: 22px;
+  }
+  .napkin label output { font-family: var(--mono); font-weight: 600; font-size: 15px; color: var(--ink); }
+  .napkin input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--green); cursor: pointer; }
+  .napkin-result { margin-top: 26px; border-top: 1.5px dashed var(--rule-strong); padding-top: 18px; }
+  .napkin-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14.5px; color: var(--ink-soft); padding: 4px 0; }
+  .napkin-row .val { font-family: var(--mono); font-weight: 600; color: var(--ink); font-size: 16px; }
+  .napkin-row.big .val { color: var(--green); font-size: 22px; }
+  .napkin-pay {
+    margin-top: 14px; font-family: var(--hand); font-size: 22px; color: var(--red);
+    line-height: 1.25;
+  }
+  .napkin-foot { margin-top: 14px; font-size: 12.5px; color: var(--ink-faint); line-height: 1.5; }
+
+  /* ---------- offer / the ticket ---------- */
+  .offer { background: var(--panel); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .offer-grid {
+    display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(360px, 1fr);
+    gap: 72px; align-items: start;
+  }
+  .offer-side { position: sticky; top: 110px; }
+  .offer-points { margin-top: 30px; display: grid; gap: 16px; }
+  .op { display: flex; gap: 14px; font-size: 15.5px; color: var(--ink-soft); }
+  .op b { color: var(--ink); font-weight: 600; }
+  .op-ic { color: var(--green); font-weight: 700; font-family: var(--mono); }
+  .offer-side .btn { margin-top: 34px; }
+
+  /* the rail */
+  .rail { position: relative; padding-top: 26px; }
+  .rail::before {
+    content: ''; position: absolute; top: 10px; left: -10px; right: -10px;
+    height: 5px; background: var(--ink); border-radius: 3px;
+  }
+  .clip {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--mustard); border: 2.5px solid var(--ink); z-index: 2;
+  }
+
+  .ticket {
+    background: var(--card);
+    transform: rotate(0.7deg);
+    filter: drop-shadow(0 22px 34px rgba(31,27,22,0.18));
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px),
+      97.5% 100%, 95% calc(100% - 9px), 92.5% 100%, 90% calc(100% - 9px), 87.5% 100%,
+      85% calc(100% - 9px), 82.5% 100%, 80% calc(100% - 9px), 77.5% 100%,
+      75% calc(100% - 9px), 72.5% 100%, 70% calc(100% - 9px), 67.5% 100%,
+      65% calc(100% - 9px), 62.5% 100%, 60% calc(100% - 9px), 57.5% 100%,
+      55% calc(100% - 9px), 52.5% 100%, 50% calc(100% - 9px), 47.5% 100%,
+      45% calc(100% - 9px), 42.5% 100%, 40% calc(100% - 9px), 37.5% 100%,
+      35% calc(100% - 9px), 32.5% 100%, 30% calc(100% - 9px), 27.5% 100%,
+      25% calc(100% - 9px), 22.5% 100%, 20% calc(100% - 9px), 17.5% 100%,
+      15% calc(100% - 9px), 12.5% 100%, 10% calc(100% - 9px), 7.5% 100%,
+      5% calc(100% - 9px), 2.5% 100%, 0 calc(100% - 9px));
+    padding: 30px 30px 42px;
+    font-family: var(--mono);
+  }
+  .t-line { transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: calc(var(--i, 0) * 70ms); }
+  .rail:not(.printed) .t-line { opacity: 0; transform: translateY(-7px); }
+  .rail .t-line.in { opacity: 1; transform: none; }
+
+  .t-head { text-align: center; }
+  .t-brand { font-family: var(--disp); font-size: 24px; letter-spacing: 0.04em; }
+  .t-meta { font-size: 11.5px; color: var(--ink-faint); margin-top: 6px; letter-spacing: 0.06em; }
+  .t-rule { border: none; border-top: 1.5px dashed var(--rule-strong); margin: 18px 0; }
+
+  .t-item { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; font-size: 13.5px; }
+  .t-item .nm { line-height: 1.45; }
+  .t-item .nm small { display: block; font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+  .t-item .pr { white-space: nowrap; text-align: right; font-weight: 500; }
+  .t-item .pr s { color: var(--ink-faint); text-decoration-color: var(--red); }
+  .t-item .pr .oth { display: block; color: var(--green); font-weight: 600; font-size: 11px; letter-spacing: 0.08em; margin-top: 2px; }
+
+  .t-subtotal { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; font-size: 13.5px; color: var(--ink-soft); }
+  .t-subtotal .pr { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; font-size: 17px; font-weight: 600; color: var(--ink-soft); }
+
+  .t-total { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 2px; }
+  .t-total .lbl { font-weight: 600; font-size: 15px; letter-spacing: 0.06em; }
+  .t-total .pr { font-family: var(--disp); font-size: 42px; line-height: 1; color: var(--ink); }
+  .t-split { margin-top: 10px; font-size: 12.5px; color: var(--ink-soft); }
+  .t-split b { color: var(--ink); }
+
+  .t-notinc { font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
+  .t-notinc b { color: var(--ink); letter-spacing: 0.06em; }
+
+  .t-foot { text-align: center; font-size: 11.5px; letter-spacing: 0.1em; color: var(--ink-soft); }
+  .t-thanks { text-align: center; font-size: 11.5px; letter-spacing: 0.18em; color: var(--ink-faint); margin-top: 8px; }
+  .t-barcode {
+    margin: 16px auto 0; width: 180px; height: 34px;
+    background: repeating-linear-gradient(90deg,
+      var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px,
+      var(--ink) 9px 10px, transparent 10px 14px, var(--ink) 14px 17px, transparent 17px 19px);
+    opacity: 0.85;
+  }
+
+  .t-note {
+    position: absolute; right: -30px; bottom: -64px; width: 230px;
+    font-family: var(--hand); font-size: 21px; line-height: 1.2; color: var(--red);
+    transform: rotate(-3deg);
+  }
+  .t-note svg { position: absolute; top: -40px; left: -8px; width: 52px; height: 44px; }
+  .t-note svg path { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linecap: round; }
+
+  /* ---------- guarantee ---------- */
+  .cert-zone { margin-top: 56px; position: relative; max-width: 880px; }
+  .cert {
+    background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px;
+    padding: 48px 52px 42px; position: relative;
+    box-shadow: 6px 6px 0 rgba(31,27,22,0.12);
+  }
+  .cert::before {
+    content: ''; position: absolute; inset: 9px; border: 1px solid var(--rule);
+    border-radius: 3px; pointer-events: none;
+  }
+  .cert-label { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-faint); }
+  .cert-quote { font-family: var(--disp); font-size: clamp(21px, 2.5vw, 29px); line-height: 1.4; margin-top: 16px; max-width: 620px; }
+  .cert-quote em { font-style: normal; color: var(--red); }
+  .cert-terms { margin-top: 30px; display: grid; gap: 12px; max-width: 640px; }
+  .cert-terms li { list-style: none; display: flex; gap: 13px; font-size: 15.5px; color: var(--ink-soft); }
+  .cert-terms li b { color: var(--ink); font-weight: 600; }
+  .ck { color: var(--green); font-weight: 700; font-family: var(--mono); flex: 0 0 auto; }
+  .cert-sign { margin-top: 30px; display: flex; justify-content: flex-end; }
+  .cert-sign .hand { font-size: 27px; color: var(--ink-soft); transform: rotate(-2deg); }
+
+  .stamp {
+    position: absolute; top: -34px; right: -26px;
+    width: 152px; height: 152px; border-radius: 50%;
+    border: 3px solid var(--red); color: var(--red);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    transform: rotate(-11deg);
+    background: rgba(251,248,241,0.6);
+    box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px var(--red);
+    font-family: var(--mono); text-transform: uppercase; text-align: center;
+    opacity: 0.92; z-index: 2;
+  }
+  .stamp .s1 { font-size: 26px; font-weight: 600; letter-spacing: 0.04em; line-height: 1; }
+  .stamp .s2 { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.5; }
+
+  /* ---------- process ---------- */
+  .process { background: var(--green); color: var(--paper); }
+  .process .eyebrow { color: var(--mustard); }
+  .process .eyebrow::before { background: var(--mustard); }
+  .process .sec-head .lede { color: var(--green-text); }
+  .days { margin-top: 64px; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .days::before { content: ''; position: absolute; top: 17px; left: 4%; right: 4%; height: 1.5px; background: var(--green-line); }
+  .day { padding: 0 18px 0 0; position: relative; }
+  .day-chip {
+    display: inline-block; position: relative; z-index: 1;
+    font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+    background: var(--mustard); color: var(--ink); border: 1.5px solid var(--ink);
+    padding: 6px 11px; border-radius: 999px;
+  }
+  .day h3 { font-family: var(--body); font-weight: 600; font-size: 16.5px; margin-top: 18px; }
+  .day p { margin-top: 7px; font-size: 14px; line-height: 1.6; color: var(--green-text); }
+
+  /* ---------- founder note ---------- */
+  .note-wrap { max-width: 680px; }
+  .note-body { margin-top: 30px; font-size: 17.5px; color: var(--ink-soft); display: grid; gap: 18px; }
+  .note-body strong { color: var(--ink); font-weight: 600; }
+  .note-cap {
+    margin-top: 30px; display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em;
+    border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 16px;
+    background: var(--card); box-shadow: 2.5px 2.5px 0 rgba(31,27,22,0.18);
+  }
+  .note-cap .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+  .note-sign { margin-top: 26px; font-size: 27px; color: var(--ink-soft); transform: rotate(-1.5deg); display: inline-block; }
+
+  /* ---------- FAQ ---------- */
+  .faq { background: var(--panel); border-top: 1px solid var(--rule); }
+  .faq-list { margin-top: 48px; max-width: 820px; border-top: 1.5px solid var(--rule-strong); }
+  .faq-item { border-bottom: 1px solid var(--rule); }
+  .faq-item summary {
+    list-style: none; cursor: pointer; padding: 22px 4px;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    font-weight: 600; font-size: 16.5px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:hover { color: var(--green); }
+  .faq-plus { font-family: var(--mono); font-size: 22px; font-weight: 500; color: var(--red); flex: 0 0 auto; transition: transform 0.25s ease; line-height: 1; }
+  .faq-item[open] .faq-plus { transform: rotate(45deg); }
+  .faq-a { padding: 0 4px 24px; max-width: 680px; font-size: 15.5px; color: var(--ink-soft); }
+  .faq-a b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- contact ---------- */
+  .contact { background: var(--green); color: var(--paper); }
+  .contact-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
+    gap: 72px; align-items: start;
+  }
+  .contact .eyebrow { color: var(--mustard); }
+  .contact .eyebrow::before { background: var(--mustard); }
+  .contact h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.08; margin-top: 22px; }
+  .contact-lede { margin-top: 20px; font-size: 17.5px; color: var(--green-text); max-width: 480px; }
+  .contact-lede strong { color: var(--paper); font-weight: 600; }
+  .contact-alt { margin-top: 34px; display: grid; gap: 10px; font-family: var(--mono); font-size: 14px; }
+  .contact-alt a { color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--green-line); padding-bottom: 2px; width: fit-content; }
+  .contact-alt a:hover { border-bottom-color: var(--mustard); }
+  .contact-alt .lbl { color: var(--green-text); margin-right: 8px; }
+  .contact-cap { margin-top: 30px; font-family: var(--mono); font-size: 12.5px; color: var(--mustard); letter-spacing: 0.04em; }
+
+  .form-card {
+    background: var(--card); color: var(--ink);
+    border-radius: 8px; padding: 34px 32px 30px;
+    box-shadow: 0 26px 60px rgba(0,0,0,0.4);
+    transform: rotate(-0.5deg);
+  }
+  .form-title { font-family: var(--disp); font-size: 23px; }
+  .form-sub { margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
+  .field { margin-top: 18px; }
+  .field label {
+    display: block; font-family: var(--mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 7px;
+  }
+  .field input {
+    width: 100%; padding: 13px 14px; font-family: var(--body); font-size: 15.5px;
+    border: 1.5px solid var(--rule-strong); border-radius: 5px; background: #fff; color: var(--ink);
+  }
+  .field input:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(22,56,43,0.14); }
+  .form-card .btn-red { margin-top: 24px; }
+  .form-actions { margin-top: 22px; display: grid; gap: 10px; }
+  .form-actions .btn { margin-top: 0; }
+  .btn-tg {
+    background: var(--green); color: var(--paper); border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); width: 100%; justify-content: center;
+    font-size: 16px; padding: 16px 26px;
+  }
+  .btn-tg:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn-tg:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+  .btn-mail {
+    background: var(--card); color: var(--ink); border-color: var(--ink);
+    box-shadow: 3px 3px 0 rgba(31,27,22,0.2); width: 100%; justify-content: center;
+    font-size: 15.5px; padding: 14px 26px;
+  }
+  .btn-mail:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 rgba(31,27,22,0.2); }
+  .btn-mail:active { transform: translate(3px,3px); box-shadow: 0 0 0 rgba(31,27,22,0.2); }
+  .form-or {
+    text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-faint); margin: 2px 0;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .form-or::before, .form-or::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  .form-foot { margin-top: 14px; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.55; }
+
+  /* ---------- footer ---------- */
+  footer { background: var(--paper); border-top: 1px solid var(--rule); padding: 34px 0; }
+  .footer-in {
+    max-width: var(--w); margin: 0 auto; padding: 0 28px;
+    display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .footer-in small { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.04em; }
+
+  /* ---------- mobile sticky CTA ---------- */
+  .mobilebar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+    background: var(--green); border-top: 1.5px solid var(--ink);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: none; align-items: center; justify-content: space-between; gap: 14px;
+    transform: translateY(110%); transition: transform 0.3s ease;
+  }
+  .mobilebar.show { transform: translateY(0); }
+  .mobilebar .mb-txt { font-family: var(--mono); font-size: 12px; color: var(--green-text); line-height: 1.4; }
+  .mobilebar .mb-txt b { color: var(--paper); }
+  .mobilebar .btn { padding: 11px 18px; font-size: 14px; }
+
+  /* ---------- reveal ---------- */
+  .rv { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .rv.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rv, .t-line { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero h1 .u svg path { animation: none; stroke-dashoffset: 0; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-in { grid-template-columns: 1fr; padding: 64px 28px 72px; gap: 48px; }
+    .tent-zone { justify-self: start; }
+    .problem-grid, .offer-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .napkin, .offer-side { position: static; }
+    .days { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+    .days::before { display: none; }
+    .t-note { position: static; width: auto; margin-top: 50px; transform: rotate(-2deg); padding-left: 56px; }
+    .t-note svg { top: 12px; left: 0; transform: scaleX(-1) rotate(160deg); }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    section { padding: 72px 0; }
+    .nav a:not(.btn) { display: none; }
+    .logo-tag { display: none; }
+    .hero h1 { font-size: clamp(36px, 9.6vw, 48px); }
+    .cert { padding: 36px 24px 30px; }
+    .stamp { width: 120px; height: 120px; top: -26px; right: -10px; }
+    .stamp .s1 { font-size: 20px; }
+    .days { grid-template-columns: 1fr; }
+    .ticket { padding: 24px 18px 36px; }
+    .t-total .pr { font-size: 34px; }
+    .mobilebar { display: flex; }
+    footer { padding-bottom: 96px; }
+  }
+
+  /* ---------- language entry overlay ---------- */
+  .lang-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    background: var(--green);
+    display: none; align-items: center; justify-content: center; padding: 28px;
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  .lang-overlay.show-it { display: flex; opacity: 1; }
+  .lang-overlay.hide { opacity: 0; pointer-events: none; }
+  .lang-card { width: min(440px, 100%); text-align: center; color: var(--paper); }
+  .lang-logo { height: 58px; width: auto; margin: 0 auto 22px; }
+  .lang-title { font-family: var(--disp); font-size: clamp(25px, 4vw, 33px); line-height: 1.15; }
+  .lang-sub { margin-top: 12px; font-size: 15px; color: var(--green-text); }
+  .lang-grid { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lang-btn {
+    display: flex; align-items: center; gap: 12px; justify-content: flex-start;
+    padding: 15px 18px; border-radius: 6px; cursor: pointer;
+    background: var(--card); color: var(--ink); border: 1.5px solid var(--ink);
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.45);
+    font-family: var(--body); font-weight: 600; font-size: 16px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .lang-btn:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 rgba(0,0,0,0.45); }
+  .lang-btn:active { transform: translate(3px,3px); box-shadow: 0 0 0 rgba(0,0,0,0.45); }
+  .lang-flag { font-size: 22px; line-height: 1; }
+  .lang-foot { margin-top: 22px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--green-text); }
+
+  /* ---------- header language switch ---------- */
+  .lang-switch { display: inline-flex; align-items: center; gap: 2px; border: 1.5px solid var(--rule); border-radius: 999px; padding: 3px; }
+  .lang-switch button {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
+    padding: 5px 9px; border-radius: 999px; border: none; cursor: pointer;
+    background: transparent; color: var(--ink-soft); text-transform: uppercase;
+  }
+  .lang-switch button:hover { color: var(--ink); }
+  .lang-switch button.on { background: var(--green); color: var(--paper); }
+
+  /* mobile: drop hero underline flourish, keep things tidy */
+  @media (max-width: 720px){
+    .hero h1 .u { white-space: normal; }
+    .hero h1 .u svg { display: none; }
+    .nav .btn { display: none; }      /* CTA lives in the sticky bar on mobile */
+    .nav { gap: 10px; }
+    .lang-switch button { padding: 5px 7px; font-size: 10.5px; }
+  }
+
+  /* ---------- logo defined ONCE as shared background (header, footer, overlay) ---------- */
+  .logo-img, .lang-logo { background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPwAAADcCAYAAABUB8xRAAC15UlEQVR42uz9d7xd13Uein5jzLV2O+egd5Jg77QsS7ITuRBQXGLFTl7uzwIcxzf5OXkp78bxyy/3Ju+mmcCR43tzc+OXF8dyHKfZjmxLhNziOJYtSwIoiR1sIHovBzi9l733mnOM98csa+0DkCApEgTJs8DFfc7Zfa015mjf+D5gZVvZVraVbWVb2Va2lW1lW9lWtpVtZVvZVraVbWVb2Va2m2qjlUOwsq1saeNwK69xn1Z+14r9vBU70us8Tyvvx2/gMW+Pwe/RPbx/735euRZee9u5d6cM7h0EBt/8CVjZrnP97dnD+/HNX3879+6Uvdj7uueGiRUAROUquyBiBVWeLiAw9C2fbbrOlULhPfzP+jrLQvlZd4OxD27Fw69sK9sb2+4O3vTkNe57GMA5AJ0QAQiAJoA+ADn6sB7dN/FOBS4A2IocOYprPuJIJdK4HznydE8Nii4IBcYBDL9tHv7nHv+55uzo7P3fePH57y3s4oAhVUNEEMBeI9AQrkRD7H+UyuNEqtFSGTWJAMzLo6p4ayFilz23fHFmDn9l8DUjHw7vVj6XK8s0IBCR8Bkq91gLYUDEpg+YnskM4fCZu7a2MDP7yIXTQ9YN6//amemcKz/gyvZNbtk//pd7Hnrq6IEf7Gq3CWE4pxTPpogA0kW324a1AmZGljGyrBbOlz8Ji/PtDZ2lhe1dW9wGhToVgnrnLN55kpCq6xYPqypz0xyK1hFcPtlO8a1KekFU2nAQFW2r09XitF9VayBdDRCUFDAAGQIlL07xv9LkCENw2AaC/yyk/qoJz6GcjsFQGwBD8C1kQnzBABmGOgU6OqWE87AK7io6s8V/047+C1xC+7Xih+y1wqjBwUFZI2vuu+s773px6vY52BaDjY8unGEwpMxCmOFE4KBQKASAQqDiUMBCSaCqZRijCgrhUVxxRBUqAlWCqsJagTj/N3EOIupfAwoiBhMDBDARiBhEBGIqM5vwfXMiAAQiSu9vKaZjDioOqg6qgIRDpCIorF9onFioCNgYEBEYBMMGmhsIASwFtqxeiw+/uoTP/czjxwj0T3SHMg6sGPxb3XY9vsvs273P7fn5PR9Z95FNz9x6z3ZY6kKFYcUB5M+VikBdgW7RhRMByJ9nJuMXZwIc1F87ZKGkUAJU/XXqRKAUrmkNCz8EjvXDRD6OFvHXrnMFrHXbtVBIoYAjqBOIql80VJWMIeRQ1IAsy2AyBplwbfrLHipKACugt7AymFRVHYlxSnUDzTKICgTygMkzgIBMBAyoQImIFETklLSwulbFrc1IsVnW4/wfnfnw6V8/8dsEelmh13Q61zT4wcFBUVX65Cc/eew7/1/ffeKp6efu6nZzqYO5VhCKLEOdGEYVFoCyN9hC/JcXOFixcGohKAD2BxMgMJFPfDSsd+TNXpwDBcPzBwZwolALqAMU6o0W/sgxcXo+s4E/Dr25EQHI0ftcBeCYICr+jSoLl6r6PyH+LOE9KHl/JoBJYUwdDgKXdXGmUP34Pd/OG+5c98Pjo5P/VPerI6LrZWkr22tsD218iABgiqe+b0wn8ezU0+2m1jN/TTjvHAggZqgoRJx3NsFIOZxHhfoTpoCDI5D3sw4CH6h6z6rwhg8V/wguz5u/HhWkGYMglBOEFKRx1YF35UREzECuBEMwhsE5gzPjP4fALzAiAJhERUiICErqFzEiYZgiQ61WAzISyQuAgS6EiIOlMIdvQeTahVJWaFsVbFfr0tQso3j9ay57rTv2Yi998Ytf7Fxcd/lC8a35vTU7QD/yiR8229wAlDLUqA9MBKsCB8CpotA2HCwEDo6cD7yYQMFrqyqICQwGaRk+q3rDJXEgImgqffl1jYIBpnAn/E5EQFitmTLv6csgAiBFWWjx50VFIVqAiUHwcZKqD8WqBu5/YECp/B0EMoKMBA2pw+SMuWwJv/LFz8pkbZIf+NB9/V9/5mk2xriV+shb3/bu3CuDGAQgOyYmRnBv3135/+PDP2SYCYV1KFwBUYUTB6ddOPXRpVOBQMHqvbKoN2Qn4n8OYbwT5z03KSycP++E6FkhEBJxaeF3LlTonLATh8IW3mE4DdeThPfwkSux9wyOvAN0YiHWwVqBkk8fnXNsRaBWIN0CtrAonENHFXOLk4ABC4lPDxjgjFL6qgogJ5gaaM2mFmX1usxeXOCRIyMHARzTPcoYvHaE+ZoGP7h70K+yJ0c/e9+3fdv3nZ8foU12Db5jy3fCtheRZTmUjT94EBTi4NCFwIUwJ2RHIVPyhqzBSxJYTOlJoTBsADVpYYhP1eBVfbgu4fX8yn51hyL+VMnPWNMqXVZjy981RQOUPouKjxZ8ZuBDxZ7nMyGT3F9Yq3PcVtvO5ydOyi0fuvNW9D39sC7qKyGPdyvm+xZ6Y8wCgNfdvvXeo9Pn8ejd304Pb/wWLLYXoeoN3qmDwKGrBRCMW8K1qOq88av33j5U99eFiPjnOgdLAks+0vMLhA8vVWx4nLcZ65w3alXYtNhYqDiIE2/Q8AuQir/uRRXWWVjnvI04B+fEpxeiEBdSCidQ56AgSAbMLy5gdnQCWmMIOygLMjIg4yMLZzOIVTgSNG/vh9QZ62gA44fGyV3Rf0Ggrg5q9lo1pNc0eOyDMjMuPzf8lUd+kNu3Pbi1/tLpw/i2LR+D6Tq0nYNFWN1UwurofHgEDQcbEHUA+YJKNBoCA2KXtT0cTCiKaTzwACQYHzMBwQtT8LwS8rZqAU4JKU/zAdPVgTUTQUSvXiRiSE9xsfErf+nh/SNFAJICbAVZJ8fd2+/EwRef1wfvWZ1/9Ae+9eMHf+flQzv27KADgwdWrPfN5u+7YPbtU/fdf+Y7HuCGuWWp25F1azbwwtIC2p12SBOd/6cOVgUg9XUe9d46Oh0NjscbvCajFbEQlRCLSnIyGnJJdX7BUK3k9iJwzr9neo2QXlhnw9/Fh/niawfWWl/bcjbsmnwWgeDEF44UgIT6wtzcDPLMQDOCC0U8JgNi/1gCwxhAjENrTR2GDLI5pqFXLrQxj4OhT/ia9aPX62/K5z73OQPg4ujJof9x/8a76PT0eXth9hyMIf9F1MGqz9UdLFQLqHQhroCohUrhjVABZxUqDBWGCPkVDeTzLiJ/4NT614PAkT8Zwj49sGphYeEQf3bhMQ5CLjwn1hDKhUjVr/hS2Z2zULHh1vkTJy6EfS49R2NoKOVJt+LQ1S4cW6hxsEtt3LPtDtTzfiyaeXzsu7/lEwD0J/f+5Er+/tZMHgCw9cEt9yxhoZax0b56C53CG7sV7919aO69qrXWG51zfo8GmoxUkseW4MklGXi5x1RR4uKfbhE8f6j7BC+tSrCiYQHQ4MnVe33rvb9YB7ECcSHDBEGdhppWKGUZgIyi6zpYcm1w3UAzQEgADosBNMT2BGsEZhWDmoo+abjF0wtYGFo8SKBzoS//lgweu/ftBgBcOnzp36xZrHeoD3xi7Di4lftwmUKYxA4WBawWfsVkAUigrCBWMJceOqW2LAA5iFq/OJA3XCHxdQDy4YyvrIq/Tx1SlgULZQcy4sN2Er/Ck1/xYUKLhHwbA7GgFyIAqeZZ5Is7xORbHgjV3FAEUvifY/5EIDgSCANFYbGpfxMe2PKgGVoccdnmxo/Wt5rv3827HXbBrBjwmyzYPeQLdh0qvqdTa6PRbGgza8BKEf0xBAorUtmDkcZzFNI5CYmlJiP3eXpM+bRivIhVfwkLfCUvdyIoQlrgotdXRSG+e+SNXeGc/1yFE1jnP5cNrWl/PTE0OrmYSrI3YmFgvr0IzUKlObT2vGNUCJEvThsDMYrWuj7UMoP+pT5cfuYyYRT/sgyfXyddet2jvw9OVWn80PgTbnL+6c2b1vKF0TNuUQs4pkpu4w03emWr3kMLabgveHyNp8vBoYAjCyEbPHQRUgIHQYgatKgYeDR+Lf8SU4mwEGjIu+OJim0VcSHUC568gEOh/tYihHYVTx8fG9sAEry8qvq2nDBECVYBK0CuDTy07SFMLk3DbG/hjm978B9BgT2P71nx8m922+lv7v2Wexbm7TwMMzLK/LkhnzI6FVjnSphbz3kPe7wGgrHbSmgu6r2yVry8b/+WkUEM4Qtr4az1hUFSWFVYCAoVb7y+URwcK/lFhQguuFlHgAXBKYWrG1AmwHAqRBMRnFjMLsxCjMAFR0eG04LAhsEmgxLAdYP+NX2oc8PpGMzIkdFnsIT/pqp0vbrRdSGLe/fuNAD45IunvrY+X61DCyM6PDOCjAhdFOhS1xsrK1zwnGooZtSh4k6+EqoOQAGF68mbtBJqWS2N1ccDAsRiSNjjCXMaVlaR9DouhOY+fA8XR6jiCvkTUKkJpojOAf5kqv8eyn5ldcEjRL/gAs6AAi5AiCDicO/mO7CW15p56eh9H7n3TwO49WfMz8hKtf5NV+gdAIyNT37XonRBWUYZZaF2juBEfLtX1QZjl1BvEX+9u7K361RQUIwMHRDPqbqeQmz06E68o0rXAtQbOhSFuhBjxGvBwpItI1JSH6Gy74IHeBCI1EerKimK9REy+ZC9ppjtzkEz5716uCgl4AQyVogBukxgUjSbDYAZq7UfEy9NwF10Pxd6ddeNKK9r8INHDigAeeJ3nzowc2aWXAY+ePEFONNB17XRdZ1QfZQy/FVdVjunZYUxHzqFPqYvYiiSJ41GHFdaDT1zDeGTlkFZqMqWeZimVAOV0DzUUpKnlkrrr7fOr/BtmPh4H5VU7w99fS0r9tYV2LJ6E+5YcxsuTwzp1gc3t2pbax8TEcIurMwhvInNZEYBoLDF9sWijTyvEYGCE6B05mMvRtSlEFxidT6Zt8JSCO8peNwQGcYim1Nfl/FOwTsHK8FJVP4GKms58XoUDTWk8JoaakeiHrTlFxW/IxSAUY0LGFADdF0Xc0vzoNxjBOI1CyIoExQMVYYQoOrQ19+AUaM8TXz2xbPTWMKXgonJN23w2AdhZsxcWDh45pmzlzf3r8czl5+RMZ0Cs3jMEBSkClRCoTJ8EhRahs4phA65UDTs0ksHkwqLhqMycoj5tlby8ZiTKyGEUcGooweOBz11EOIBDelBek1NSCyE1VnCgtF7f7mI+Mf6cC53Oe7fdhcmZkakvrWmH//kxz8OQHc8tGPFw7+FrVard7udLpg5IBwB0vJ61tiBCfiK5FdCFGcJoYtUFnLjVeAIIVoALCkKDs9hXxn37VwPKAsBqo8KwnXjFxDXs/Cn7hKjAuapgMGuVRUPtjM1M50ARQ4CMQpn/OcDAQID0sxX6WuMZrOGVdqQqRNTNHdh7lkCTasqvxGg1xvxPvo9P/09GYCpK8eGf35Vd4CHZ0fl8MhJaC4Qsf7ABvisQHsqodU9huGxP6rhwMaDVBZaJOXqmtp7ZZgvwZCdOF+dFQsbWi0aowMNhhxyutSdJ63k/tHbx7aiVgK20MONj0kepRL6xc9ECmu7eGDD3ahLbkaKUdp29+bdADbs37t/BYTzFraAXUvITGYC1PmetWqAYPtQLhXlADhGSruiY+hxJNGIwkIerwwXvXNcHFQSEi/+btWFLpGPCLTaFap0hyTch/D8aIcphZXQ8zfAQnsRs/OzEBJY2NR7ZwMY4/tyHoxLIBU0V7WQGUazXdcrz11ZxDgek7Q0vD0GjwODB0RV6dAfHHp85tTMdL9Zw08ff1GdcSjEoUM+LFJ1pWetFEhSG6QSFqe/V0J3EVeCIK7x/HJ3CXgBCh0BrbRQPGAR4kL4Bf/aGmoBsqxA53N/C3F+18pCsHyPSLwE1VWFY8VCsYDNvB73bbqXLoxf0s33b7zjQ9/+wDoiUuxZMfg3vWnvKikSATIRRQeIUllZD/UfV2KjfRtMFBzTR1FQZdcwq0FSuTChleJwGYVKJRWQUHyO6L3qZ9YE19WE3hRdFmnHIiEUM7MzqRPg5wEUzL44zCBkMR2WAiQWjVYfOK/b2aHZbOL45H+BxXO0g8wbBXm90fxS9u7fawCcXZzqfPqW/q10/OIxd3F6HJxnUNfxVe+UG6XMpick9yujCytlWVCLe4RI+lxLr9otfIXULxSAEz/IZgVljhaBQJU0QaTM3ePqm05qyPmqIWHyDJVwX5b9c1rGA6wOhAICxSO33oulpTnRjdCt337b3wRAunelWP9mt64tVBm+MAeFx6xIigJDHy385tI5kYqBabUGUym+CsrILDXv4rUhwUhlWTpYKTKnCEDL3B0hFQRTeS0xQ8PQli8q+lq+UwWYMbc4j4WlRT8T4GOaBCqLYwC+rezfL6vXwC3VXDIePjo6UlwsPkNE8mYGtd5wQWnwFwcVAP3h57/0UqvIidnSKxdPQesGxnZ8W4R8UcQbczDsUDV3ImmIONRSw+M1FVUcwipNmnKsargUi3EShyPUF2RFPWopwSkr8FxR8ntojYhS5VOEan6ILCrhRwJZEDRFArHyKymaEY/1dwIGYVY62LZmI9bWV/HQ0hVatWngfwGw0RizUq1/k9v8wkLdZBkKuwQrBZTYF9/DNabwxx4ReRfawBq8tIveOITtAkGhFoVaWAi6FJwHotd2PmVQgUrZwilh3rE47Ns8Akqv68Fn3tH5BaLs82sIyT14JubpQFctJqcng72E65sJUJ+vE7F/K/bzJ8oZautacPUlh6kuTx6d/hKAo/roa8NovymDxz6IqmLi8MirE6cmhrZu2sxHzh/SWcwCJoOB6YGg9oa95Yp81d4T6OtVj+sJqauG15sgXPt1UK3o90RUaU+f08d/YY/5uyuxA1qFcvhWCzjUBFjhyMEUwLrGFty94W4anrrstn3LNvTd2fcDIoKVav0b25x1DACNPH81J4Ml21VLLhVyY6tXE2Yj5OEppYvw2UrdRl3y6ojt4hj9pXRTE44jhuRSqR+JoKzrQNM1rarlHEaIJtNCEWbhVf2gnorCOQdiYGZuFp1iCWyQYtqYhqTuFhPYGBjNkDcNstUEVubO5W57/sLsLwOgNzuG/WYuQt27d68BMNYZa//8llWbaXRpxF2YGUKtUYc4SS2HEprqkjHKVRDW18qR9TV3Sffj2sadcqrSM6e8P52uEkTTE6ZV9zD4E/uqYI98Ui6r9FL9XPHSUwd1OR7e8iCW5hYw15zru+fb7vkbAIw+ritx/Rvpw+/f6w2+kb1cU8Jce0k7UpQDUYpKt8VBOHRaIr5OPfISHA1cUnRIodWFGCWmiFESJkNCyzZ2jCVGjRT8eSwmh3SQKtee52pAmssnTpOzHosCAhmf2i4szQMGsHCe1CLMzKPSTvZ9eoIyUF9bh+lj6XN9PHlq6jzG8TXVCvHDO2DwGBwcFAD0ylOv/pabsPO1et2cHjqnxHnwmD6EB/QqYI0fekHpwV/HsK824nIxEHEeeLEMHy/qStNLv1f+VfDT3quj57bq4YkVZHxlmIl8hbinmuQf5wEUfgGDMBx3MC9t3LXuDmyob6QrnSu4/0/fvw1+SOl6pIUrG4D9+/cDAM4eu7CqxhkW2gtYtB2EYfBQW5FKXSWNayERvKWKfMTV25DlozJFFzAdId/3NR8X5iViETkCxyrgK5W0eGil8LzcgcRqvAYvT8ogeMTc3MIcCrWQkLsrCKoGpDmYGcwMwxxqAgy0CK1NLTBlwtMZLh+/fAgA004y76jBA1Bm1osHL14aPjIyv23TVrowOoT5Ygkm47QKx1HY6G0jtC0avL6Gcaf7taygx1W7x/tfJzqIU07VhWcZEqiHaEOkrCN4JJektoxgOdinEmNo5a8KKDtY7aCVN3H3urvp8vhlXXVb39aHf+DeB4gIK9X662+bjmxSAFiYnX3BiEHhHPnCFoWIzaZhqFR+U62sp1oBwIQQPIJmtERhInV7yoqOn1orcfhKsURbweaHgnDsRqXOUPXy0rINV2WiJGZ0bYHZuZlAeeUXghLYwRWAiX+OdQ6mPwP3E/qyFi2cmS86l9p/QiDBgTdPsPKmDf5HPvcjBkBx/sVzT67L12AGs+7C4jBqtcxX4mK4G6CpWmmIOqehGsmpj9q7xzyoZBrR5cAGlNjl5bsPyRkKE/qX14gkSCs5vFYShMgrRmn3wzOhOFMJ87iyQPmwLeTzLkPdAkvSwUO3P0K6JNJdvdi/+va1/wKAPr738RWDv26paB8AYPrs+Cs8nymIaWZxxle81bMikQpIHWJA7YMzX+UV4TBNF/EYvl4qsUCr1ps3+fE1X3F3FQi2j9psonLxkVx8zZgSuDDtRsHdawU/n9wClxGhkAPlBlMzM+jaLlSd53kgD1rz/AuBDg7RBhTOFqj112BNV2tdY64cHF7EBP7zG0XWfbMGj3279xGB5NTXTn9u5sJUsW7tKjozegYwxg/qJBaqRDkQ2hrlvHLv7ip7DLljyFSCXqoFOCUHZQcY6dlLBJymW7AALFB2vTu58nVYrgq2Y9+3uthctVcKSY7Vj/+oomh3sGntemwYWE9TSzO6/eG7vhXA6l3YtVKtfwPFYSLCmUOj41jS8VZWo5G5MVWjocvCIR82ZbuNyolJJU9ZVpmJ6xmyufpchnA8Qq5FSnosLQFYPZC6ijuPBUOp9P/1Gu+Z1XIsdRYx316AqWWetzEOAHHgWyRf3OPA0aikyJs5WgMN5JzJ3NCcTlwcPQ6A9bE3hqz7pg0egBMVxhL+x6Xnzh/b0rfJnB4948YWp0CmWj11KS/W4AHZIFS2e5AOFXiVlECaCKphTflytYoO6mnwJe/dg1n2vFmVx1b2MJ7rW3M29Wur0GAb56vD79G4E3YgYK4jilAiHFOBOmd44JYHeHh6XFbfu2brpo9u+n8TEbBjx8rI7HWiyEBGeqUY74yv6xug8zOXtCAbYivtuXJiwU4r6ZtQCYktezhaYTkqWZASJoMrXXoqg3iKSDntjRURwn+tFIFTxwCotOUQokWH0alxWCNQgzBCrj27p8bSkPMDTgo01zUgxmLA9cvEK2OEaTxDoA7++1sbvea3dEJ2EwFYuPjC+f9va6YpS1Lg1StHYeol9RQFplitTCcr+wPb2wKr7MtC9zRuuOxgx9liId+Hdxr6+T1QRwmxBa7eA1Ir/Ywqa27Fq1eKMemkivTkayWLj69dCPnZZnGCB255EIUSOgOFPvQd9/8ZAPr4/hVijOttP/0nP50BQD8aX9wwsErPzVyUhc58CMO9QTopUk4OlIxLAldCoYOnT3x2upwGTStEJxVQtZaovhKwdTUCNOXqr7MDgDEGUzPTWCzaUAMIOTATTGbAxoANh9n3GCn4C56YUFuVgQlqxo0Zf3n8Cubw/1Mo4eBbo097a71h35OnkRfGPjt7duby+nUbzeHLR6QtHV9d1EqrghJB7VWgmGvGSFcV8sLeU/n3hTZnA8QyFt4SbLYoiyu9pCbhuaGeq2UtIYbxVYNGpYqfOOsVPYwp6efAWWbF534da7Fl1VZs2riVrsyP0CPf8eA9ADashPXX346MHVEA2FJf8wd9WZMmF6Z5dHIYxJLIUsBlQVcqxVpVRU/zNuaHqNaFtALh7l3Qy8WgNz2OmJJ4LVCFHAUor/HeK1nBxqBrC0zNTIIMwSKAgWhZZV9KrAmCk8vqNWgG5Nyw40fGuHOl81vUoTPYAYO3qHvwVsEgunvfbsZD4CNPvHh0a209RuZn5NLMFTBngDV+Sg42rIaBsjrAXa0KCgo7a2V36JJFlxyKuEN6dgvxc8qBaEAQvGr07BywfmHmOFbcq7sQyhHImIQE9JQShSEfpP56FT0oVEX8lYM0Fp6SyE9IEZx6bvKH19/Pw3NTlrbJrffv2PYpItIdK2H96/uTw/sUAP7rr37uYjbTXGi4Jp28dEolI2jAUbuAnowEo5I6QRQWglDFj8aMkv9AIie9SlkPT8xKAZbbkz5QQsO5MCMfkaDx5xiZRtZlz4VPUEMYmRrHkvOFukwDazObsj9fhq2hVEAQFjT7a2DLyMYzM/SNiw5T+EWF0DejefCW0V/79u0DjqB74pWz/6pzZUlMrnTo3GFolqbUEX9KB0nLMcUyD3ZpL5xLB7bE11em7HqGXEtYpCb4ZLgNuPrl0Nxyt9fYA5AjtmKoguKqzFQrofK3mJ8h0C7FBcanEp2ii7s33ApTEE02u/rQx7/tB0HAT66E9dcBfHgC1WPPnT0xeWZsaPPABjo2fFo7KHz3J3rxhGUvDa4afaU2KlVz6mV8dVptr2riSlDI1USY2pseLN+vMi5jsLC4hJnZWbDhZHBUTQUZaYTW0637WpwYB6oTcs5k6ug4z56cPXPrGpwLweGNN/hAf8Wzx2a/NH1y/IUta9aZ02Nn3awuQLIIgJGrepz6OvPBsX/vV2S9GhhL19hRIbWonPQyH7pW4iDXHM3xxbuSTSV9h8oIbZxbTmCLnlqwlDkgFIUtsKVvHbb0raezC+O0+q6NH4OibyWsv34EGUayaWls7lc35mtxfnpUL8+MQXMDpdB2XQbwSjMX1QGZZXWh5UNQmvrtmiIC1cSGkOpC1ZC+WulfXvUvyeoIVhyGR0dK5F0lvagG/hEA5lMFA4gDNwliSOvdOmaOTHYwjP9paIiWvtnr5pvCd+/cu5MB6PChS7+2utOHmWIeZ8bOQzLP313lGXNaMsm6SihdnT92aYqpzOLj83rDc5f2pB5CqExDSYLIugpzSYm+fo0+PnwoLuKHbMpLpxfTpcs+dwJzRAx+INSEc2Cu4b4Nd/Dk9ITjW/Jbvv0vPvJDRES7du1awda/znYABwSAnj9w+jfXLPV3OM/4zOg55UYWwnH0DKm4ysIrtIzIMnrpChdCAnjRMvOnyvRctbCHMhqIdZ5e+vKKDTuBMYzRsTF0nYXJTW/BsAftiaSaxIl0w6LeysFZ3ZmxnBfPzv0mChx+s4Myb7vBHxg84FSVDn3u6c/qKMbzRsMcO39ClSWRVzBzoOnp5ZBDT+Gk7IXKsr0HtdRTpn/tLiQh6nlxWlkJVJmIC9xCaqCVPf6NYAI92NXDQFed5Eq1RqswfwAMQts53LtlO+qFw2yrjTu/7cEfByC7Ht+1YtWvH9aLqvIrz544a6c7T96yZRuOnT8pS91OAOFUZuN7wnRcO2RX9Bb44kRmGqGteujKQA3KiG45ZHz5FkN+k2WYnZ3D3NwcTJZ5DsQe9OnV1xSTh9Q6FZiM0Go2NEeT50/PdxZOtv8zFIRN37x02TfrZRQAzQDd4ZcvD929ehvOj5/X0YVJ1JgAtSg4tjgsFMVVU3BXNzGuOoypdVJCZ23PLlLAhV1CSO5/LjyxReSgd54xpQd/n/bKa8b4Q0sCjepkHsGBAmEiqYUXwPMknb7K6p9jFUC7i7X1NdjW3MIXJ8+61r2t78q28P+yC7tkhcb6DUWQ9MKXXjh+R3YLjc1P6MWx88hrprw24lhs1DLggL9Lxlu21VwYV421Hd/4NmF8ukKnVh1vlQh/vTqMj5FnhMka9S67EIfRyVEgVzjqhhRRewzct3BDnYl9wZfYFwjztX2gHNK/RDx5ZuKPMI+v7dq367ra7zfC4LF3714AKEaOXvkXG8wqcWJxcugMTD2HCiWeb05S0hGAKMmY463Hzy+bkBOpYOqrE3i9hkioABgIvWCG2NoLPPmRSbR3F79DKsYfJ/yugdvXMBFNvWO+MUGIfVxyDhnluHvbXTQ9ManZpvr62z981w8RkX507UdXwvrrR5A4+cLZf5NN4MymtevNs6deki46yJwXBQWTHyPnEl0nid24ZKmxidQiFoIjc02F+x1IbLJEJWpHe7Dx5eakitn3558NY3h8BFZsYGJyga356hZfQoaiBBCZGqO1fhVMvaF2vJCx48N/DID2fWbf21Lz+aYvuMHBQRBR95UDh/9g7ORUe+PqjXzswnFts8KYBshRwgf3xLtVQE4wGGYEz1nuUcSi1zirKyV6RxJp2XtUkEzxHxHSyl/isEJVkHoqgulXquxl0ZDSCGP8OYohgABDfuUuii62b7oFmctoZG5CH/nOD20CUHv+3z+/oj13nQhy7/69BhM4dvnVC0/fsfZWOjE+JOfHLqBZM7ABSx+9L3qKqOUAisb/U9mCS4pMAWVZKpCiwk57NZdCtUgXhMhjrAGu55hZmMPM/HTio4vjttcNlAmwENRX5eAma5MGzOirk2zP2icJpG9lUOYdMXgA8thXHssALMycm/uVO9fehtGFEXdlbgJ5XgtMo7osNPaoKKcuCPG5sChUcHI94662MulUeW61eNfjkV36ucpBFkdfXWAoidNQTm0gTig/i1ClCbhcqiroxveO59qe3eeFFo6BwlpsaK7C3Zvu4Atj55Ctxrc21zU3EXnRxBW7fh2H8ouDCgUd+dqh362P19qrmqv5+ZOvoJNZUJxao3KIhSodnQiOQbztYUSOxVd7TZTnNes11/Dy6e2Y0e50MTw2As7Yl4lIl03OLa81lRLmUXItX92EZqRmhmny2ORhFDglqvTNFuveToPH4P5BASATz17+eZp0rtnKzMkLZzTLDTjkJqngEXnkK2G1wpXifBWDXb5LyMdj6H+9XmgUs3QJOhOq56hi8rUiUhkJA3sHZ3BVIyWSJWhZiFx+X+Dfa8NCFKgXhA/d+SAttKdct7GYP/DdD/wAoNixZ8eKwV+v/QulySPz+y69MPTqPWtu49Ojl9ypqSvoz2qAC0aPcgqyh+wkqoOm9nVMD5dzLUjvFOVyKO7rIURDiX1kbBTWWcSitX8vfs1OGqN32q7ebAKtJvJmTedOj6N9avb/JNAc7cSbnnt/Rw0+VlSff/LQ6dHzEy9vWb+NLo6dk4ViAYbrgHLgA4+98pLzHYaSnI5nCeHQr+Q0PRRDJyZKg0W8fAWu4txTLq8wBJh0cCPYIUKjvGFzpeDui/jUA9boXZXLegBTGJ6lXnqukozB1wZgFO2iwK1rb8Ga5jqerM3Qqu21vwsg37l3p6xY9etvtJtoz549/MJXXvx3zYmarbeaOHj6FRByEHFwKKjUTqrMyDGPlpIOPSi2xnkPQu+8RgzRIxedUJkqRB+BaMaq4IwxOTOB2aVZcF6mghqKeKUHr0y6+0ktz5ojClIHHjBwtUJXLfSbsRfHFRN4Wr5JZN07Y/AAdu/bTQDsoQOvXlmfbcBkMaXnxs8hywycrfC4R5aRgGFOt1WMc6XwVbpPTeozFTRFmW1Twjf2rNzRkWtU/EyaY7GIG14TGjjzXIVvTwJp5bLoI+6x0Bi0wjWw/RBpors2qhA4tFVQoxru2nAvjdkZrd+WP9ja0NowSIMrYf0b8PL7sZ8Xj8/957HD4394/+Z7zPmR8/bk6Dnk9RpspE1DCbiKxTRK0+mxVRyWYvWCCD4A8EYfF3lUMPVJQBJloBAHpUAAG0a7u4TxyREg9ylg5LjzjdlY61kezvuTLkSgwOBgWgb13Ig939HJo5OHAFykPfS2hfNvq8Hv271PVZVOHzz+s8WFxcVGX4uPXn5VLS2C4JCBkCkB4sIwDMLKpmANJADRg0ZOcS3BNL2qL6Wyh1IpMAGmAHop2UlSMM8o9wiOISnx0/EzVHaoJnWZFPpT5XXiZFzlb15wMDDvqsKKg7MOJpz0B2+9i0SM01v66nf8qW1/A8BKWP9GKvZHDqiq0jO/8/Vfbl6pYdu6rfjGqa9hSZeS4m+sunhPTuF8abqNEZuPDMteuwsjtRyNUJf38EuOOQm6g2BflVUGRkaHk1hGjB5LXge+ZkAfG7xGASsOplFHDXW0Ov24/OplcsP2PxGoiyNvLyLz7bzQZB/2sR3FU4uXF/9oS2stn584J2NLYzA5eQVXV3LBJ8WXSkW0VP1cxm9PWsGya4WDvCIKgEiA4L+Vhm/Xg+RL1FVII7GlHNFyOG8cnHEpH7fVzxLul+pYbg/vfXVIwy8gtlvglnXbsLG1jueaHdr08IbdALIQ1q9Aba/j5Xfv281uxP3BkT989bl7B+7OJucn3YsnXkbWrMGJZ1dK6EqxcBKYb9SWcOjYk4lioddwn8ycwvXloiPpYlcF5wYjU6OYW5r3BBxBg6634NcLy63CxBUUyA4FWauBDJk0RnMafWVkCAv4T6pK2Ie3NeV7W4Efo/v3mfPngbn2wtZv+didf3akMyo10+Ltm7ah6FrfpmCFJSmFHqqg1aTjVtGLqxh0qfe9jIia0DsUEUT34kDCcg49V4HJ+lCuF4td3aOnSFkilcQGvTP6UiUxTqFdDO98X1dRr7cwNz9FJ+fOuO2bbtsycvTSsS/+1JcOYRcMjmBlqOZ1tiP7jhAz68TJ8ee33rXlb627e60eOX+SNq3fQmtaa2CLAhzEyCWCbhgBcBPJyaQnT3dUGYmttNuqnj2O3MYnigqyLMPs0hyujF72VfngDBgE0qrYHXqq/lQt/hIjgwI5o756FZpZ3RWvLpgLXz33W5inL2A/Mpx/ew3+bQ0lDxyAMJEMPTv0+wsn5xbW1Ndmxy6d1qViyc8CB/52VMYLlSt7ReQv7j1BkOpVnPTVfL2HZDCQT8oy3TipaJD20FRVxS+oHPQp6ZF9rzRNSy3D1EdUQY+MFgAJVcbUCnKKOzbcBrfQgdvE2PTgtp8AgF27VqC2bySK/Omf/mkm0IsvfumFf7V+YaPJ8oY8/dLTKKSDGgVhJg666oYTJkJDpUx7x5yqVbpk7NdrmRtjYFVwZexKAnIhpATVwl/VuJMgJlEJ5GGCKxS1Zg1ZRlq3DR5++fIpTOPf79nzGL+dxbp3xOAByOc+/3kD4NTkxc6vbhzYrMMLw25kdhL1PE/ez4SCxvLdVQ0lde0pqcf4GWWujMKWobNcRY1NYX24miyTlMHq1bvE1w+viqiXwyhTu04UEOf3hLbTXvas8C+NW0alUwVst4ttG27Hbc2tZro7rbd+9I4/DeD2L/zoF9xK8e4NNIQGB/WxPY/x+MHxf3zqj888+dCG+3hqYVSePfIUTD3zdZW0YAeCEzKVYe1Qu2ENMmGxRF9SK8UILkZlCF0hDxb1keP5KxexUCxB2D/XEzlRGstO8xvVVCAYO0fdRxYo52gONJAZcW5IaOL07C9hCc8M7h/kt7NY904ZPHbv2w0A9NJzr/4Rz1mqZczHh06BWJBbgJRhiVCFzlZpgxS9fdBlA6yBSbT6d/Swhb7m/hqiEwkhnxhP6Cqpi1ibdTE053LMURA6ANftLfnnWRE0uI67br0HM/Ozbs1da1c17m/8tKoSdqwY/BvYdPDIIKmqvPDF5/753KFJunfzve7oxVP68oXDqNVqIHcNHsPQOvX5OV3lzV8LaBMRnKx+wed6jqGxy5icn4YxxoPkoh4c6HVLMXHuKyrKQBTab+CaddSlz4y9eom6pxee3IM974h3f9tzeJ9ogZhY56/M1259eOOPr96+qj4yMYYHbr+PMmsgIFimhMDrOSDMsaRSyY019cWJqcQ5V3sbvVTeaU7+tcww1QAo9looVfl9wU9T/p+qABWByURETJTGf03ltMbwnWODOCQRfjoLMMIQAxy+eBQD61ZhYWh+48zR6X9NF0mgK8W7N3CN6ZEjR8zRF4+emJ6ebD74LY88WgyInL18hjev3Yj+/n50bTd5V9FlJJfRg6P3Euwtzmk5CEkEVQFnjOmFGVwaGwLXPRaGIht1oMIO3OVBz77SLqYSVQcCMvKTcfn6BrJWXftnWjjzhyemi0vFvzyAA7Pv1KF7JzyKOHEE4NDZF4Zf3EAbaH5+Vs+MXgbqxsNOURl/jb6Zelvu6cBX4PClkgcCN7mApNzRMwIRIbxX8dX2StKFE+PHdJ2fqqtO8oU3L3vwlcmrCgzTF+ZKmm0QSuns6rSWsVBbYHPfeqyu9/Nke1y23r/lVgzgF8QJrVTr32DRft8++dTjnzLTh+f+0XO/c/C372/ea1q1unvylacxvzSHPM8qsFnxbVagR+I5CYxcA62ZMPrxOjQGS7aLSyND4IxAcIG6JqSkSiCYoCN39SJSXVsUgFWFqdVQ78vQZ3LpXJijxYsLPw3gYuCs0/eKwYOIsGfPHj5zaPj/SdNmdqDRR8cunNEuB4y8FGXI7iRRQ0f9do1qrkCpAFHJs3z/vpflNxL/pdoeNPx+NYtllIGWilz0VbX8hNaKOT7KEL7SmukZl5Qy14+a5XF3UZgQDtZ10Mrq2LZuK8bGRmn99nXU2tLcTUQm6F6sGP0bCO0D9oMvfuXcT7zyuy9dfvCWB82CW3DPvPAsCmeRmRziyjRMUbbMxFUk0ZZpx/TAaIMzKOBwYXgIDgI25BcQJz3tNjZcYWoOXl+1Ek16T2+MgagiazXAObTRZTN6eHgBI/gdAuGdCuffMYMHoA/vfZg6F2dP02z2+K0bbqPL06fczMIscq57DbpQFVcmRBU4X9AOhbCgMqJUoR8OGHg/dCO9uXg4Aep8Ya1cCNxVO1EFFgvxSLnllEXLV37gGrl976hjtZWnABwLLCpYfrVQMNrGwZLFfZvuhV00aPcrbnvwthnAizCsbG88mgwssnNHvnDkey/+4aWFD2/9kBldHJOnXnoG1imyrIZCqkCrAMaJslRkS3XgWMMJebYLk4+UZ7g4fA4LxSw0B1yQiPJpnD+3xB6paSAgcYCrtJCJS0msoFknxMhXZ0AdIpOEiZNTTwK4rHsee0eKde+0weMzOz9DAOjJP3n6G2uwDlYsnZ04C9Oowbj8qgpmAkRQBX98Ve5d4amLePfKXkpElbnSctKBKgiCKnTDb2lVq4aBVB2RvZq2uOI/QIbQ6XawfvVarK4PYGppGhsf2dwAYEJYv7K9CaMXEcPEx579tWd/auLJiaVvu/VbdWps3D336pPomiXUMgNYRQbjq/IaBFJSJt97yEu8vAPnhCsjQ5hemAYyj6zUQJShRD101VRpwRF5BlqvH+ej0nidOyiyVg6qE5poYerUpLbPLz6uUIKvzuM9Z/AHDhxwRKTH/+jkb7pRubhuYKN59dJhnXeLYM0rs8kVBpAqGuq1ppMqip3VSjuu4X1xDW8ZT5CrCgpU86zXmMJ7U/vrJWABECLWImPG3Vu38+zclMu3t27t+9DAHiLSFS35N705+Yjk1KH/8rVf/cZfmXx20jyy5QEzNTqmzx58Eu3OEhp5w7dV0xAWBZ4F0+MIPK2ar/6YnDE2PYKx2RFwg6AcwbsaCDdKA48sxgJN8NoIEY9TcfHasFKgb00TJmP0LbRo+OAVwgyeYrC+k+H8O2rwAPTzviffuXhy6I/WZhv1zKWLbmjqCpCXCjXX1GmvGnNgL1HpnVmuLgqR794tUwZZLuNbRgnyum2763pzXGOxqhYGq5x81ehEJMzRW/98Ae679U4YUXb9Vtfdse7vAthCXyC3kse/ye0gCt2lhmbot77+H578a+0jnVceWv8wLUy03ZNPP4XRmTGYZh4m3zziizRyF3IasaHgubNahsmFaQxNXoar+9SSSWBC6hnnO4i5vFaptzpHoCBVrz6VFN9WotwAuaJGmWufbPPs8ZnfBnBE9+g7Gs6/0waP3Z/ZTQDo+a8+fwEzTNIFTlw8AdQ0Yeav6YGXYZaluhAsM+Ke36Wsd1UfW4n9evjFq7v2xohXk2le5/7qwrT886XPodrDheYKh41r1mPz2k3UkSV3y4e2rMY6/E1RoVCpXdneVOkeTnepoTn6lS/931/9K+e+NrRw35YHjCORp15+ChdGLqLW3whwWYZq5lWIKmrFIgKuZVjoLOHS2GW4mkJqBLD4eZkI/0q8dMu4nELRrocYSeE7ScR+7r1VBxlFo8hp+OXLBS7pHgIpBt/5Rf6dDR0PwBGRjr8y+Z/Hjo9ODNTWmtMXL+lCZwnEgAn4VSUNfXlcxfXdS0Efx2dLXnlUmHJ84uXKn6mMFGII71wvzDaKXNhlCjdFKBUm3vIq8eW1UPfXCfPjBcFhDLdLBbpaIMsM7tx2N2bai9R3/4A2bq//EIEU+7FCf/VWjX6HZkT0yqFfO/R9J3/vxPCDq+/F6oHV7uWTh3DkwlFQC6jlisxZj4gkhjOMrjoIC+Y6szh55TSWuA3N4vVnAgEmJVoLKHyRGL2RX9IrJMAxPNSXclgyACmazRzMDcsjdRo/MvIFAId1lxrgnT/n73SuGGEkQ6dfPjU5kPXTxOyMDk2OIDO553/UIBgJXNXXfjNvE3H1soxpticKiEUzuXpPbb/qjL2WwoI98/Cxqlvh5LuewVcjkRDvwalDt1vgzlu2Y3Wrn2trG9h23633AdhMTIoVqO1bdTRWP6I5gZ4++Qen/vdnf+M53sqbze233mKHRs7jpVMvYc4twDQzMFvk4pAXgpwY3W4Hpy+eRlvaIBMYaVKrNwC/uFdzMFJMM1XIL6is5XjXRFARZJnC5Iw8q2P6+CR1Tne+QSDFvhuTwr3zYeOnYHAEWCgWNm++f+ujxYAI1zK+d+vtgA1tuSq7DMXs53Wy2DdzaHoa9rhKfsLj4aOhx/l8BKCGXhNuSdf6AISr5H+rMV2KQuLIZbyQRLG61cJcZ4ZmdEH6qK914eB5pjb9MXaBVybo3uJ2BQLA7PrcrkPP/fLz54bOXP5T27fdsuqWu7cW40tjfGl6hArj0OprIlNArUUHFqcun8WiLIDy2LuPrEgVZBhKXQSN3A0V3nkKcs+knmDDEflWnrPoX9sENzPNbZ0v/Y/Ti+3j7b9LRHO92f972eCPgIlIdFbnBm7r+2vrHt7AI0sTdN/WO9HM6qnYEZFtJZi1RDu9lkdfnvdfa265tz6gVy8WkZX2TS4s1Shk+ftevUhoz/qjkf5IFAxGg3KQIZwZP48NG9bi/CvnN9hh+ws4DGBwxXa/mQjzyL4joA69aK/Y375w/OI91MUDd9x7J5lVxl4aH8LU5AxxPQP15Th++TRm3AK4Jn7KsUqvhhI5GUGY4hKnTYnNj14+DNP4Ni2HaEDR2rQKed5wcrrLQ18+9xmdwhfCaPQNoTq7ESGjqCgBeG7s3PALORueLmbc8QsnwTUAasHqwQrXCoV7iSuqU3G4Jung1cZeJS4MY7QURAsqu1xTr/71K/a9f7s26aZzRQnXTbk+BU/PMGRAjrF11RbUYbg2QLjlwc23A3hkJax/u/JKzXE7ptYvrv+xk/tO/+RT//rpEbws2d2t7Qy2cvziaffK+eNocxt5A3DGBs8evDiVoJwYviMxzl59LfjODaeclgDAOjRX98E2cmSuQZMHR8id199XKGHfjTsWfEOOt2fdpJlLc8/zuNNmq66Hzh/FXKcDTQyEAaAQMfJVXrlggOV83HJ0vFb46Jfv1w4QUgQOJIlelCRbKIP/5a9Y/Ssqnp0BYl/YEaTqL1VlgKUc5w9CWCBVOLuEJufYmK3DzNyw2/7hTXVswA9AgZUJurdlK7CIDRP9EwXN0i/OvTD3iWf//bM/e/TXjr7UPNHg7dktJreKQjtKDaBZbyAzBEEByxY2syhY4cJQHMGBUXiWG64w4qQMrqSnJlWQc3AkyAb6AFGhCcuTpyZOYjUOBrIMeT8ZfMx7FZMYnzw2ThtXb8T44hQuXBlCxlmYIzYQCiZNfhdUwfGVvUcVYllsjl7jvda+3NgrshOosCW85iuUR62Hd6ciAewLO2oYwgxlhou1CsMQJlgGigAxtiywTrBp9VaMz0xT67bVWHX/6h0KpT0796yw2n6zDgcAxnAK59HWHZqhi6N0gf7ZyO+PfvTFf/PiXzr/+JkvrT7bj+3N26i/scZqXgf315AN5MgyRq3IYCzATiFOIZrBUe6RnRGfXy0ZCVLoH4PFvFZHVx1qYFk4P0XtK50v0CTNYuc7Nyjz7hn8AThVJSzgFy6+evFUbT5nZCQXh0/DiEXmODHOVHUiNVnXa++aOqPRI/NrqsP2ygoto7J6Y7FBmJ1H0JOP2OyKAilVcNs9U/sSmLeDkKUwCFkAftQhlrFl/Waw1Gm2WMS6O9ffC0D37t27UrR7u3xOqOAD4NC6E5rF5y998dIPPPeZZ3/8/K+fnu0708jW8SZt1Pus1lSz/gy1Vh21egbNBNY4dOHgOAMxITOKzAA5eWw9KQPxvFJY8GGQZzU47SLrgMePjVuM47fD57mhCzrfsFV2JwyBxhbPLP3q5KEJXt23SkbmLqMtSzDMIHXIRJFZBVuBsQK2gSK6oigj6mCdTbvAK8HYihpMVLSxYj1r7LJdlpFgOJHw2CKo0vifr9pd17+vCKxzfheLwoX3hwuv43dyAiMKI+p/dv47sVMYp8jE3xpRUNdifdbC5uZ6np+b0VXb+u7BanwiRDErIJy3y9PHws4BWFUlBcyux3cZTOA3rvzOle967t8+9ZtDv3YK6870ZXfWb6dWq1/sKrJuVU3M2gby9Tnqaxi1hoVmgoIsulqgqxZWBVYdrDgUKrAksOxQsAPVGZmy4LLwzPHpc7B4KSDr9MavejfovUIlffPq71135MG//MCa8cXL+Ivf/hfo/rX3YaaY9rVQrVTnCVByqdhFVJbUE0+EZxysCAukP5ZwSby2xHPKwSssoyU7Qlm+LzOJwEsNl+I3rx9epSeOlVpOQhqlDJIBs0dzkMJTd6uArEOzZnBw+BgOHH7S9hcD2anfuPgzE8+OPIY9yDAIu2Kz72zHiohcSMs+gvvww7d+6La/vvGhzbf33T0Au57Qri3Kki6QQ0EsDFcQpCtwi11oW2GtAA5QKwlTT4aR5zVwX44+tFznq3N0+gvHPkUz9DuKGwO2ebcMHtgFg31wuIf++cf/9sf/8eLWadnW2JLdVtuGmcUJOKqnWfa47Bn1wAaQF+YjYoD1KlhuabQaKqRaSfmpnFPWMrBJbRRNN+EJlepsRXcs9c+FEtttKVvEaWEoXQqVE3uB+pjg56GJGQYMEsC6LmC7aHGui7nTQxePSg11M/m12eMXHj/9p1R1jmg5P8vK9o5EvHsAGqRIWtYC8F1rv33td7fu7P9ra+9bf9uaB9cAW8jZhqIjBWzh4JYKlUJhC2EjgHGAFSFkTMYYUAPoaFdWja/m0//x1cOzT04/smfPHh4cHLzh9ZkbPaBhguL2ow/97Q/tf+Cv3FWcPXeGu1OWllwbrHUADM4MxARSAVhvrIFumJgSCWBVbupaslAaBAbQ07qTXkaSSqRAlVaLN24DVQ6yQQGNRwpBkWSK4vv0vHVPMdEvQGx8OyfCfpkyT2pZCGxRwC11wR3lVt4A1wh5vYnNE5vw3C8//cjUxanDYZVaKeDdKMPfAaavkfXdOQWAAWzA7+VbajtX3T5A629fj8aWAWQDNeR9OUx/Bs016MoBAgZyeO6zmtNWrW5nvjGXv/xLT38WF/AT2AET6gk3dMtu8Pu53bt2G+zDUxOnx/41H7nn769f3ITuvKCjXXDAK0d2Eo9xX4TAepGBQEyRIUfGOYwxoSeaLL6cSQ68waLFVcMvGkYgo/dN001UUkozsw+9NSsdaxp6rqQYkcoKFjFUiAuHg0vwy4QrYC2n+qyACoEpMrjFDOx0HESLlDHY0JqBWp988oc/ufQb/+43sGfPHgwOrqBwbtAmOACJukPYAaKv0Rwm8WcK6n7rxNmJjRMLE76ysh59tXWNP7vqtv7+eqO+o746BzUMFKYpKhspA6imWGy2zOihcWAS/4lAqgf0XYnW6F16T/9l1+B/Rg6DAuegCKz8YRnKANjKLSq3WPa7rSxd9i0uZ/YtPP6NLKPZdZZYCw+2LkBYwCsAIoHhpnB7ZSWUv2mq/NoTFVYqRZWzGx83AODDyCAYwFa08E8h+E1cwf/xwYzW3iZ21uV8JdcnC34zq+BrduLf0cuKlvGar2w3Wbjvfbvfd8FgB7Jdj+8yV7ErLft3s6xa7962CwajIGxa8WABXinX8Cgrx+a9FQWUC8NHwTgIxS4o9sGFRcJ9cA3+ja+o/nPuAOHAsn7qikG869vjjz9uDm88fPW1tB/Azjf4Ivuv9+f9b/jzBHFOHNl3hEYPj1L826fNp9/2MPox9xjv37ufn/j0E3ZZBOtvfNuYbpbr9OYw+D1g+jTJa+rq6tvz6fVNHfNKEEbf/AXxeo/Z9PAmjRfm/r37HRtWcUJ79+81ALB//34cGDyw0od/b20PAmgCeGF5DWDF4F9/+xYATbSwFk3sQAcvoo1zsGAAJwBMrVxb7+r1Q//s//pnf2E2m/3Y3OIcE4DCAgbG1pv12cWFxXVSCcgEvjsBjvmLhGEjf8tgCHfh0AEkynr7aSTxwn3oBYhK9ZUBAo0PTX7EGFpgYtta0zpDTDI9NvPh9kJ7u4axNw+3UI97Z3i56RBLeqfs6c6Tpnyy1tiCVRUR4jw7U+trHJ8fnvmkc342wmUCqDxoajnrrPv61JmJv4oRnAvHSz7IBs8AZM1H1/wr7aM/3+jrc3WTs8fTC5AzrHTud5miMApRB7ICcgKxChQYIcE0OSIiUsCE3rgmZRlOOuAOVvyYLbQKpuHKz77Hb8IEFLFBnmXIOauUXnyB1YN2jJ94qzL0lMKUSgA1+1tHW6tbp7wAETyHKVcuWCXuzC9tHljbfyUzjPGhie8W1bV5ns3ccfdtBzLOeHFyYewPPvPFfwOgc7OEhhE48sldn/yWv/FP//or52uXMD45Btd1mEcHXXQSHZiNo8+EClPwMi4JAZgYROwJI1QSulEkqAJ5iaCAYvMMM0ICZvLikOTlobXQEnEZYRaKIBTi26mJZ1A0zW8455JyUBIVSS1YruA8SlBX4SyKroVawDkFWUEtA/JGBu5kxenfP5oPf/n8/0zT+HXdgezd6L1Xt+xdfG9DIKf9+uiGBzf9b2s/vhVuFaGv0fSWagiUG1DdoWOcdMhBAGFXEFmwWqgsyWbqYDOLgIQB4RS6qwZtN1VY56CkKLRAURR+iCaQXlIQFxSVZM5MDBN07DKTI89yGDBYA3Q36sUHmSEKprx8HQ00R/czlSQKhjMQmUCR7PcBBTLymILtWO8xAIZQq+ff0Ud1PGAehisw9MVf/uJnd+zZkd0U4f1OMAYhj/7F7/pTz808L79z4vc6NVPLpQssmQ5gg2cOx8sF+LGonyaMRKLp2BGDTWSRVRD5+5gZKhGjbktDNQSTZ8gafsqSMoKwX2AIpjK/5oeRWdW/5DLpp4ToJII6CSQX5dSlqiQsBSrQba8my1Dr1Baiaol9dKIwBkAXihGTj50fO4lp/JbuAWPw3ecpfDcNXh7b8xgP/qvBY5OXRg+vMmvvH6cFjC3k3Gh30e0nmEYDWeFYjDIZBqCsEC8f1AFlXVZ2kYxKYeDFHSPvGChQBDNgMoOcCDnVQWJK3ToQDEduci8LTGlmHYmGilU8W00YbY0MtCTOe37jFUWICEzGQ4E9EEeVjUf7MwNwQXw2LBaRZZesn6cn9dKWDnDtjhydOmzHNyxkH/ve77jzi7/8RezcuRMHBg+86/a+d+deGcSgmanP/6VDsyd4dWtD7Ye+7ZPGdQRi5+GUS7HPINSsQS1YSQMYSv1otHjSRy8i4klNVVxYV/1xLsShUAuyXmbZ5g5LpotjY2cw3VmAzb1nZqE0L+lj9zDX4DydmYbYK3EgqOckEPGqMATPZBOlo+O1UFSuh0hPRgSwA6SrgPVEqGzq4HU1zZUgZ1zhLnT+DoA2BmFwE/Te302D18H9g4YWaHTyxPRvbr9s//nahwbs6Nw0TwyNA/11wGTgAGelMCQj6gABMpdj2+rNlGlGbAwyA7BfwoNnMH54QRXGGI9fr5AOGjYwbMBkkHGGzHiva4hhIjGhMYGVhmFCuO8FDExYKDIQARllYDZQBZjDe4FgnFcJJQ4khxy9PIFhwJQhI/8eBO4hRBQV5K2c/+TIAX75zHke7gx8CsD/jZ3ovtsFoD179jARyfd936MP5g3zZ4YuX9KP3PEIf2jNXZiYWwJ0EUoCq57tFxRFHK337JFwFAJLHjId6Z015shVgRH1z3eqftqxIZhwUzh28Qxm2nOQWhCJUC9R5iU5g0h8Su8Cn2Agk4QoRGKkp4F8RaFOA3mJIuSW3utXdor8dlCwAGQNVAhd10Vfv4GhXJqdurl8ZugwRt2fhPTnpmAhzt7Vdz8A99iex3hwcPCXlo7P/70ND926cWmjVZmbJ2czkBDIOW/AgQwuqARBlroouIuBvhao8H9jpUA8w6ACYOMNmI0J+WFQG+Ewm84ETlJVPrwHGygchBjKLnGJKzEyY0JY53xGTgJiEwCYAlICGwWx9/QOnrec2YeozAwDgpqQ+8OHpjF39e/jJ6xIM9QXDW7v204Hl06goM5Dt9566/pBGhwKfvPdy+VDOH//ow/8BbdGMH5iyt22ZktWzC2g0+0C6qBUJM5/oOTijwwEPr9XWGZYLY0Roum+OEgVlzdRRVG3GF6awEsXDmOyOwPTNAHebGFUYQDYwCOtUEAozU9Q4EOI3j2Wezy82qd0fs7BL6kcUVCB6DR+l/Q6ZH20lhkPmleCWZUjp4yyEcLkibHfBECDRwZvmuL4u02fpINeS2ti+tLkL2ZFBlpTc61ta+Ayr6EuxkHYwbGDUBeiXTh0YdliamkSHerAcheCAo4FMZUX4znBC1ZYVnTJoSBBlwQF/My8VQerXpyyqw6dcFuQf04BRdcj+WEpcNeTYBEOnXC7CMEiCiyhjTZ30OYOlqiNNvnPpNqFaCftKtZDL0QBpxCrEFfAuTaca0NcB1IUUFi0rcOavg0gQ2iuzuVv/70fzYKHfdfDeQB13lj/1Mnp05TXcx5orcFCsYQOt2FJ0GW/WyPoGkHX+OPaJQ33OXS4gEMBqIWfOrTxaAOwAFk4dCFUwGYF2s02Ts+ew8HzL2GG52AGjOcnDNwDKoCLxJEad+/JEfjkNXjtyEwjLnCkC0Gd9/CkYUBLAXK+VRAloxh+PJpEYZxJeHAxDrWBHI01NW1lTV48056U8/KLqgrsu3lgtDcFX5pCaeTQ2MmZc5Nab+Zorq7BkICoW86lO39SQryGrFZD11rMLS16dU5SqHFQtlC2gBGfV7P1O1lYKuCoqHDlOfi5dgchr/Rq1YaFwJNrIDLbBFINcRZwDuo8+SarA4uAHIOdAVkGW09MCQtw+DuL8feLgKQL0sLv0gHEBcFBAtm4K9QV6G/2UdZfs7YftYMXT+8EgP3Y/26eNyIiufXWW/vqmwceOjt8GresWk91bmDJLcGZNowWULVQeEIRVR+CeWN20GTUBVQ6ACxEO7DURUFdFFTAcoGCLSw7OKNYpA5eGT+BVydPYKHZhtS9qjCDQI7C4BXDUUS+xklGSvJRkRkhchZSGp6KAidBxTjk/iSBoTZIf/tKfeRkMBA1UDGewswImmsboBZJM+vD+JnxYwBm9u7de9OAbm4Ogz8AYWLFLJ4efmlIW0ucaa7aaBiw+lCc1edTJJ4+iNXnyDCEucV5zxuuPjQGMkDZM92SC+OsLggBBk/C6mmoILDkYOEgsInNVoNijQZSMtGqWo1v9cVSVCTSpIqYPCnA4kdzuwwUDJ+rAiiI0CVfxHXGFwBtUCN1pChIPWEiCGoJzayO1fUWunXC9gfurvuIeue7drp2Pb6LAeAv/OSPPEIbTD45N+NuW7eFMu7CSQemEFjtAmShahGJQhTizwFJSpEEWTBBFzoaQcqZvWGRFOCawzRN44WRQzg1dw625nx13ymMRmlnpEItR07IyBcfOOU5tPCj9oH39oBJfPME43sxiWetSp+YOOmpSpZG6JIDq6BmmlCTw7gMOqOYvDhWAMDgTcYzfjN4eFW/bE6Mnxob71xZ1LyVa2N1Diu+zqHieoUZo7FlQMe1sdRZ8BeVMogzgI0PBsIFlP4RIKSBesiH7JYUlgEX+7hhIYgkHLHIJAovM8SBZJNR8VUKCxvSDgfnfwv9+sBpF8Aj0cNU6bX9NerxARSEB33xiZEZRsPU0C4s7nr4vk7Iod+17aGNDxEA3PbQ7d893B7JFdBtG7fBadfrrKmgSz5KitTiDuqpxuDZW62Kr2+A0SWgA0URJL98MK1w5FDUBJcWRvDsmZcx3B6D5j6/N+BQ3Q/kIxTPc6AiF78AG4SuS6zAV/TjRL0AqTh/XfnuDAWV1/IqS+co/I1SKz5gAhhw4lDrb6BgxRqzRodfGVKZlS8TCNh/c7EO3xQGjx0wBJq2o8W/nj4yQXVhzVbnoIzgCgd1dI2GRmCVZWCuPQ8x5eoe22voYZ/xYZ1guZpsqSjrtHIhqDdeLzTpI4IeOWgN2UUCj0SpKw2ePy4zFZkrCrJT4Z+Gx/p+dQT7UCpQKQSsQL2WU7fTxqvPvPwJAHh458PvVohIe3fudQBaE4ujf/vM+BlsWrOeNw9sgi18ZNKlAo66cM7BVXQESjVfnx7FyEgQhBp8rxwQCytLaOdLODx5Fk+efxUTmIfLohDE1ToETJyuiMQcDN/uI+3xLGX+How8cSKgZESq6h6g4tw10YxTWL8VKgxnAFpFyHJG30zGV56/RLB4QqFYNvuxYvCxWq9QwhX8+9Enr0zWx2psslxqrRzOaoXDvcy7IjUwMWFROuhox7PKhH56REzFE+2NNjLjUgDiRUHJUlFWoYkI02vVh4pyUpqNj5PyQq68lsKV96dIIYpdUhymCJVrl5aFSLcVqbo8es9Xh3NmdLodLHY6t76bp2nXrl1MRPrn/ur3f6xY271taOqS2775Nq5xhsIVqbDpxMGRj2zE+/XA4isByIKkI8CqyAWoQUGwQGYxz208f/4IXr18Gt2mQprk07MI4AjRXqKHlth6C+lUaMNFjx5XaA2CAbEV5xcLSkxICTMVC3tURmLlDFe5yhMB5Ah5XgMyRZ/pcwtHZnnp1OLRh7Y99FR4sFsx+Gt5+V1gAFMLx+b/YedYl4yto9Gsh2opoxchFQEu3iOKAWYX5sOKXXrY6tD99einl1HSJwLNtAgkJVkP0qgy3rrouQJLT+XRFXPXQFcdoJxh9xgDKvn0quQKIhBnIc6hW3SQ10333TxJD/0dH85/646PfedsPkddKnTLus0obBeOgCKAWkwApStR6eWpDIPT9wrQWweLLhdw/YTz7VF87czLuLgwCdOsw4BArtezXxXnRQHQUIBLRo4SOEMBO5+uoBiSV4y/pCqj179IEFF3CioEda6BnOqA7afhl69MYwq7jh492sVNOKty8+QX+yB79uxhjODzQy8MjTSX6pzluWZ5BnFlUUwlirN5pRdmAhnFfHcBC3YJJvMQ2Fh8iYqf1yKv0Hg1VETsqvjuiMSK6Ko0SLFMAyNIDva+RqoBILV1KNQeYp7pvXyICkKdgioXqSJKXBce5y36bl5AMZxfN1lM/9S5yfO6dmDArBtYBVsUAJOPjKAoCLAIubo4FGKT17fk6ZudCtj5MN3mgoVGFy+OHMVTF17GlFkCtQzUhJqGLXXdJMh+axT7lLKNxkppYFrTsY3lVfLtOQ+0BUeUo0ZZqEq7rpoHBGyEVKhV47WhzvfsTSMDWxIadjx0cuSrKHBYP6U3BbLu5jV4QANAYWHs1PBLMtJRzmsu769DUJS+mX1LJHLfgb2qn9UCY/OTHrOtXqQxPS7kiKQUoJbRy4ZwOoV9Ze3d5+Sl5FTk0/OOWFIlOMlYUGU4P7RzVGMt17+vCqe8Pb1OKBwFGG5Y0KLRx2jBc/DZTvGunZwdO2CISO969PYf7L+zue3SzJBsXbORmlzzBbSQlwspuqwo46IyvREGhCRky863SJuEGZ3H82dfxLGxUyiaAOUIeAsbdP+Qjks1H/dOOoTdoV3L7AUgwooeoi/1cNnk9f2onlhN2HmS4ESEQFKma/EcSpIiV4hz/hwHcFcnU7S0D+MvD6MY7nx+D/bctPJgN9cHGwUplIqL3f82fWqSMmkSN+peyZMJnHkGWYKCSXuoqNgw2p0lzC0tBIZbVwnhrrG6UO++rG2Q8rqrikyx+iyxIBUKbDFcVV+VhoaBEXFlka4yZSWhKi0RhRa8oaBsA4IIFoKOtSAC2ovtd+187dzrwT7f9ece/dBs/5xa6ui9m+9G5rJKcTPCW+OxkN5j6RTsBFJ04YzDUgs4MX8eT51+HiNLkzCNujdYjX1yHz6X2YBnEo67Si87cOrkqKb7jIdUpglJFW+wKuVnq47Bxvw+tlhjumAo6MSqpvaecw55qwGFkXyxzlcOX7iAKfz2p+nTEhhuVgz+esU7JlZM43MTh8Yv1+aN4VomaOQoIL6CHRKzeB4BpEkmIcXk7DSENQlUVFnuI9OsxHBPrzZ0iYy2lWJfdRGIYV61Dq+h9SRJpdLfj9AG1FicCwCfMloow84SbiohigkjmwC64tRkGe594J4/BoDD+w/f6NA+hvPN/m0DP3p68Ryt7uvnbX2bIIUvelr1qj5RNVdTNKuVRqpFoV1IC5imBTx//mW8dOlVzOUdaCuHDfURDjMPcaCJKnTksdQhosu0wYLhOoEmjHzw/K5SnQ+FulilX85W2EN9XlnIY6me49yjKCjLgAxoaKad0/M0d3z2NwAqQji/4uHfUE/+Uc0ATE6dmvg1Gl5CXjdS72/AwUFJYAzBMHoqvojhOQNLRQez83Ngw4mOWpeHgpXinZZF2Wtc5lqRjq7ITqPCnkOUquvLmnHlhJhqkL4K45dVyevwiopqtT/MZQe6buscao06mqtak+9mdf7Dn/jwt5kNZvvl+VG5dc0t3JAMhXY85iHIgfn6hCZpsCTR7TxaodsQnF68jCfPHMTQ4hC0ThDDKMSjFggCDfPzUvXCoVimWg5HIc6oVyrxZWmNexaC2G6jmDahel9lr/TsqdLCKy+koB4sglqrBTLQAclp6tWxSQzj54gA7Lt5adduvlwj8IHriP76xCtXbM01TH2gBa5zEI0hwCCt/vFrMNhfeAaYmJtB4WxJTBGlqGKb5Q23DnrqecnM40UoKc8rPX2KHKopQVoiJOX5cXGIiD4fjkZteT8VRkQonGBBumg1Ghi/MuKHnfa/O9X5j/zAh79nPl/gpaUluWXNLWBBBaocFjvxoKEYzos6WClAdcK8LuClC0dw8MIRzOUdcNP472891oiEQitNevrscV1V+DA6LQRS6m/7cxBqLQ5QVzH00PHQEPLHXDzi5eJEXATkSGrFxZEbSjLfcYALzDCNHJQZoYmCRw8PnQAwHgqrsmLwb3wT2kWMAq/Onlz49cZsjUxTnVlvIBkBWbUnSwCML4hFMJshtGExOTfrJ8+UQGR8Xg2BoWW67sF7U+rx9oJynBCcAKKUxiZVCaJUMWNN5CqRICMCaySZdjQJl4gh4oUVC4eV9NeTOghhyRaYxiJqGePiiTPi7f3GWnwA+nDrrnWPXlq8ggFXow196+GCVi/EeRRjVPYhC5B4AU6yKBoWp2fO4mtnnsfZuStwNYKAYC0Fmwzz6yJwgQwjgmFirz0CkYwJxzmBaioBOZEP4QUeSus/FNT5A8tUAmYkGC8LJ2y9Vxb2CEAhXxwmCdcWCIQMRjOIEkyrDtMUzUyDF04uTRXn3Y+r6k3PLX5zVhP3QRVKU4cnfmHx4gRa9Qbn6/tgmww4B5YKdREt68qqz8NmF2bRLjpBmdajtlkjfLKyuizr70acfLXlplSpCqM3lyyrxZV+e8Xr4BrIMFQBIYhw0hyqsYrvoGpBECwWs97rdwXHXj2cvwsennbTbvf4rsfrluXbh0auYMOqDZwbRlF0YFXQZocCCpCnalcxsCKQGmFSF/DchVfx3KWjWGAH06r7eoeUNRSia7OXelagUvCHgi5gRY09RAMR9aaBV6hET5bnNWAD4hhu9OwxjK8uHfFNo1uP0FrydSJHDo2BOiS30ixyGjs1eQYdnCEAuMlZlG/W9oEws8Lipdkz40dWmRahLxf0e0RXAkwQPPcZtPTmwWs7sphamPEsVKJg9Ss+LevHl2pyFaNE5ZZ8E907DkoGv/wiTbr2WubwQK8wplbeNEaMngUGnh8v7ESAOIGyxejsFWQw1J0qcOHElRGf9dw4xpvHH3+cAdDz3/38D7VXFetn2gvulrW3EJygkMLzy4nCiHiyEvEz/oumwInxc3j2zEu4uDSGYsCgWyN01KV4V5b11VOOHdthlbZbNEc/vhpydEkjCP4EOM9sQ6lVhzL3l8B+o1RhvOlZ9csaQJpvCMg9Yt8ZCFyLXCNkfQaZMaiNkU5fmv05AISdZFYM/q1W775HMwB28tjEV4qRNmpspNHfgKsR3LIim1aMNxlwRpjrzGOuPQ/KQm4YYLXXfW8pW0lS9RTsWwMSim/VT5HqQwjvQW8ssgsBq899U83AAJrBMeHS5GUxlJnupL2ydGnpK6pKOHADWz67/MdaaBZ/9VIxzLV6rhv7NkCcQ5F5LHxsiohxsC2HITuOZy4ewuHxU5jP26C6L5SFYnkYP9W0GFYjLF/LoKsNPTDachxRjSQWHEJyiSCc0CqVGAEgVewDrjpEAJSwDilci1EE9arFkCQ0BQSCZn8DruZkdbbGLJ2cH5aT7ceJSW/oeXm/GTwOQAmE9un2/5g6NaktzSnPGNrMYF+Dwn65xxYDjM9Mebgr+3vfiHJFkpcOUN2YO2hlZFKXLTkxpMey4ZzrLSwAQrvRgUjBnAVvkqELxaXxYe1rDKA9330VwMw+7LuRbDe8m3a7O+/ctBmr6LsvTF/ULRs2mv5aHwpn0YVFx1mPoW8QprNFvDRyHM9efAWjbhq2T2EzB+ccMmeQUdlFp0qkVHr1sgWaUqYU+gdIbijEiVSL67GdGokrQiW9ErGl1w3IPEjZBUC1Hx9prpykcL7ns5GgtaoFUzfab/sxfWHiFwA4/ZFP3fTe/eY2+B3e1LiBe0ePjlI+b9RkXTT7mxA2KMhXtKkKjAltoFhNJRgsaYGZ+alAqJHkXz14B+pRVVHnnSRBpZVLhBwCDtuTOljPxMOegEHgAspMwSRl7o7SY1Al6WclGAU4JgjkvYYz/uJj9WlEboCFYg4TxQLWUh8uHz5rAWDfvn03zrk/vosA4Id+6i9/jDbS2qXFadm+aTNlJKHtZqF5Fwu1No7NnME3zh3EyamzKPIukPs5AxLjQ2rWEl6s8dLznReXgEYhChNPDsqBUpzEJWNMCAh13vNaTyTJ6iMvp/5cMnuAjFFCJgyjDBb/N9bErYnQFkiwbfJ8KAEZ6SMOG2kxHGD6ckgfYyAbQPfMIq68dGUoFp7eC1t2E3t4AZSoYQ7PnZhe6J5baNEjfUqtRSIGxIrnnRN/oXDyyBSq3mEyzRhML85hoNVCq9YHVgoaFlqGhVqG4NUQk2JhiMrEQYJ7MXz9tbLEhYTX4yoHfqltI+n1fDvOECFrZRgaHUJBorllDF++/GUA2PeZfTesChxm32nN1g2PntTTyI3Rrf0boe0uTE5YzASXZ4ZxZvQCJot5oGmAZo6uWA9SiecHKCcCq8dHfb8+RWaaKnMVquhwjipKeyKeP1DR23uPvwdFb89uHB5CsfviK7Ce2kql7M9H2LVWxScopSBGABGL/jWroAw0uIHzh04Acz4B0H3vDcUzvok/mwAgd1m+jEv4c6NPjXSo01DJWDnnhHHWQIElsS9PnsQShsKMjeezG5+b9soQGimMeverrbUkzIiUx94bLK8cvA58N87IBd68hMWuFKn8xauA815T4eCkQJcLnJw8j4G+fnKTXUycmjoBEG6g8GZE12m2yjx6fOIUVq1aRavr/aAcmHJzOHjxMJ45/zLG3CSkrh777mzqacdKeWnc0rNXe91hBUy4h2pUFHvusaUWC28aaykx3w9eWnyw5+sGzkN6Yw6viZ8uRHBRpTeAI7TE1wAiYSwbYHGgTMENBgAn4wWPnhv5Igr8iu7Sd10k8v1g8N7od2iGeTwx8fLk033DOTW4LpznsE5SaKjE/kRxhLSWq7+Kg2PFTHcRkwszHpILzx3vc+WS0qjqgpJfijP0se4eqvYarhwK+9U9fE2MO3FYR6p4jJ6BLD+7xQmkazHfnceFiSu6vn+DGT8xtoAJPEtENwzFFdF1P/YPf+LeaUx8dGR6RDds3GDmeAEvjB7FgdPP48LsMKiRg3IDqK/Sc+iIpMVseTdjWW2DIw14AE8hji2EQRZo+LtyoJP21Xl14h8bUy7xlXvygxSJTjqy2FDC35UDShE8mXr3FKboNNJWlxFDwRboM+gaQQMtnX5lirpnu08QCBh97+h6803/CQ8Ae7CH5Zz9+fahcWqhjqxRBzTogQWgBpigldBOAwqG41glA5NzM+g463Ha4auTXj02m7DbqWgXJ9l7izxXocFipT4hzyLSLga1ISVQ9LQBA+g7EWWanDE+OY6Fdlda1KenXz55GMDYY/LTjBuE4tr1+C4AoP4t+U9M5eO5ipOZhVl85diTeHH6DCaaXVDTgJhhOYcjhnDoU7P0FOOW00X1FDUreHgvN9WLY1fVtJBSQNKlsD2ufU56MO+JaDJW+dNYdTDgOD0ZHEXktNPKgh1783HrGAdeVYdkRrHA5tLBS8MYw38QFXovVOffOwYPuL26V9HFl8cOjVxozhqmWi55owG2McrWxKCi0evG3kzK7YGudjE+P4pAP54IccEUJKe4NwNXAMIhvwtMptTLRxfx7y4KIFS68EbZw0VjHh8QeI5cGtv0rTw/IVawoJAMddRweOy45q0ay/EFmjgy9mkikkG6cYSIP2p+1AHQvk2t3UP2Arjf0ZWZYUy5OXDDIAswWg3jrj7CARQMcRSM1LfXnAttMtWSBFLFU1qF0yQuQmIZqgxXwtrLXnsYa1ABXOi9e0UZCqE8wQV4rglhezlH5SMOK165SERgnQQxiqACpGFKXiWRbEIzqDKMqaPWMmhlmWufXcDcianfJWCc3gO99/eawSvtJgYwO3l24v+zdHYBrayp9VWNQBopCYseh2mYSrZRf/J9OKgGmFqaxfTCrM/xg8HRNQgyKuzFlR4/lYMUlfwyLhDOlZRVPaSbFe9T4rjLNp6ov+iMEjJDmLXzODNxSTYNbKRzL5096cbxByJyw7w79oBVFD/0Yz90b2ND65bRzoRQn2HU2Y8eFwWMjbj01PQOubn29L+JKjzxIaLyYbYPzdMxrXjjMtSObMWew9/v5WCLVoZiqgsCIotN5ec065ToqyuAncqZjSCtDAR2/mexDoYJBanWFthMPnupgwv4WfGYCMF7aOP3xKfcByEiyDn54tQLEwuriiZnrUylZeDYRcKhCt1YKdQY2zAEwEJRMDA8O44l1/EqNcBrjMn2ElZeq+OvlRy8p5cccgtByP9Vl3HhlItA7DKAM3BXUcsUxybOYKldUP9kCxdPX/5ZAKDddMPyxMf3Pk4AqLW976/P9S81J+28SpYH8oeSHCJNA1fooCMAhpPxeqOhyjRa7HlLHGiJOVhI0Ujgjc0qyGnAxZfKs+k4UxAdSS1P79kTAYlIyOODtw/wat/2Cz37autUS5pxckBODBULUYv+1Q1wveFolKh9euaXAVwKjmjF4N8JL6+PqffyJye+nE8QaqYppr8F592Er8CDej2vakLWpZU9Zyyii9GZsTBPr1fNW1fz+DgQQ1H7rMKcWn44Kb1ZpVUUx2Yi19ryjoCmTpQLTD0EmxV4aeiY29C3keyZxROTz439qqryjSRU+EvZX/LV+Y21/+miXEbHuKsaGT1Y9arxV6rriWsu/Y6eanjsdatQqdsWuf0T809JRlFqU4bZdPWKr5AqUWWs2mupFRAvEPHtXLXxOZQiBYmvkybjfAggJDANg6yvhgHb4u6pTjF/tPNL8AXU99zG75lPOggikLaPL/z8/IUZamg/slorECUIKONSIKLCPGMrI6iQQDqZE6bnZzE3NwfDxnvzd2SVCjPyVdrsZUM0gG/5OO2AGjVcnLyMkcUprM/X0IUXTv8KAOzet/tGVoFJRPBTP/hT9dsf2Z5fWroErjNq4tV5l7cuUWmjkSJVxLmnNh4WukgjhSrdUDwmpXEqvC4fwHBxSjGNzXpKMHUO4hw4LQ4+KnOBVShy1qV2XGjPkRIMGZBy4K+L4tKl+oyElSUSmDZW96HD4lqzzHMnp4+gi5N7HnuM3yutuPemwQMiKgSHl4cPXTrf1zFcqxkxfX2w5Llhohhjia0PvV0uJ95YFEYFqDEuz45hSbswhlIeWmLkSubJaLQaQsgkaoFrVZ0rYTu07BWn+2L1mCsUWwqyApc5vHjhqK5trjMy5C6/+qVjv6iqtG/3vhsWNu56fBdDQbUfqH3XqM7eNT47KQ017DQiEalMUWJFPRJ7pH55lf/Nh9fR+FO9JT5G1IfwVaIA0Z77JXDSkcuAgkEuyEs5H6LHoR1NMwmVacVKSKHVIRkvLAcK3t5/NYpdVzgmOFYIO9RaNRAZkUsWo0eGfweAHfzvgwbvwe29ZPAaKqITU4cnHpfhRWo0SMyaBrSWVZhjlw3TaEU0Ikg+GwCaAQvGYmh6BMhcirUTO23gRBL1zOpaoVsW0p73uarN1BOuhwZdyuMlHfhYrBJl1Gp1XJi+hOPjF9325jYMPzf0WQAzO/fuvKFV4F27dvmv1NIfuaJTKKwVLCqsepb56kShqHhCx2VttIhej8XQJNiwTHY5cseVZBYoFXjSWKoEygKCOvKVdDFgZbCUrbSSPNrDblORNDDvUGVCLkYdBgHmHCC3cSqeI7c9FI1WA8gIraJpJo6M2+6p7m8TEXDwvefd32sGDxyA27NnD7sr7mcnT02dWlNblWV9IlwDoKbMuyu93KQyUgHGCdhrxBnGTHsOo/PT4Nxr2JmgNxZlpnzPnq725G8hvE/UykFoySghD9j6dt7B108+p6v6V/PYKyN4/r8//19VlQ4MHrihRaFd2CUA+l3T/dDo7DCMki/ICwI3XKB11ooSSzSVqgMNYbuGEcJ4LlTK0daYyycxjzBRJ+IZa8gFxFx02iKBzEJ6OOUTuCZ0AFg4rbgM40E7sZ4Qq/rOXfP8+MyDkIuAxKI20ILW2NWmiEdPDh8BcDTUk2TF4G+Alw/y0jMTJ8ee62s3UMtZsmYOuQZ4Jv2slOR+qxUzJT9GOzQ9itnuPNRoKVMFeg1iBiTgTM/FEkNb7R2euToCiK2koLqmAq4zXrpwGMOzk7IFW/joE0d+DgVeDcqjN+zC2rNnDxOR/q2//xN3zrYWbh9vjyj7tjQ0tMN8v1vTfLkqJTKLEpbq59ZFJDARhZZabJvZEMrH/N1GSWZPOElCgPNMM34WOoTa1fMbFmYO3HUe71CFyXrqaRIKwzAoCS+cpPB++QKe5jHUQWsEauXIkSsuFrJ4Yf63AdibTS/u/Wzwwd6UZk5OvLx0eg6rzQC4nvkw+ypmmd6BjVRAEiQIKEjRJYtL0yNoGwfLfnKrOg/95r05rhkJ+NyVAOcRXl0UcJnDyMI4njtz2G3ffJdxp7q/PfbkyD/YsWdHNjg4eEO9yMN7HyYAyG8b+CsLqzpoZ20h8RxvBh4nAC3hqlW+t0hWkQaURYNn1kBUIakCr5XZdXYAWV/DIOdzeeopmiAxFWmFy07TaGtZZRcnZR0gRAax164hymAtaw/o4RMs6z4kgIWDWdeC5IR+NTz+6jDjMn6HiPBe672/tw3+AJTBiik8MfTKJWkVDcrIIKtnQcPby0YzcYBQIk29xf+nEdpQTDJZhtmijeHpcc/SJC4tD9VW2nWD+TAnX8Vhl1N5/ndynk/NKaBFgYK7eOb8S1obaFJrvC5Hv37on6oqHcCBG35RhXCeaC1+eEwnkNc5fA2COI9iQ0K9hemyBJLxxTZxGgZXqATARFRixLiHKEAi2WTExYt4+rKkFBYn36QkrOwB28SptwplldOAsUfC2IekzLf4ECegSx673nXdVxCVCLW1LaBBLp9jnjg79kfv9XD+verhne5SA4tnRw9ffg7jws1G05lmDi9CTGA1PjSMskJUCf3AQUs8XQb+b3mOiflpzCxMIasFYxcP5KCQXyJguRlUwW1rOagTLicmr0dOibE2YvYZ7Ie3IUJo5IyzUxdxdnFE7l1/D008e+WXrjx15djufbsZgzf2otqzB0xEuuP7P/Zwsba4Z8SOIDcZF8RhWszAOh/as8AbqQ067UIwDjBCyMLP1UWvqttGUSZMOMGWDXFqW1ZFPXxBLyAo0wgrEiovkUYnrkE/cCOVxZ2hYC3ReQisttRDoUVp7FnhINahmfeBc2iTa7R0pJD2se7/RkTFTSb3/sEI6TEKIpArzhf/dfrIFPU3WpqvMjB5nsI7rcxYli0kSlFAlQkFAUqphnB+ZgxTxSKyoGKly1KC13Lz2jNXGR/PFQINf4kWnCErGA1VjJglPHnmkNy7+m4z9fWx+YOfP/hv9uxR3rf7XRiu3unlkR75sx/93u465IuubR0EEhkhpAgEIxUMQSUvro77aqiuQyTk5J6ggiODjQthdAXaWoXCsnqkHcXpO0EYLrrWrqkIJ/4TJ1HPqE3vKlTlCW4b8vyE0pQw+y4ZqJujtqYPDNJ1nTU8dmT8MAqcfMz33mXF4N+Far2oEGbxK6MvjJ7rb7dMVsslq+Ww1vrBDFDJJKu6bDpNe4prHvvux2iX2OLi9Ag6aENJIBSiAKIkQgjqFZesilv4ulNJYhnVTX0uaiARz9sgfO3YC1qvD+jqyb7FV//o0I8S0YlB7MW7cVFFzfn+WwceHWkPewEM643c17HEU/pF0Y1lM/1pxj3WKqyGKCvotomm0VdfjEPCxsdFgUTD7HqlNx67A3H4RkqFGbEBhJPQet6IJej6RTHRVF+IYpLhZxJPepleP5xTWxe011hQDuExq8Nnhn8XQDcUjFc8/LtRtws9+YXpY9P/ji4Z6pN+yZo1P5edmEt6GWOFtKIjt4yTLnRymAlLto2Ls6PoZhVvTRwqxfSarbkIFquG8ZRwv4Fr3VlgVYYDZ17E1PyCe6h2rxl78crfnjo69YePPvZohhtcqItfbzfvdh//+Ic2TRVzf/bK1DDyDhlddGBHgJPUQ/etMVeZGS93BmCQxJRByokfTh2ScXLinkPor6MyNOPfx4UF2kXBj1gfCAQXKaAS+MVFSuiyCX10j4nXxE/vYbmUvHzJOhrPHvuC7RpG0VCsy9bSyHND5E50niQQcOC9MxX3fjP41JO3V7q/eeX5y5f7ugOGMyN5lsNa58sybBIqzk9tsSeMvEbxPVoZiYIMMNaZw/DsBMh4kow4N99DeliuBj3jdT0ClVreba3DQKuJVy6dwOGpS/aR7Q9lp//kyNNf/y9P/vqOr+7JDgweeFfAHAFdhz/zY598ZGkt9U125kXbltARkAvhblLvqXr5ypBR8PTOVVhoohhjMDiKVFNSGmhE1WlFuDH2912IznyUBkA9570IQVyoAYBA7Au1KZEKbTxYDZV/ShFfmelRT2E2YgZUFa3+PtTypqtNNs3Qc5efhcOf6B59T0Jp3z8GD+j+/fsZwMX5c9M/W5uqEdtcOSMUJBDOQnroQS6hUuPbuoqrwBomhJQCQheAY8HI/Cgml6ZABBhbqsrE6S2jDFYTpIZLLfqI0/YXsR/ZLWwXrf4WTk8O4bmhY/aROx7J2k+Nnzn42Rf//B5VOvCJQYd3aa46oOvQabZ/ZIxH1eWF+FHfsGA5BE/vgvKqhqKbgVoCLMLOIGd821GCgqv48dZ4jDwISsFWwM4luLFqpKiOnPAIRT0DSJYKfIwAqxUGS2CnSUAdBlnyaUhE6wSqcf854sKdOC88rFkIRskj8nJG3qxrjQ1PHR3ThdPzPwmCxeB7h9Xm/WrwOHDggMMe8KUnzn9+4fzMQn/eb0xfQzVXqBYVltqrC2y+fVedf6fQyisLcM4oLs5exqydB3LAiCIT7nmdauGvOi1GAITDxbSk6Ks3cGb8LJ449Yy9d9v2rHa8fe5Lv/zVf0FE44M7ifHukSjQLuySrVu3trKB2g9PL05QjXPudovwHX3xTaNmW8zNQ687QWNjPhNCcz+oogmcE4UdIhAntvuWYxacCzP1kerKaSU18rm9QaXYpiXYhiqc86Un594JxSqPXuVc+X68Q9aXwZou+pbqNPTsBYtZDNHrlmtXDP6GevldD+8iAJNzl6f+a59rgpo1l/VlAEqRw/RlmUuobCW/L/XHtUeXwBnBoungwtQQ5mQBZCj1cuODomBFdSqM02uFi6jVxImRS/jS8efs2vW3ZQMXG0f2/8If/TBm6D/op9TgAOy7dQAjd913/uVHv6O7TrbPFlPiupbbnSLlzS6E7qQMo8ZDV10EL1Hae4ZfYmgfIqe0SFTAMgl2GyMEV+6xWEdCSSfOCIf3gvfuSdjXPy7STKdxWSln7DUQalQXCQqhf0z7lIHaQB2mZlw+BJk7M/t5AMNB/llWDP4m2AJts5558vhXcLkLk9XINLJEV73cszvnrp5/TxzI19gMMK+LuDA9hCVuQ1mwvOyXCC0i8UIgimCnMKtqeGXsJJ45esjesf6+bN3I2kNf/vknPrVwsTiMHY9mN3LO/Vrb448/DgDYdOu6H5vun1NqOSFRGJNVBB0D/ZcyVDjoryNh2RPKTcrJOQKH6rwEUskAn03qL6m0F6iuNBXzfPGPArovFPkCwIcFYVLOI/MSfFZK6WdKyLxo7LHKx5Wx3JBuhEjAqSBr5lADrMIAz70yxfZM9zfp2pzGKwb/LhbvhIjQPdX92pVXhhZy1AznuWZ5BpFymEYr1fU3egZj+0ZzYNbO49LUFdhMrlowekN5hViHjA24VsdLF47h+UuvFHduvS3bNtR68cK+I5+YPz95dNeuXQYHDtib4AgqANxy+9aHh7tjxA2QK7pgLgPnwLGZOmsx2k4EH5HTvcIGG705xcGZHgRdGU1JqAdQNEYpd0p1gLI7EI0UUUewgsijHkYd9JBj6jKt+LQ4eF5zKAT9q/pgslxqi3W+cnjoFLr4xmN7HmPse3949/eHwQOijz6aARiePDX+2XVTfco144oWI3dZMsyIqcuYk/ywJNZTrSDlSgYcCThypwRXI4zYSVxYGAJqNqC4MggxLCOIQBKsFDDNDAU7fO3Uszh15YJ9aN3DuTtavPSFvb/7A8eeOzaxa9cus2/fvne/4uvRdfIP/sHf2TKXTz88On0ZRdtwt21ToY2C8bHzYBijChYJuwbsO4FjXzsWP+OuFVFN8sAYCQAekhLdlsQ6BMHjh+KgOu+hHXybL8zJu1iMcw6wEUcflGLD8E7io0+DswiRn/+gys6D/hyjXm+iuboP/a0+dE/PYfrUzN8j0Mzg4CC9X/L394vBAwcOKBFh5uT05xdPzVJTG2waGZBfm8kmLQLp1l+kHFZ81ihF5fNFT66gQC3DeHsKlxfH4OrerRsB6ghV5AIYaLUw1ZnBV088j+lu1z6y5sFMX176jSd+/onvB9E4duHmMHZ4+m8A6L93w/dP2dk1C/OLrjPvCOp54v0km4MWNlBM+dw8kkSgMteegDdVkYlIZOH83Ly/36XhmVg38cYbiDDhNeMhJbIxwWm16p0D3LY6I4EAxZVqdaasyVS1fFMHQhmiQK2/CSFFw+Y8+tKwYhiHReV9ZezvH4MHREQIM3h2/PjwmTXFKs5NJmixp4NO5Bfl6asavac5YmRhIiwWmUzyNlGeWmEzwoX5UYwsTUJqiowU3C6QwUEHCK9MnMRz51/VgU0DxYP5XdnxfUde+Mq/3f9XiWgcN5ib7nrbw3s9um68M7nryuIUnCO4uS5YvSRGGkBJGAMkOrCYG/sxWYYGfTf/z/hptQCdjUU9CtEAVUUgqtQVGnkDyzn7VHkviyU9M0k9ApSpYaJpIU+yYSl6KLXlWBlGDJQctMlQR86MAeNHx/8bgAnaSysGf7NW6yPybuL0+C/Xp3I0TEtqA01wbtI4pFcWeZ1ENvDXgxlsSnGLWABU54ElbRKcG7uI4YVhdLMC2UCGBZ3BU2eex8n5UXfHrffQ6kv1/OjjL/6jU3986rv26B5VvemmrOhH6Ucd+rBpVmZ3jnQm0O0W7ObaoNgaqwJVoh5bIsNAUmvlMJtOior3j2PIlHTZSTlU1ZEq5BSpqB2FQRxOGgAR7lqSb6DCg0flDL2gUkeokJmCAuchJSbjuMhzkJhSEpgWA305+rJVPHdkZr7zaucfEtF8GJR5Xxl89r75JgcgqkpE9N+nTk38n6u3r84mrUOWZ3Bd63PF4O11mdVrkJO24ifZCAi646W/IInVHwaQoQuHS1NXUG/kGJnr4uT4ZV0zsMp9K2/JLv3BhfmXf+/lf4QxfIaYMEg3Xx7o+fgV/+rf/kz9TPNifXZxDkXRgSkcXOYnhDl49iShxX6O3zkJhVBv3OJ6ZZ7jrEEScgy7kJSCjZF5FiU7cDoxWvISapIUC229Mj6veP5emLRU6MYU8Xv4Pj4xl8U6Q7DOYtW6VbCtTHg+56GXLp4BcFLlMQYNCt5nG7+PvosEhpijIydGDg4ULXWZc1T3fOoMz05qiH1fN4brIqUCDSmYI1QTYC7lpRgm5ZyZMlr1OlydcWj0vJ5dnHK3b7yPBs72ZS/8u2d+9eX/+PKHMYbP7Nq1y6joTRkW7t27xwDAlCw8OtPq5J3M2cwxOWI/UagxT47YAl+YSzUN6/zuKsPnkQ1QXMlRh1Jnj5MqDPVw2VcjgjhbX07PpRguFtZRhcUiQKbj72VaEceiY8QhibbMA6bIi2o0BI2NfcgbuS5entPpczOfBUDYPUh4H27Z++nLhGkmO/byyO/Z4fbHBu4f0PnOIux8O6HFRBXKlMJ15ZDrEaVpsDhkw2rAYvzEnPjrKmtkQA50nEhumrLNrcrMUGEuff3IydNPnP4sJvFpIoI+qtm+ffvszXqs9mM/AODM8MXm9KpFooyRMWMBilwZhgROwlw7EMZHpcLLR0nfnqCVEpkmqefKOEH5eC0LcV7bLc4lsEf19Qwn6TIsRW+xFcGAUZGBBqrc/5o+E0WaO/GLjzEGhXNorG9BmoTMEY8fvkxyQf47gVT3qb4fDZ7fV98mhPUYlc9efPHC5DqszRikCCKHkop03CMV7P/m9duFFMQEIYFjgdYAahHMgAH3ZdAMkjG7dbSGV11pZWO/c3H8hX/7jR87/bun/xQm8ek9uodVld9N9NwbOlT7DwAAfvtXP2+mL41qnhFcLlCjKT9OTjtQVVFUdwl5u8e1K9gi7AoqvAdnAcg6kAvtu0BIkpgBBCXMtqpoUxm7rUJuo4RYEH5Pe2LDibLb+hpj0DGqC9qDcfHKGw100XE0ZTF5cuQbAE6pX7Hk/Wjw2fvs+0hQiT93+ZVLF7Z/4u41XCOt1WtmqSj8RWo4iDz6cq0AgBW4msKS89V8ZpgsBzcArTswA5lk0tKGNpdahk8pJl68cvzcwQu/7065fw/gVJggM4M0+N6YqNrkAaadITs0c2qKmlvXUJERsmYOads05gopiSmTh6jotEVmu6qCLgIzbVUuWsMUIVWw7L1MvlRO1lXctJeUqghaUC8rSYT06lXePT6+5K/jWJdhQOBgcgPNAOMyXTo8R8XJzq8TqNCdmgE394K9YvBx2w1WqNA5+trMiYkPN76j7lyngMlz2G4XagHhUoqIDYPZwGSKvJ7B5AzkDGT+b41ark1qojFd48Uj87j4wrkTIy8O/Twu4L8AWCQi6KfU6D6Ntev3xrYP7jF9jAdp8A+XLi8dXG03f3Qpz11zIDOLnTmwElwgjCTlNPySjI9KOebUQqMyYBTR9HsyRom2HLohceT4dUoc5WLikXUGVBHkhJ/aC1zyqRgXW3dEiB8pdhGEfTQnELT6mtA6hBfybPzg2AWM4bOiQkTk8D7d3n8Gvw+yV/cSCP9k8vTkh2779rsfXWwtSD1vcn2xBicFlHOwYVBGAJNSRsqZQ55nqNeb0jANH+HPghaOz9OVk5cwc2zq8PzRuV/CCP4zgEVign6PZnpA5Wbqrb+pmocvTLnx81ODt0zc+XuNLX3Imor21BKoUJCzAVTjEEWgGJRwDUmFRgnMVBbLSYHKfHpC0UWmICoFNymRfPr8nTh69VhiR8BBoGSbNZTSDYnY2ZDPe/XvgCNAGN4hQMgP3sTBKTYMXp2jm4vYsx2aOTf+XwHM0U5633r396fBAzq4c9AAmB99ceSrd+y883sat2d2fklqrWyNdM2SCAwyyignQ6xgA1DWUdA8wy0KL4xMY+r0OGbPz2DhymIbl/H3sYRfBjxuXx/VTA+ou9nz9DewOCoRYe7F6ac73zNfrL57XW0qn9XmtlVKSxbGOYgqbCimcZp1pZLkQ4GM2Cvxsm9nBthbWWBPebn3xrGlB1WYQJKpFa5BgbvK5xOALLQFmU3iw4/a7xEU5OmwOYlf+PTMCBOgTsjkpCZjmHrO87yEptRo9uVxwnn9skKJDpDifbxl78tvFXvyDfr65EujvG3dLbWhyXFkWmMQM3UFpsPAbBd2sm1nZxcvzQ/N88LkwnxnsX0AU3oM03gJQBtrMUlLdEpJgUfx/jD0Ss3jU5//lNm3e9+EXZLfum/zvT92wQ0V0zxbW8rbaZZAVFIXLKq4eZyCr36T8RU13yHz4To7wMUptTCXkMgqg9RzYhGOOThVOQZ8e5TSLcAkFWnukLvDJWUZDWO3RkwawQ2AG2b12HqCI4ED5ZluMv2uNVoz548fXQRwocp5+n7d6H37zXw6p+s+su7/amxu/sTkxORGcnSKG+bLulh0ujPdITsrz2Ac4wCOI0rIoyItXZ779zxb6Wtuu2CwD27zo7d84rt+4ONfbucFOWCoXbTb3U6HnBN1qsQEbbc7t0K1rhWPTMYDWKLhx0ieHEp8fWSzCYIUVThsIpmUCqV3lZyCfIju1wWXRnZL2ywZcxKYx3Hgv/O4fa6Z80RQ7bitnOmlTqfInHW3t/qaaA8vuYsvnPt7uITPIC1DKwb/Xv5+CmAtctyGAq9c9YAIp43kk4+GqOdAL//lB+Q4PQJgFYCXASxe4/67AWxKVvZ6MePNEwMpgIPh9nYApwHUAHwYNWxDF1cAPP1BMPYPgsEDu2DoC+RSGPloJY3ZBMU+KJZT2H4QNwUxUwlk09cxn/fDVV4lLoIavA8IKlcMvvd7vm/BFG/jxtc5TvSeuGY+CkY/tBKlybJIJX7XuDl8gAzhg7PtAe/Yv8Of6J3hb/vLuzdt2vSW/dfo6OgNP5YH3sI9wA7sALBz507Zv38/Hzhw4Cq23D179vB+7Ofqsbn+q77+59xxrdd54oky8P+UGnyhYniPXqeg/MTrJA16jav7UzB4CIr94F2bdunNwkmwsq1sK9s3v90BYPvKYfhgh/T4wb/6g3ddnrn057qLi7cbziBOyDoLElErQls2bX5i/YZN46pK5EiRAXkOoACQVx2OBZBBRImZ9OKFoTsmJsY/IqQKp5RYldhP3MWYkhGAYQmUIun/ieCBXjtfFqmK3EsaTY9/slbgMWTice0B0KIB6oqcwLUMLGiQ0L39eesPTn3lzGcBTKJ8f/1b//vf2v71l7/+E3MLc6sAgoUjX2S36XuBGeIpX8EiqLE/PhSH5IwJn1IhKkmiK35yVVdrz3e+F4rMQcENesm27cOqkqsSsmZtvzLm4lhzNelQIHfz7vvAyGBEmYhiq44IUKZbiEkIeoUsFJYoz83zzukAZXx589pb/vjHv+NTvz84OFh80Go2HwiD/+pXv5p94hOfsP/0P/30f+m/b+AnxjoTYOPHQJ24MLhhw0BH5ifDRKBcKsNShQW3nA/z0lR+FMPTOjv413QqcOR/jrRPACBGvWZdELyMeucJqRKh5CBUKPDTTDgqmnaCQAQZkWYicEEowkoBJy70uP39WZ5jbWsAaxstDDRWo7lUx6/+7H86PH1w5qOq2t2Hfbybdrv/9V/+3afqHxv40ydHz8IS0JYC3W4HXVcAGUNNMGSKc3DsGYPIT9wxGEbzClmlH0F2QehRIbDiIOKCbLRD13X8MXMWHdeFJYFYF/D1gZ8gLhgBCGSMgTFAluXI8hoIXiUIeQbDgCs6QEcBZ5B1HJy1IKphbXsNjv+PF/7mpa9d+I87duzIDtwcZKI3ZMs+CF9y7/69Pnd85ssTAwOb3EV7vshMntlWHR11qAf548JZgmNSCSiuYIAqzl+07C80oYqgpF8IlIi0KkxBRHAB880Jdw5oV0r6KFRJIwJaTCUIYlAY9+5dk6NsFgfqKQJgyRM7cM6VxSJQewVQCkFAhjClk6hbwVJH6faB293aB9c9PH1w5juY+Gt3/9TdGQB3ZvzcV2aGOh89rUMuy/Iskxxt7kJrQFbL4Yx6UI24IPEUBmUqEDsjHMgrwhRb5KCIx8N/ZyYmIAucF0wk7FloQCIkBDhFBs8q6+L4u49XuNACFoK2tgHj643OOZAYypyBEpQafqGUXMW0hfqpZU8eH69fOnxhggAceN3KxIrBvye3OAr63P6D7e//nj9nYKDddjvrLs6jKw7Ic4gTdK31l5IDRINeWWBVBXmjiVankTIpzdVTctCJJjEoq7gAIUX0z1FtViUsGp6ZGclzJ9WzkhI7zPKDGAYEh1L4Qjl4Tiqn1pgAA88j7yGsCpcRivCY7irCRHsaa+9Zj7ObztZ1FDh18hQA4OLZK7+37YFt/2TA1LJOu0tL4/NQZlCTgbyAkng56DCH7nnqAvlFaHI6iYovAUcfFzURhG8NiQKP4TiKKiQsaKTKGtRdrQ3AHfYHyRgTmKsFqsbfF6YcFYBFAQdCzhkJFGALyups+vuEFrU+d3L4FCbxFfEMSW7F4N+XuQuhc6UjFw+el+ajazFVTGJhahbasWjneUmbjMivHiGcUSYZZQgOJOOiaPBUGmiEiHLSPhc4ChNnYZqjih1XUk+yEcUUUSrYpPHSmFqo6SlPewo+DREH0pLjAFhlPzAMgoPAkgOzQaGASI75vlms2zqA5vbWX18aXfwKxvyswMF9B0ca99YXm/c0mvOLC1icmYfRGrhBkBxpWi0OvMCxD7NjhKMEdiYZPwXQvaqno/Zj7RIYgjkxzkqMaqIYZFCcURsiigCfTD22IC4RZarVGJAhSOYhuE4Lvxjminx9DdSsydJIl+cuTHwNwMz7fVDmWht/IL5l7McW+KMLL55hMwcIZaB6PWjHe6bVjDLkZFA3NdSMQY0ZORtkFHYYZJyDTOZVZU0GsAEZg1wNcmVkQsiEkauBUYNMGTXKkMOz4mbwr5VzBgNGTgY5MtTUoIYMNWSoI0ONMtRMjpwz5JShbnLUOEeNGDVi1NmgxgZZ+Hw5Mv9+4CByyWE81ABsoEwwIGRKYMmAeQdpd6nTtFh929odAEAvUvGYPMYAzl85MfIkFjPSWu7y1f3QWg1qcqj/1DBqAM0AzbzKDAyYc2SmDsMZTMYwxnhBCzJgGBjOkXENGefIqYbM5DCUwVANBjkyzZC5DOwYLAasGUgNmDNkWR2ZqcFQBubci3gigyEgM4TM+IWPSWGQIUMOk+XQ3IBXN5FtaMGYDDPnpmDH9AB9wDrScTMfkO+p2AWDxXuGO+OXbxnYmn8039hyXRSsC21AGEqUQtLoTZRCYQyMSkAPFvFCDYEBJmmRVySjEXHiMbqPoovsPaQT77VchZ1lOaqlnPsO1FxR/qXy2fxeUYMhwIURUEJghIX/rErWpw6OIV2LjA3EGDRd04w/P/wFspjYv+9AjjFIRzv56u3r/jxvqqlT5a6VwN/v2W3gNH2WSF1FWnpvVgFJ3CvUVrG1EDjsNMlFB0kqJ1BXPsgX9oJwRNhBYaIutAS8hJ0/1i5IX0EcBA7tvEBtUwu8uqH1acejXzm3VFyw/xgOUzh/rV7Iiod/f2z7IHT6dEcv4u/PHls4bDrEJlep5XWoCxduJGigqFQShjLgwsimJN41jmwvGtRXAk0yI8gmReFEibKyUUra0zWzBu20sEcyxyiX5PXT4+NRGk1lbsTrr1EyDoJ4FRglkHqpqIgbFmIAOeB8X0u6Clmy5LptybfW+wY+tObbFSB0/adcPLr44tLQHDVrDeaBGrKckAUqKQeBso9WcsdBvplS+J2EJUM4z6rB8KOwpATByVJkMolCqsJEZpwgte3VOSVQWkfySwTBEM/No2G1IwnS3wqoGmSmidraOtC0rjO6QJ3hpf+ADk5jBzJ8AJGX/AH6rqof0RzAzOTJmZdoHkRZ5rjZ8N7QSQ9Nk0YJ4nAbFVYi4YNGnvUkUFg+pqqQolp9XqB8jvpmFZ+efgrPj8qrCEIPSWZRwy7UYzBJtNEKYAWwCrUEsYBYhVgFLINd4KMj8sqwrgCvZWzevnEXAN3x4ztc+EhTSxMLCw1Th+bQWjMDNMQUpGn6LQYdAgrz7v5WhCAVoYnEbY+KQi/K45HGWxVBT44hjtJnlyAdJVb87hTifEE0Fjur2oEqgLOCZn8TNGBQMxlmLs7CjeMbmhp8H7yNP1Df9i4/J780PP95GnbdfrPaUF8NmSGgkOCNuIcyOamkOCp3kWSYqLCmRm7FqLhCyjBk0uuyRm1U9mlCejqVWungwPpKlUVC0t6TMsTFQwjkTBBljEUvBayAg4otO1+U5LBAMBtY5+AA02Wrzc2tTwK464lPP2EffezRDPj/t/elQZJlV3nfufe93Cpr7W16uqd7ema0jCQkQhizCGkmDDiMwMJh1MIRLBFEmAibXw5j/jgc0+ox2GAIh3FgwijEZgSDaAkhCSRAFu6G0QIajTRb98z0vndX116VlZnv3XOOf9zlvWwtFqOREO73FC+q1FWVmVWT595zv/MtOL+5uPHJ9raljFSo422dDShERVd20j6+OeziivAxxjEn39hqrhgWOxNz40mrCQZCug37oodaQC1IrV8SKTptBMedILetjy/VGCgrWAbI5wRjOOSbLbt1dr0A41kCKU7cmbqKO6vgj0GMMYpl/Mny04tLczxtTMdq1m35HTBETE3cIcjQZ5abkGwadjYnEKcpuDCmrqQ3O9W6hIgsi4LYFyPVFhYwQV19UaFamKN/fuWw02nNWPL2xNVQUBRdWkGVT3ut1TbRi46Bbd2Wzqum8vw1+c+oKk6cPGEA0Pr59fcW10fo9TqwPQvYECkVXrew7yrg/LlbnUAd+66DNYVOCGuIg9PkbhNtw/2ZXxObLnY/WrO6Tx2AIIVUpqlgzZk2jjANfFejXQPMGOTIZHxuhOH5wWVs4RzuYCGVucN+X9W3aAYAy2cW/3NrTZB3c85mujDGpqLywFGVae7PlsaDezHfPEYWRxpICEVQVG/KmJtev7W2mFC4wf7764aQKj7hhVlCsgsFh2apklFjYYjxaDZswAKC6QQILAgAoS86DriigfGvoyghWhjem+n0oYUfBbCgf6AlESlu4tO3Tt/gqX6H0CGYPINzDnAKG9NcA5/A77SSmHWIx4zogxW7IFHfRamJVnQpA07SY1Sh1Cou3BJcbibvCGpWnRCDSgdhRr5jCtwlTGtflp+6QVjELxBofAeB1Xd8wUf7Kx2eHr5v9YWVm30zbU3bqu3lcClA2iASZ3z8UWXDlPLTQjCiPzfX0GX2oJRKVZioZ7JFdB9VBNMXvQN4SCAYsiHHzR8RDGJAYxWMSBqy75xAuNZV1KYAEswgJbrRioKHjNxa2prZlvk37OpjGm81ZDS09adunl58rj/sk7VGso6Fjh1QKkR8UKdvv1F1Gay1LsikBJm4c5v68VnjolZb0MLCFJNg/WjRO+kE96yJ2+cFGk+Sqh2BlAStqQ6ESex1ydafX/octvG7ekQN7iA5bFPwgDz8zoctgBs3nrv5iantHiED57MtlMbnl6fiQACeNFJavbcbK0HCzUrV+bR6H9fijSu+vN4WssC1czmFNhciUOYwxoogXUDBQ9RTOgqkboFDvFN8H1NlL1UDtHxcs0LF74A+9ZVAyDA229q9p6353vy7FIoTx09kAMnGi2sfpvNCLW0J5+wDOxjg0JX4RS1iHACJ75QkFHnqbCSO8TDx2ggmhUAm7ANUy5bX1OorSyhygjIHC22qgjLCjK5wAtM1MC2gLR3deHYFfMH9HIG2cTyu5k3B3zmb/PETAJRunrzy8eH5NbTaXdiZFpBpml/HUVgsWgqoeQxU8Bta/FxRGy97Fl6ycQ4gVHgoVsCFWwCIMTX8L6D/MNWCAR+oGAskHRcmAh0qr7gE8NWK3IP/VehD5Unn/x5lwTBsTDbboqm7p78HQPfIw0cKIgJu6rsWP39tawYzltotlW6GUkpoAANtwCg0LCbVhEFTN0Mx5lkEXLrUDWl6rUFzYGKqKxLy4LPkA+aAarFUVGIhFg6/d/gdHWDnWkCPtDPO7OJzNzexjr8UFcIJ3NE6+Duy4HHCT3PkBv5w+elbt3a25i26RrN+BlEXWvJwro7z77j7itaTjsBOwU4nijp+Hj9WxotUzeMpkHnieK4GqGm0Wtcws06ovKSzPhC451px1WmihfcdQpwKxMePRREBLiKC2y5hS2vKKdWZVy3cjwyvffToo/Lg21/dAnBpcHnz12dHfWp125zPdFCyi79omFZEcK0C2zR0LgmQk0nBkNZft076xRImM+Q9tuK7CHEKLsXHVDHSwhL/O5ECtmPQ2TuFdr/LetVh+8rm7wC4FSLFtSn4O+9SegcZADdunLz6EVp1ZLuGu7NdiLp0/o7n9rhjSq3thojPWaMwIQ8tN3HIRA/tqYZso7gYUPiaR/UJcLch73W+ndRDGpFm1ZIWI99qfCFSHd74qp6E4iSg5kgoWTxSKAgyKCHbBYbtEXdfMw/ca96kUJz8m5MGAF169tJvbZ9d55yMyXutqqUOsgOwBsIRKrxCvWtsyoqrjRTTwhQWAgq3MgdiTuim2B8fYjufZvY1XEBqKbWABzVb8znyHS1ta9fceuKW8EX+XQLVjUmbgr8jqx5KgzODY6unVrib9Sjrt0EtAxZXCy2UitkVgDYr/jbi/ddN6gIQ6KH+TRvPpNGqWVUAlrAoeCWYUU3U3AmCD2s6+0ps6Tko8EIQY0Va+WLn9DAm4/CcoTWOhCBEVh8zUDDc2hilOOreM4M9r7j7HwGgw794uFRVlNfKZ9YvrDzTKnMDK5z1LDzaUeXGikQUvtpD0+5+G2YhNX8A1aqlr44kEQjV25Koq8VDtdZBQBP30WSEqbtnkE23xS2V5tbpm5/BCJ+808G6puCPQQwZxTb+evFvFsv+9qzVVqY014III1MFqQTabNU6epJJQMdVA20UAZzidDZW9ew9owojAiMORhxIBTbuviqwIjDqQOxAzsEwe6KMwItgJKDzsLDGVgsPNKWl+q7BBsDM+M9hE/+/fnTwhBlfLF4TUELYgVdL0Drb0hY6e2DhnwK4/30//D6m73tFCwBfe/rqp2nVIu9YxTxhbCOoyF4Fp5xSXOMCdbsX8ARBJi504SxQdSmoTD1q/560BvHzUPA++ko8qYkJM7um0DuwE13q6daLyyq3yvcTCAGsQ1Pwd/AGr29XC2B16ey1Py5ubGmumbT7XTgLiBCg1s+yI+El7KpSE65okM1SAvs0talVuxrZb/5MXQF8AexTqu3SNPEmj3z8NPabwBWq+TbVpaixW0jrVJg6iEKUALJg78YFFULGBsVmgXJ9iMHWqs49sED2YHu/qhIunVGAsPTCrd8fXF0fZe22yRc6oI6CDPukmapjqr32MOEQ/xxa72CC8CZyDDQsQp77oBDmL5gwVGBdnLuH41bARJgdSi7Rmu4AXdZyrciWnlkmLOHDCsWdyqxrCn5ylweBWK7Iby5/9jr1ttsw1gBTFhzaxDh7r1Rd8Q0au/7QurNPW4ltPdKcPuSgOy9o8fZZSI+TIpECkUdDa0yoc/QxcXaVsABV44LQ8odWt37mr4ED4XsQCCwmPRaVChoSdM1Bi7HQHsKe1+7+IQD60OGHhAjAGh7furC2kUvL0GxL7ayB08Lr36Pxhk6YvU/s5vEoIqyJW2CC6CUuEACF3wtVpFQs+omze+wYyOMQof0vicHTwEhHsn15gNGV7Q+hwIs48v9xclBT8H+ri/XIIwYFPr7y9M2nu2vWGgvuzrTBKENUUSWUMeLFJ8QKcpN3/exe0XLjLk8gJsBRELcwUGpN5BIknYo0HRD2QJu6+H0I87wAwAUMgGLn4aqZOBcMKRjkFCYsROl2CpQSHguA8yITuBy8KjBDNYOsRHvf7A8A6B5/53EOnRBtXFp9ym4TaMpKZ7YDNQQJ8cxyG8dApYY1RIVrGuHp5BQkAJkUDC/8HJ6DP1915ufaTN859j/LAikZIgrbbwMLLeTc1u0LA2BF/pJA0rTzTcFX1/GjBsB4cGnwHzfOrKJNOfLpFigP2WQqCQ2OTDrjggjFCSio02JBRcWaOgGFoiUOOAAHkM8pjIRiLCWBfhoRbvaKMGaujbIEWs/IqSnvSCttfuQORNkuHCfxjImAoQNQMKhgkJOQwmqgQ4XbdGa7HHPnwPS92I8fJCLFZbQAuOGVzdPDm1sgMtqbmYLNs6Aq1ImxWgTWDOpzdYSOBKHLoeTGoxqBSU2zdbkN4ItgnohWzLxwps9g4JzD9O55lC0DXSe7fnZFMMZnQzuvTak3Be+vE2BVJb7Kf77y7MrS9HjeuqlM8rmud011DFOWUHFeBx52mkgrlYl2UycVdqm9l8CC42oeHVp+ClJXv8N7TXs4A3hOuTqvc4fCKkPgIOpv1RIKBxUGTYwL/WthlTAhq0l2NSLcoTCZYJwF6Qh27IBNA+Eh7G7B1L2zPw4AuAdMIOgyPjo4vS7dUU5uCkBfgbLwpJmwUEVqrag/i6vjcCZXkHIyDokz/EjSkWA84mIWfK1riB6A0Q8wCoI8F0FgHCAdRWt3Gzm32V0raXR16zNYx/HQzjehE03BV6fNQMjYWLl86926xtrr9iXb2UFpGZYJhhHacU2iGg2EmPixPp9XlvSmTmMk9juXUw6FGCytEZVklYY7nc/Vn3k5cPU5tOzpjoBYOAKw8/TaNAYEJS6ARgBNTdCth48aDDHU10QxHENGpR23C52+Z+b7MI3v1GNaKgHYxIm1c6trZqRW205bc20U7FBhiVrxFaAT0lVFxcqpjxEROwSp2I0R8DSg0B157YBVglVv4umtvAhWgUIKtHf1YGdzZNbq8Mo69Jb8oUKpaeebgv9iu7wSCOW58gNbL6zRrPStnWurmbEQx7BsYdkEfXZt91ZM8sQDmo66xFN0QuopqlFtC1YNO5omLnkCAysaQJinY5J1lroDk7oKb6ARePY155wIckGrRcL/nC/6OLIjY+HGDjx24HzEO183B+zEvyOQ4ic1BzDYvr79eV4s1GSQbKYNNkDpHErHyfBCgiQWYToRRUTVHJ4nzuWOK6MQxC5JAmaiETdBcsxJXgUMZGrAuWBq/wwkJ2SFyVafXVQs40MGRht0vin4L3aJqBCGOH3zyWvLvUGXyGTaWZhCidIj30IVwSYWDysM7ESherTZpEVBozAkLBRGYsegCdmnBHBp0q1Xo7xQjMllB+msTnXTiWCflf7DBqBxQjcfc9hr5+IoAXbMAbxT2EJgWGzr7pZOHZj6brRxH/aCCSS4ob85PLVNU8UUKMtg2jm4cGmxk4JDJxQnGLErirZTt5OEJOnb/SJqUlKOJp+RukFI0A4EfbwThpltId/Vg7XW8ZURtq5svgvAC3pYbYPONwX/xdv6d5Ah0OrGufX/Nrq8jZn2rHZnpyBdoFDnpZnKALuKv63V7F1rLjikVTubWGFym6gkeLuZ1BX4t6awhvl1GNOFEVpksBEpiGJrLAlU1Oi0I4FvXtPfc5LNMkTKiRuQVDxxYeFhAVWi4Zzl2dfunkEb30tHSfQhzbCJ966f2jjVXutYYzPp9KcgY65p+0N74vH725h2DGaX+PxRBFMf3ZnQEfnBB1WwQBp8eGzCx2oBhThM7ZoFdTJ0TNcsP7MIvaCPEUhxrHljNwX/pa5jkEf0EYNF/OLyE4tnZnXWyhxJPtsFs4Ww8/xxV7WocICWEtB3A3UASoKWfgQHZ4I5hUnMvIoxVv3xDShZS5uA5FshGGEYYYDL5AJbjf0k3bcTdaLlVLSdssEYspL5UuDaVwVmJYcFgSww3nQwpodhPsL0/VNKu/GKUJoZgHLz/PrPji4UkCyT7kwGZGHMJz5yyrKCmCqhj6/8mv2XViShiVbdL4yeAciAuARYkCpIDJzGEZ/CqUDbGdp39YG8VLMyMisnly7A4a/V+4Q1YF1T8F96lz/6jqMEYHzj1JUnaF1BeSZTu2c8ws5xJm9rqrbKpSaRWaKVUzBuJKkIOZQIOtEswsA3yhS03ZLGWLGfTSO3UDepuQBVTjY1A87YHkTGWhp7Rd29+GQdDRpdLSUsCgiGmAo3LFFuDQE4097Tpt6u/g8B6OBhFKpKckU+OLi0dc2WeWZ6LTWdDMwuPGfocOK5nb0kFo6rIk++2prGmcpBm88GxAbGAcYRjPMcBnIUFgzjj1cMcOnQnesin28jy3PeOLsixbXRRwg0wjua93ZT8F9J1UNpeGH791eevol5M2/yuTbyGYIWLqWpJMebOqocdlFDYfaslfBDErLui1yFoBzewM5748VFIxpGMFf/RmTBrKnA463R0BFmArn3tOBgt11T/EEUKBgoxe/uwTXHSo1NWAhoLBgvrcIyGTeTy/wDu+5FG2+iR0le4bn12xunl57oDVoq3Ra3Zrso1Re8l+qZcPQIC5AQjNhkRW2CMw4FmyyIBZwvdBXrC57txB39+jK1sGL9IgmH2X19aCbItlpm8eklgzW8L3RszdUU/P+7rTcwii187sYTV0bdjY7JWhlauzsoiWHVTJpKBy46tMY2q4Ni7GfQKlwdAyRYSceWPCrjSvG3qyyj2AHC/iMnxppH1lVMWDQq88rKeYbC4hIYeA7BJLNS5iVGX/CeS7Rhp7BiUK4UwCahBMv8q3cqduFBUaUzp84QAN06u/5+c6kgGEvZbNcPMEhTgKQ/lnvE3cSxhPPnfCkc4DxTUEv/+1L0qEt2WaiRjFDZCMW5PTGy6RytPT0IHI/ObdLg7OafYdwo45qC/1ts8OHNcmnl1NKTg3PrsJRxd/c0XC+aYxRVcUTXli8wqpSQfhJn9NUcvJq3cUDYJUhEb/dmD2SUOH8PjxFpvZFiC6fJzTYy1Zzj0CVw8sKXGlEojgOdp+1AICHe2sMDKgTZAravD8FbY2rP5jS7b/47CFDc+5BTVSovl48Nzi6/kKux+XRXOr1OEPxXajdPNfbgIzGSXFdZ0nldb5tFGuUQ/OH/xxIdbRxIw5neKEYYo7trGkXPwqhi/eQNkgvuPxFojKPN+7op+K/0OupBLV2Wn1575tZKy7XIzVrtLnQ90h0sqCPqLlxpztNoKn6eLJYFIi4g4/7N64vco9YI0Ux+EfBglTIH0C2AWfE5Ipc+2EMbH6Oavk+DdDeqbnxoY814IpyfTc0iW6Qy3IgmnTIGymtbkM2CRl3GzMH57wAwo8ePM72TLIByfXHzsWyUI+sZ6S60wOQDIkVLkJPkgU8uzNXVt+4GWUUA0pqFl0qyq2IJGfJaSW2VBY4LiBDUGszs70OyUrKNzAxObz2LUQLrXPNGbgr+K71E364WQ3x6/dzSR8wGTNkmmd47jQIlVG0ar00o2Opz+GhS4fQ2VD2IQRJjrzaq41r+Wm3WbqMzbUDdI4MtmjlWGvGaGSYqoUpkASanXKHknW/Ug18aRnnRKCMCeuXSNtz62Gzbkvv39A9hHt9PRIrf8qnDKy+sXnCLY7SmMvT29oBOCLlmgXXBNyBwDDxo6UMlVAjMgOOA3AewU0JD4NgLZ5KFV41ARKKQgpH3OrALLeSZkeH5IY2vFI8RaIyH71wL6qbgX+q1CDqCI2bj/MaZwZl1dLmr2c4+stkcPC7ATBC1wYa5oqdGFl5dDcbprBzn6wbQzC8cbPwtxts+OwNhf7MYMCtcoNayHxTUjhEMdg7sHMRxLYJJQiSTgstwu5r3nkpl/sh+B9X42jT64SsME1Aq3JaDYdX23p72XtdrAwByKBFBlsoXysWt0uQdo/MdNTN5CJu0CbGPIZHiGMLOm20wJ3MLF0wofRBktZsb8mi8cgy98HhG2xmwG2J63wxcvw0qOnbp6Zsii/JBAI1Qpin4l3CdgDyKRwXL+ODq00vj/nbXlm1BvqcLBw6BFJEB5kkxadyUAiCr0Vu18yOxzvzHwIUPI2dxUkPzkbLrqPaYt6etpOCKeP4PARZSs9iKunlhhTh4Ik/k6Nd24Ij0k/pRmeEWitUCGDmjO0Ddhf6/AdA7cvpIqVBgiBe3zq+P7NganWmhs2cKpbhgfx2OHRIGlHGHTmYdIRsvGnzEsSFisSORmUy03XYKlASXM6b2TUPbhmlJafvC5gdR4rkGrGsK/qW39YfVosTnV8+tfkhubJOaMbfu6kFygqqrpLPJ3qkSsiSabQx8lNoCEDm26rPMK8OYGIpYJbhEowuu3eII4gzEEdSZRARCstGWmu9dZQaZtOnJNso/K4uEwkfymRcGnAiADOP1MWQ4oiIfau++2TdgGvc8So8K3oIMwMba5aWnzboA3Uw6O3twVKJUV5lZ8qRDzwRnHoFq7ABTAtYRLHvyEQSeiBRGjp7PQBiXgvauKeQLFh0yGJ5Zh17UXyEQcBLUvHWbgn/Jbb1CyS0WH199YVlzbSHvt5BPt+CkACQUOngiyTXmwvkwxCrsUWM0U3Bn9aM63+aqczDKibob45UwEacccuaSws3CJybZmvONJ9ZQjdOfXHNDdHRyiw35cim7DrdbWht/JBmUGK8OiK3j6Qd3aPuB/r9WKKELSyAnN+W54fk1tEyG9nwXrbkWXHTDrQVwSK0DiUYfEU9IdtwBlIyLZBUnVfEdRhD0D84BUyStsTFrLyxdwgCfUvJj1eaN2xT8S23rHZFRrOJdKy+un25tdEyWZ9Ld3YGTMYwziUFn2XqwK/qyueo2wYraU20jk4w8jhxccDxShfAmRzoaTIzobnd8rYVOxG7CHyHiXB6V8izKdwOTToNwR12ktvr0XC0lyXMpGHW0SoNieQwSY1o7De08OPeDAMyRbztSggDcwtG1k0ujzthY6bN27pry5h0wPp1HqrGgRiCCo4tPwBCIgnqQ0tSyyverfPqldDAzBp1D09CekfGVEQ3ODD4GYAifGdic35uC/yqu8CYanFv9qFwakbGZtPZOA20Ci4MWDCo1mDxIZS1db2Pruxxz2FF9tLM4SkGQUO86K2Kh7AG921NkPF+eYYJGlsCAlF4DrxI8JSTM70MmvHh8gIK7TArADKw+iCIDpamAiVx2BrRUGLYot0rQJpnSCu963V0HsQM//OjRR0Xfri0A1zcurz2eb5Gi5WT67j7UAlxySt31Uwmqafm1whZCaq4yedYh021hnlGMk0FA2HlwGnZnDpRts/jJa8zX3a81nvNNwb9s4B2BgCt41+Yz62XH9aydz7Wzs49CSlgYT3ypxxfXSC6q5JHxmlkF82SQQrS/90i63/VVPO3Wg3E0Kb+VKs0lmm9IynqTcBaXCcto1Nx46p57voE3lXVXlOWGNp9DoZZbDuOlMUSZug/OUH53/vMKzf2rJXVX5P3Dk+vUobbaeX/0kVIC6y8wAkPghoS/B5K+nxJYiRjgwVR584evGWPAXcH0A31IS1iusVk/tfZBDPGZIINtwLqm4F8G8M4TOU4unVn+i2zNkMlJ+gd3oLQVOMfRWtlFFxxUIYsxHYajoWMcT3HY+T0AKOwgzu/WpGFuzkge9fH2GfXBgz58bpRgudLaG3ebg248GzvfBTBLsq12zHCO/cdgRcUiEDBMFvLxGBivDWFETLHAPHvf3N1o47vpGPEjRx4x2MD7lz63tNwa9GyRk3R3TMONGGXBPhYq0Ge9uIiSDFhDqgyicCgiDVojMgUZsTqH7v4+3ME+2mih+NyquLPjX1UoNbz5puBfvuthWIXS8OzgPYPza2hTpr2dM2j3exg7F86n7M/KqNFK6zTZiRgppFBHILbptSDIYOCYgCyJdFT2H6PLbcIJ4M/DcQwWViGqae+Rkm0qRx4Ns/uYM4+gvouZrp4J6KBGkWUZBmub0EGJ0pY6/6pdFjP4UQA4evxoC8Ct1bMb/7W8zIQs0/7eaR+mGRcdDYh7NPSYSN5MMTrQsBBK/F2DCSgEcFJg7tA8eCHX3qhjB8+v3MIYnw6NfAPWNQX/srX1bMgoNvGnN5+9vpxt55asaH/3HIpkHsn+DS0+KYYAkAl0WnWBVhvvSgXnS96j2RRHdOrldcoMF3j0ibQzQZnlhGZVta01c4marx5zYNIhKdZ8Pryn9FLwkvYJOcGWSmxYLBjMgmJ5DHejQFmMkN3XhrmLego12PImoO508b+2nxkUuWnbfI/RbM5CHGDEQCFgBIJNZARGz36nKR9PArXWK3E8I4+KDOwUZUfRPzCDjozYXSmxcmXz1wAMmoDIpuBf7ism1CytXVw5wYtMzhD3d04hyzwKT2orxDzGI3Nd943kUhvZd54+GqSuARmXsBv7+XvIew+83bopZsyPi89JAYirm1kyC5z4u+QgmBGBi6CeKkphlMLhSK/JZ49VvLlmyIwzDOhQsLW4ARRi27NtLOxdeBOALp6k8h3H3mEAXN28vPxXvVFb7XRXZvbOwUmRoqR97BYlVZyEAAnvB2BhJANJ5j+q9cm3YYpQFgWm75pDNt9Gzm26eeo6+Gb5N9SM3ZuC/5pcPqEGckF+Y/O5dWlrj/K5DJ35dmC01eOhUI3HdDL62M+/qRLRBZdaDTLbSH+t4pmCT7sGW2wNgRRxEXF+h/QFzhOLjsSfCckuorGAJ33i/Jmeq4hrhG4hmm+yghwhF4vBjS3QUIjzUqYPzi8gw+tJgWP//lgGQFeeX/yAuVSSI4upvX2I8YaV1YIUY58DMKgEsAWchRQGWhpIIBOByeveAQgpdr1yD0am1Gy1ZVZO3hpC8EwTIdUU/NfqYj38dott/MnKc4sfaq1Zq33i3oE5OKuAYR+5FAs+2dJWO1rcueObnZhguLK2IqUQuVyFNURnWSM2ja8qP3sfR2XUJFpsYqepH/VRoLVGqmtE58VxsNhKmatpVBe2eT+iYwUFGy8SglsR8JLDmMYy88odmTmUfZdCgVkPbsp5eW9xavNG5qzNd7c1n2tjzGXyoYtkm6jXj8Xv2/p66m4A7VTh1KG9u4Xpe6dBUC7Pj2h8afjHGOESDqMxqWwK/mu1yx/z8dInN95bXNgCugb9gztgp1vQAImLCLisC1k4CFsCgi+akl/IBQTdVdHS0Ygy3UFcIzWRTfW1ChBDDG5ImnyPAVCMiQ4fTYhySqm0YXHwa1Yw1QyhEiaQYyh0H44VGBisX14DqyOzI8fsvoW3ALC477A8/M6HLYCl7Rsbv52PALuQ8/z+HXCkEENgVE62IjWE3pP/Ic5Ftp2SiCo7JRV1KDF37y7ItEEXLVp6+obgBt5FIOBY09M3Bf+1u3y89AB/vnLq5nJ/3LVmZ0unXzkPMKddMqHqQgkcqwgknthiRUNcdIydBkxwsLWiyEHIlJDD31YEORFy8gEMMYQhxlgZiRx0EzzifPdghEBBpmqDtLSueY+6+miVbdQECq9J3nLqjDfjHHtzzs3zY+TXyBSdEToHp98IgOh97+MTx08AAF157vo5WjJKHUNTr+xBZwwsusjIk3sQTSwTqVChwb9aWFWFSJRIREjVkHYyLDy4E6PumGk1t1vnNj6GMf4izN4b3XtT8F9z8G5l+eLiJ3WjgHSZZw/NQ3MLEZMYbVCEIEqpQiajIQZzyp5j5wE2CaBdcq7hkDTjOCXLutJBSj/XdqUEQk9FZkm+7tEgU0xNCUc1IQ8mtPgTibROIKVCnAujv6Dgc96FNlPCeGkbxUpB0oHseGDnbD6PV6kqsAUiIi0vlJ9cv7hGtp3bzp4uWn0LLR1ITBhXximFVM8fR5gAiZOrjmUZTA6l25ra2UX37j6IjG6eXdXBhcEfEUiw2OzuTcF/ra9FEIFQ3iw/sXphGVkOZDtbyHf0UI4YXAJcwqPq4BAuWbnLkNMqoCLtuFFIgkpPz5KYZq7kVJRxRDcZnVxbJGpsvyrautLjR5FNRQyKbLb6EaFehDV+AASWFbpdYrC8DaJMuvdMTU2/avanAJjX3PcaCrOxwer5pVGmHWiP0N3RAvPIE4VCHhyBEk5AoqoMB6UhFP/BafGtWuJ5wP6rYVE8u/O+BUgHkg9yWnnqOmGIiwAaKm1T8F+H60RIV1jG+1ZPrmx3Bm3LbdHpg3NwrggiGANiWync2Du2evEMAPadgLdnM6F9pqAfR0ifjRHSwerZyW07cnVPprtorVuoYwFVcUf1XQUs4gu87klCwAZQOeuoZxTm0sbw4haw4QzPKfoPzH8vADn1/lMFHlED4PzwxuATuFHCzrZ49lVz4BaHR7Khy1GQEqvAwXtfZOr0ujtf/Bwu4bq2+28tzo9/w05nswv374SUzHxubNdfWH0e2/h4o3tvCv7rdo4Pbf3ZjYvbHyquO4IVnt0/i1aeQRzDwIIk87NlpRQfbYKl1EQ7nUC2AGhJLSyyphuptPaBk167Y/46Bx271MG/ROcNxJ2aGeYkP98bbcRpQpU0G8/WHgQci8BwG3qtRHFji4ZmJPP379qPObxZWQm/ixwglNdHx4qzG8hnemjfN4tsIYdIGbz9NI4JLalmUDIQXCDgcPgbZ3R2dYMAvev+g3bcI+im4NYT18a8JL9MoAJHm3a+KfivY1uvUNKbxWfXT91Cq2gD8zn6B/p+ZxbSMUqmsFPHPHMO+edeh16N3ygFVEQAzv9/w0CuhIwBW7tJJnPnSHzwSyYEK/6c7SmslUtOzKtDTYhT5c3Vaic66whBHNIRRYNfvJYGxjHGgzHGV0vKXS6dV/S7vVdO/QwIill4O8xF/NXy80uaDYzpzHcwd2gOjBIkDFKwMsClPs6lPEpC95cXyvtL1hb25a8HABWl9iHzL6f39+7bHvOYFyVfPb30eWzgfzZCmabgv95tvTdpKvDcylOLrrvRIm0rpl8xBzUM44QgbLlQuFK93FMI4igp4jjYS0mpkDKGUcRkpUphpkkzj3THpBZySLr6+H0UxDr1GTdC2EUk7Gg8TrjgCR9triM3vwS0JGgJkPOJLygBlIBlBcSBRbF+cRVZSVbvMrrw2t3fCWAXPUllaLdPL59fOqmLYzK5Sv+eWbBRkNMSqlad/qpcLN/Ml/lIKePvpwPmccrxKSL5CQAOBN15/90/LXPIetsts/HkalncKH/7CI4079ev8mocPl8CWo+HkNGL9GJZlPfMPzD3D7CfXJ53aOPMEvGt4qLh/CMC+iYVVRKietpspaYJrrIpOTUoyWAqFhxLCpSMNyVpacXgi+4wknZwBamBjVHSUu3c8TY13z1JjjlBlptMMyIhxp8VHJwqlKzkGFOJHa+fJ9ljJB+3pm49d+1u2qA/RBctOkOFGNk3+4rpN9t7WmwlNxvPb7BsSqalfIgv8U/gW2BxHUb7+C9E2KfOvJWu8bvRwoPdBzq/t+c7D75xe5Zldi3LV564+RPb57d//cThEwbHmt292eH/DsA7USHcxC/dOrksWZFbs6Mlc4cWUBQ8Ks6OfsQV/G4WQJyW3rFKFWIUQppSYmOGemzjkztOIL1IdMOR6vaAVwL3iH3L7kdyFR7gx4GcNPNRfZYWnNpUwETbrHCWj0Biel3hmGDD6SOjDNmIsHVlDVqwyQ90NN+Xv1WndDc+igIAcBMfWPn8ElqjlrU72zKzf5bKUXkzl/ZPAXD4bCAHM75PL+sDuOY+lS+0Xo09+Oh93/PA99IhNdMzHXvjxSurt56+9UdHjhwxjYVVU/B/Z+AdvZMIwNmVM0vH89UMCpWFQzuAjs9lJHWXVRyxcK4qwT5efLo0g8E+h0IFDIFG88pojukDVx2UXWWUqQyu3U4cnDgwlxB2QNCUEwQKhoN/cFauPqrn5jv1PysI3nrOW0ir+N7ff1+gxBKgRDDOLpKYojQObRisn1lHtknUns904d6FeQxwH0ihD2kG4Mm1s+t/JUsE19Zy9uC0UcF7RldGV/EQsnQOv4nBkSNHFMBcMVX86f3/7NUHp75tvpyaaaF9pTRXn7z23wm0efT4UYNGFdcU/N/ZdRyGQFxeHD229cwqtYpMu3untbevP4MZXYDKTXI8Msxnid0FYneBnLsAJyXB505CxILVKjOpc1BXphgqdmUKlFPnKj+4sAhAHAzivF9g2CvS4u2z533cNIl42yr1hhuqLplo+sdO4AKU2ae9hqQc9eYcIlwA7M6o8hqrA1h06+w6yotDSC46/4a7gH14CDCKC8gIJMXl4rH155eJhg79/T109nRaelgturA4DHv4Dw5bIuDo0aNiDmS/+aq3vfbgrrfMO54ZozVo6+k/f+HjuIpf0MNqcaJp5V+OqxlvfBV/O1UFER2af9OOE4d+7NX7dFpl9WOL9sJvnXnQwDwve+0bYc1Gy4vfDRliNvQjAv2HUIiqeC034VuJsMtnQoU4mWhnnZ7N+C/7Z07ZikTkU1rDRC36XmswsvBf8z+rKeI6/DB8yq0Gy2giSl8nY71uPUAQUA2PbQAh9PoZBtjCwe8+hNm37tF8PcOzP/+ZpeHzowfxb7Gq71Qlov3z/2T+hXvffn/L5GRvvX/12csfOvtN1esDAOy966F9v7zvTfsOtx/sMs0KzHWxT/7OUxg8tfU22sSH1efSNzTal+HKmj/BSwfv6GHKAJxbvbr8K/NnV36+90Cfd7xyt7lw6MwjsiqPw8qPg/DNhVemei4LYwBCgYDZhYKfUVNbgDV8FptYg5AQ8SWW6wwp0PY2eHHy325bQ748dMs+ijouEESAQsKCRCNxEFIsr65iZryLpnZ03I7X7th15eLVH6Wj9Mt0nDoALm+c33xPcZl/sn0g5x0H5x+81NMfQxdr3Xt7/2LPwR17Zg/c/frefVO7ih2bjq1kw09v4/k/efYvi0vjxw6+8eDHLp64aJpib3b4b5TLKlSoRQ/ufvjup/vfvmDsAmH76jrRlkHezv3OGjLeNIpGCCm3Pe12VP0HoWg1Zf2/pF2XkAIcAL/7+pXHQBASYyg46Gh99Uh6ldQFkAlcOhO7BBO+r7LfopiSEV+7qF8vRGBV4XKF7myhe3Aa/bkpLj63ZZ7/H0//EV2lf67forl+Vh216d573nb/U7PfPt0zKMzGhSG1ej207+0i221BOdApbaEXuXXhU9e2rj9++WdxHb/kpUHNkb3Z4b/RdnkYRYHF0eJgey8fnNrIN9F5Q1/IWmHJjFRllowoYvXGgvUPpL77Dt54GVFaBHwREgFKJrhq6sQWbsnbT6uPadLa1h6OB6EtVzWkAYQLvhTGAzkEqKiCEF5IKPr4MBSisvwpgTIRiDVga5Fti5phztMzC5RNZWsODrgPQve9w+AYzq9dWv+z3d+88+3FHjee/669Fhmo1QLGQ7HFrRE2nl1v3fjE4ke2Pjf4KQJdVFKoatPGNwX/jYfW47BaHMPS1sbG/2mV2dv2dw641fGtjMgYwxkh+MpPGFx+QecdYpfqybGx+9bqvO6/J/JfkY77TAL1cjwiZY2nfTUEa2w42KsaJSICiWpE3hUQIk939auKARF5awwN0VXVwqSQ0AjksGRMhi0pgK2CxiPXklWLA3v2vOfci1eBRRB2H1MAZrC0/mG9wv94yuyYGa4IxoMNDG5uYfPK4LnFS2uf5POjD2AT/5uISn2LZgGga4q9aem/gf+GC9jX3dv9PdvP3iwSCTO4aYDroiCT+nZFfbokcTNWgYGBwM/aQ61TWA+mRGQWwG5SjBVYJYIFkYYjwu5qEZg8vxN8J0EeCxiYjE6LKsTp/QSajvLbcC0DdJmICKxaa6lJ/dWD6kEy1I5HExEGSl0Rp6d0CUcwwOMAitovSQC0u7+7Dy38wHA4XMQSzqMEA3gGAczwmngYNA42TcH/Pfk7+jd4jtelcitxDcDKy9SJzaKFXShQAFgNUJt/zj52Q78Ma7JIr2cDwKXwr/sxhbmJwhxgEcDil8Ms0MYBZJhKP9cCYYwlbOMGBcTiy/59IloZjytejBRz4ZpDe1Pwf4/+lgQlrb3pfV/+1f+NDV4+/ErD66Ev8Yj6ZV7vl3sdGszx8CUL1+AhGOyG4lj6erObNwX/9/4yE2Xw8uxahC9s2F/qf0f5Iq/zK3299CWe6+X6PZuruZqruZqruZqruZqruZqruZqruZqruZqruZqrue6s6/8CWCrp79PYOOIAAAAASUVORK5CYII=') center / contain no-repeat; display: inline-block; }
+  .logo-img { width: 34px; height: 30px; }
+  footer .logo-img { width: 30px; height: 26px; }
+  .lang-logo { width: 66px; height: 58px; margin: 0 auto 22px; }
+
+</style>
+
+<body>
+
+<!-- LANGUAGE ENTRY OVERLAY -->
+    <p class="lang-foot">You can switch any time in the top corner.</p>
+  </div>
+</div>
+
+<header id="header">
+  <div class="header-in">
+    <a class="logo" href="./vavilon-company.html" title="Vavilon — back to main site" aria-label="Vavilon — back to main site">
+      <span class="logo-img" role="img" aria-hidden="true"></span>
+      <span class="logo-word">Vavilon</span>
+      <span class="logo-tag" data-i18n="logo_tag">Web &amp; ads for restaurants</span>
+    </a>
+    <nav class="nav">
+      <a href="./vavilon-company.html" class="nav-back" data-i18n="nav_back">← All offers</a>
+      <a href="#offer" data-i18n="nav_offer">The bill</a>
+      <a href="#guarantee" data-i18n="nav_guarantee">Guarantee</a>
+      <a href="#process" data-i18n="nav_process">How it works</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <div class="lang-switch" id="langSwitch" aria-label="Language">
+        <button data-setlang="en">EN</button>
+        <button data-setlang="de">DE</button>
+        <button data-setlang="fr">FR</button>
+        <button data-setlang="pl">PL</button>
+      </div>
+      <a href="https://t.me/VavilonCloud" target="_blank" rel="noopener" class="btn btn-green"><span data-i18n="nav_cta">Free audit</span> <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow" data-i18n="hero_eyebrow">Restaurants &amp; cafés · across the EU · EN / DE / FR / PL</p>
+      <h1 data-i18n="hero_h1">More reservations in&nbsp;14&nbsp;days. Or we
+        <span class="u">work for free.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 8, 120 20, 170 13 S 270 10, 296 15"/></svg></span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        We build a landing page that turns Google searches into booked tables, then run your
+        <strong>Google&nbsp;&amp;&nbsp;Meta ads</strong>. One fixed price — <strong>€1,490</strong>, everything included.
+        If 60 days pass without a single qualified booking, we keep working at our own cost until it comes.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-paper"><span data-i18n="hero_cta1">Get a free audit</span> <span class="arr">→</span></a>
+        <a href="#offer" class="btn btn-ghost-green" data-i18n="hero_cta2">See what's on the bill</a>
+      </div>
+      <p class="hero-micro" data-i18n="hero_micro"><b>✓</b> 15-minute audit, no obligation &nbsp;·&nbsp; <b>✓</b> Reply same day &nbsp;·&nbsp; <b>✓</b> You keep everything we build</p>
+    </div>
+
+    <div class="tent-zone">
+      <div class="tent" data-i18n-aria="tent_aria" role="img" aria-label="Reserved card">
+        <p class="tent-reserved" data-i18n="tent_reserved">· Reserved ·</p>
+        <p class="tent-for" data-i18n="tent_for">for your restaurant</p>
+        <dl class="tent-rows">
+          <div class="tent-row"><dt data-i18n="tent_launch_l">Launch</dt><dd data-i18n="tent_launch_v">14 days</dd></div>
+          <div class="tent-row"><dt data-i18n="tent_price_l">Price</dt><dd data-i18n="tent_price_v">€1,490 fixed</dd></div>
+          <div class="tent-row"><dt data-i18n="tent_guar_l">Guarantee</dt><dd data-i18n="tent_guar_v">60 days</dd></div>
+          <div class="tent-row"><dt data-i18n="tent_copy_l">Copy</dt><dd data-i18n="tent_copy_v">EN·DE·FR·PL</dd></div>
+        </dl>
+        <p class="tent-note" data-i18n="tent_note">— we'll hold the table</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="awning-edge" aria-hidden="true"></div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="prob_eyebrow">The problem</p>
+      <h2 data-i18n="prob_h2">Tuesday, 7:40&nbsp;pm. Six empty tables.</h2>
+      <p class="lede" data-i18n="prob_lede">
+        Right now someone three streets away is typing <em>“restaurant near me”</em> into Google.
+        They'll book the first place that looks good on their phone. The food doesn't decide who
+        gets that table — the search results do.
+      </p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-list">
+        <div class="p-item rv">
+          <span class="p-x" aria-hidden="true">✕</span>
+          <div>
+            <h3 data-i18n="p1_h">They can't find you</h3>
+            <p data-i18n="p1_p">If your restaurant isn't in the first results on Google or in their Instagram feed, the booking goes to whoever is — <strong>tonight</strong>.</p>
+          </div>
+        </div>
+        <div class="p-item rv">
+          <span class="p-x" aria-hidden="true">✕</span>
+          <div>
+            <h3 data-i18n="p2_h">Your website doesn't take bookings</h3>
+            <p data-i18n="p2_p">A PDF menu and a phone number. Visitors look, hesitate, leave. No form, no reason to act now — <strong>no reservation</strong>.</p>
+          </div>
+        </div>
+        <div class="p-item rv">
+          <span class="p-x" aria-hidden="true">✕</span>
+          <div>
+            <h3 data-i18n="p3_h">Boosted posts burn money</h3>
+            <p data-i18n="p3_p">Ads without geo-targeting and conversion tracking pay for clicks from people who will <strong>never walk through your door</strong>.</p>
+          </div>
+        </div>
+        <div class="p-item rv">
+          <span class="p-x" aria-hidden="true">✕</span>
+          <div>
+            <h3 data-i18n="p4_h">Everything depends on luck</h3>
+            <p data-i18n="p4_p">Walk-ins and word of mouth can't be planned. A quiet week just… happens. <strong>A system</strong> is the difference between hoping and knowing.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="napkin" data-i18n-aria="napkin_aria" aria-label="Quick revenue estimate">
+        <p class="napkin-title" data-i18n="napkin_title">Back-of-napkin math</p>
+        <p class="napkin-sub" data-i18n="napkin_sub">What extra bookings are worth</p>
+
+        <label for="calcCheck"><span data-i18n="napkin_check_l">Average bill per table</span> <output id="outCheck">€70</output></label>
+        <input type="range" id="calcCheck" min="30" max="150" step="5" value="70">
+
+        <label for="calcTables"><span data-i18n="napkin_tables_l">Extra booked tables per week</span> <output id="outTables">6</output></label>
+        <input type="range" id="calcTables" min="2" max="20" step="1" value="6">
+
+        <div class="napkin-result">
+          <div class="napkin-row"><span data-i18n="napkin_week_l">Extra revenue / week</span><span class="val" id="outWeek">€420</span></div>
+          <div class="napkin-row big"><span data-i18n="napkin_month_l">Extra revenue / month</span><span class="val" id="outMonth">≈ €1,820</span></div>
+          <p class="napkin-pay" id="outPayback">The whole system costs €1,490 — once. Pays for itself in about 4 weeks.</p>
+        </div>
+        <p class="napkin-foot" data-i18n="napkin_foot">Sliders, not promises. The promise is the 60-day guarantee below.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER / THE TICKET -->
+<section class="offer" id="offer">
+  <div class="wrap">
+    <div class="offer-grid">
+      <div class="offer-side">
+        <p class="eyebrow" data-i18n="offer_eyebrow">The offer</p>
+        <h2 class="disp" data-i18n="offer_h2" style="font-size:clamp(30px,3.6vw,46px); line-height:1.12; margin-top:22px;">Everything on one bill. No surprises after.</h2>
+        <div class="offer-points">
+          <p class="op"><span class="op-ic">✓</span><span data-i18n="op1"><b>One fixed price.</b> No hourly rates, no “it depends”, no invoice you didn't expect. You see the whole bill before you order.</span></p>
+          <p class="op"><span class="op-ic">✓</span><span data-i18n="op2"><b>Built for one job:</b> turning local searches and scrolls into reservations — not a brochure site.</span></p>
+          <p class="op"><span class="op-ic">✓</span><span data-i18n="op3"><b>You own it all.</b> The page, the ad accounts, the data. Leave any time, keep everything.</span></p>
+        </div>
+        <a href="#contact" class="btn btn-green"><span data-i18n="offer_cta">Start with a free audit</span> <span class="arr">→</span></a>
+      </div>
+
+      <div class="rail" id="rail">
+        <span class="clip" aria-hidden="true"></span>
+        <div class="ticket">
+          <div class="t-head t-line" style="--i:0">
+            <p class="t-brand">VAVILON</p>
+            <p class="t-meta" data-i18n="t_meta">GUEST: YOUR RESTAURANT · TABLE: YOURS<br>ORDER Nº 001 — “BOOKED TABLES” SYSTEM</p>
+          </div>
+          <hr class="t-rule t-line" style="--i:1">
+
+          <div class="t-item t-line" style="--i:2">
+            <span class="nm" data-i18n="ti1_nm">1× Landing page — design &amp; build<small>mobile-first · loads under 2s · booking form</small></span>
+            <span class="pr">€2,200</span>
+          </div>
+          <div class="t-item t-line" style="--i:3">
+            <span class="nm" data-i18n="ti2_nm">1× Conversion copy by native speakers<small>headline · offer · CTA — your market's language</small></span>
+            <span class="pr">€600</span>
+          </div>
+          <div class="t-item t-line" style="--i:4">
+            <span class="nm" data-i18n="ti3_nm">1× Google Ads — setup &amp; launch<small>local search campaigns · geo-targeting</small></span>
+            <span class="pr">€800</span>
+          </div>
+          <div class="t-item t-line" style="--i:5">
+            <span class="nm" data-i18n="ti4_nm">1× Meta Ads — Facebook &amp; Instagram<small>audiences · visual creatives</small></span>
+            <span class="pr">€700</span>
+          </div>
+          <div class="t-item t-line" style="--i:6">
+            <span class="nm" data-i18n="ti5_nm">+ GA4, Meta Pixel &amp; conversion tracking</span>
+            <span class="pr"><s>€300</s><span class="oth" data-i18n="onhouse">ON THE HOUSE</span></span>
+          </div>
+          <div class="t-item t-line" style="--i:7">
+            <span class="nm" data-i18n="ti6_nm">+ Instant booking alerts<small>Telegram + email, the second a request lands</small></span>
+            <span class="pr"><s>€200</s><span class="oth" data-i18n="onhouse2">ON THE HOUSE</span></span>
+          </div>
+          <div class="t-item t-line" style="--i:8">
+            <span class="nm" data-i18n="ti7_nm">+ 30 days of support &amp; unlimited edits</span>
+            <span class="pr"><s>€500</s><span class="oth" data-i18n="onhouse3">ON THE HOUSE</span></span>
+          </div>
+
+          <hr class="t-rule t-line" style="--i:9">
+          <div class="t-subtotal t-line" style="--i:10">
+            <span data-i18n="t_market">MARKET VALUE</span>
+            <span class="pr">€5,300</span>
+          </div>
+          <div class="t-total t-line" style="--i:11">
+            <span class="lbl" data-i18n="t_youpay">YOU PAY</span>
+            <span class="pr">€1,490</span>
+          </div>
+          <p class="t-split t-line" style="--i:12" data-i18n="t_split">one-time · all-inclusive — or <b>€990</b> upfront + <b>€149/mo</b> (hosting, support, ads monitoring)</p>
+
+          <hr class="t-rule t-line" style="--i:13">
+          <p class="t-notinc t-line" style="--i:14" data-i18n="t_notinc"><b>NOT ON THIS BILL:</b> your ad budget. It goes straight to Google &amp; Meta from accounts you own — we recommend €300–600/mo to start.</p>
+
+          <hr class="t-rule t-line" style="--i:15">
+          <p class="t-foot t-line" style="--i:16" data-i18n="t_foot">WRITTEN CONTRACT · EU VAT INVOICE · NO LOCK-IN</p>
+          <p class="t-thanks t-line" style="--i:17" data-i18n="t_thanks">— THANK YOU, COME AGAIN —</p>
+          <div class="t-barcode t-line" style="--i:18" aria-hidden="true"></div>
+        </div>
+
+        <p class="t-note rv" data-i18n="t_note">
+          <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M46 40 C 30 38, 14 30, 10 8 M10 8 l-6 10 M10 8 l11 4"/></svg>
+          the page, the accounts, the data — all stays yours
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section id="guarantee">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="gtee_eyebrow">No small print</p>
+      <h2 data-i18n="gtee_h2">A guarantee that pays you back.</h2>
+      <p class="lede" data-i18n="gtee_lede">You're not paying €1,490 for “one booking”. Here's exactly what we put on the line — in numbers, in writing, before you pay a cent.</p>
+    </div>
+
+    <div class="cert-zone rv">
+      <div class="cert">
+        <div class="stamp" aria-hidden="true">
+          <span class="s2" data-i18n="stamp_top">★ Vavilon ★</span>
+          <span class="s1" data-i18n="stamp_mid">60 days</span>
+          <span class="s2" data-i18n="stamp_bot">bookings or<br>we work free</span>
+        </div>
+        <p class="cert-label" data-i18n="cert_label">Performance guarantee · in your written contract</p>
+        <p class="cert-quote" data-i18n="cert_quote">
+          With an ad budget of just <em>€400/month</em>, we guarantee at least
+          <em>10 qualified bookings</em> in your first 60 days — enough to cover what you paid us.
+        </p>
+        <ul class="cert-terms">
+          <li><span class="ck">1</span><span data-i18n="cert_t1"><b>Miss the 10? We work for free.</b> We keep building and managing your ads at zero extra fee until you reach them. You don't pay us another euro.</span></li>
+          <li><span class="ck">2</span><span data-i18n="cert_t2"><b>Still short after 90 days? We refund half.</b> If the system genuinely hasn't delivered, you get 50% of your fee back — no debate.</span></li>
+          <li><span class="ck">3</span><span data-i18n="cert_t3"><b>“Qualified booking” is defined together, in writing,</b> before we start — a real reservation request from your area, through your page or ads. No grey zones.</span></li>
+          <li><span class="ck">4</span><span data-i18n="cert_t4"><b>You keep everything either way</b> — the landing page, the ad accounts, the tracking. Built once, yours for good.</span></li>
+        </ul>
+        <p class="cert-fine" data-i18n="cert_fine" style="margin-top:24px; font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); line-height:1.6;">Fair conditions, both ways: minimum ad budget €400/mo · you approve each step within 48h · target area and offer as agreed at kickoff.</p>
+        <div class="cert-sign"><span class="hand" data-i18n="cert_sign">— the Vavilon team</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="proc_eyebrow">How it works</p>
+      <h2 data-i18n="proc_h2">Day 1 to day 14. Then the bookings.</h2>
+      <p class="lede" data-i18n="proc_lede">A fixed route we've walked before — you approve every step, we do the work.</p>
+    </div>
+
+    <div class="days">
+      <div class="day rv">
+        <span class="day-chip" data-i18n="day1_chip">Days 1–2</span>
+        <h3 data-i18n="day1_h">Discovery call</h3>
+        <p data-i18n="day1_p">Your restaurant, your guests, your area — and what makes you different from the place around the corner.</p>
+      </div>
+      <div class="day rv">
+        <span class="day-chip" data-i18n="day2_chip">Days 3–9</span>
+        <h3 data-i18n="day2_h">Page &amp; copy</h3>
+        <p data-i18n="day2_p">We write the offer, build the page, wire up the booking form. You review and approve before anything goes live.</p>
+      </div>
+      <div class="day rv">
+        <span class="day-chip" data-i18n="day3_chip">Days 10–13</span>
+        <h3 data-i18n="day3_h">Ads &amp; tracking</h3>
+        <p data-i18n="day3_p">Google and Meta campaigns built with geo-targeting, audiences and conversion tracking from the first click.</p>
+      </div>
+      <div class="day rv">
+        <span class="day-chip" data-i18n="day4_chip">Day 14</span>
+        <h3 data-i18n="day4_h">Launch</h3>
+        <p data-i18n="day4_p">Everything goes live. Booking alerts land in your Telegram and inbox the moment a request comes in.</p>
+      </div>
+      <div class="day rv">
+        <span class="day-chip" data-i18n="day5_chip">Day 15+</span>
+        <h3 data-i18n="day5_h">Tune &amp; report</h3>
+        <p data-i18n="day5_p">Weekly check on bids, creatives and targeting — until reservations come in steadily, not occasionally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY THIS PRICE -->
+<section id="why">
+  <div class="wrap">
+    <div class="note-wrap">
+      <p class="eyebrow" data-i18n="note_eyebrow">A note from the founder</p>
+      <h2 class="disp" data-i18n="note_h2" style="font-size:clamp(30px,3.6vw,44px); line-height:1.12; margin-top:22px;">Why it's €1,490 and not €5,300.</h2>
+      <div class="note-body">
+        <p data-i18n="note_p1">Fair question — agencies quote €4,000–6,000 for the same scope, so the price looks suspicious. Here's the honest answer.</p>
+        <p data-i18n="note_p2"><strong>We only do this one thing, for one kind of business.</strong> Restaurant landing pages and restaurant ads. After enough of them, the research, the structure and the launch stop being expensive guesswork and become a tight, repeatable process. You're not paying for our learning curve.</p>
+        <p data-i18n="note_p3"><strong>And the guarantee keeps us honest.</strong> If you don't get bookings, we work for free — so we simply can't afford to take projects we don't believe in, or to do them halfway.</p>
+      </div>
+      <p class="note-cap"><span class="dot" aria-hidden="true"></span> <span data-i18n="note_cap">We take on a maximum of 4 new restaurants per month</span></p>
+      <div><span class="note-sign hand" data-i18n="note_sign">— Vavilon</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="faq_eyebrow">Fair questions</p>
+      <h2 data-i18n="faq_h2">Asked before you had to.</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary><span data-i18n="q1">Is the ad budget included in the €1,490?</span> <span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a" data-i18n="a1"><b>No — and you wouldn't want it to be.</b> The €1,490 covers the page, the ad setup and the first month of management. The ad spend goes directly from your account to Google and Meta, so you see and control every euro. We recommend €300–600/mo to start for a restaurant.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q2">What exactly counts as a “qualified booking”?</span> <span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a" data-i18n="a2">A real reservation request or inquiry from someone in your target area that came through your landing page or ads. <b>We agree on the exact definition in writing before starting</b> — so the guarantee has no grey areas.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q3">Who owns the page and the ad accounts?</span> <span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a" data-i18n="a3"><b>You do, from day one.</b> The landing page, the Google and Meta accounts, the pixel data — everything is set up under your ownership. If we ever part ways, you keep it all. No hostage situations.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q4">We already have a website. Can you just run the ads?</span> <span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a" data-i18n="a4">First we audit it — free. <b>If your site can convert traffic, we launch ads on it.</b> If it can't, we'll show you exactly what's blocking the bookings and quote a focused landing page instead. You decide with the facts in hand.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q5">Do you work in our language?</span> <span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a" data-i18n="a5">Yes. Page and ad copy are written by native speakers in <b>the language your guests actually use</b> — English, German, French or Polish. Other EU languages on request.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q6">What happens after the first month?</span> <span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a" data-i18n="a6">Two options: continue at <b>€149/mo</b> (hosting, monitoring, ad optimisation, unlimited small edits) — or take full ownership and run it yourself. <b>No lock-in, no exit fees</b>, and we hand everything over properly. Note: the ad budget (€400+/mo to Google &amp; Meta) is paid directly by you to the platforms — it's separate from our fee.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <p class="eyebrow" data-i18n="contact_eyebrow">Free audit</p>
+        <h2 data-i18n="contact_h2">Let's look at your restaurant.</h2>
+        <p class="contact-lede" data-i18n="contact_lede">
+          Send your details — we'll check how your restaurant shows up on Google, what your site does with
+          visitors, and where ad money would leak. You get a <strong>short, honest punch list within a day</strong>,
+          whether or not you ever hire us.
+        </p>
+        <div class="contact-alt">
+          <p><span class="lbl" data-i18n="contact_tg_l">Telegram</span> <a href="https://t.me/VavilonCloud" target="_blank" rel="noopener">@VavilonCloud</a></p>
+          <p><span class="lbl" data-i18n="contact_email_l">Email</span> <a href="mailto:vaviloncompany@inbox.ru">vaviloncompany@inbox.ru</a></p>
+        </div>
+        <p class="contact-cap" data-i18n="contact_cap">⏚ 4 restaurant slots per month — current month fills first-come.</p>
+      </div>
+
+      <form class="form-card" id="auditForm" novalidate autocomplete="on">
+        <p class="form-title" data-i18n="form_title">Get your free audit</p>
+        <p class="form-sub" data-i18n="form_sub">Takes 20 seconds. We reply the same day — by Telegram or email, your call.</p>
+
+        <!-- honeypot: hidden from humans, bots fill it -->
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="text" name="phonex" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field">
+          <label for="fRest" data-i18n="form_rest_l">Restaurant &amp; city</label>
+          <input id="fRest" name="rest" type="text" data-i18n-ph="form_rest_ph" placeholder="Trattoria Nonna, Nuremberg" autocomplete="organization" maxlength="200" required>
+        </div>
+        <div class="field">
+          <label for="fName" data-i18n="form_name_l">Your name</label>
+          <input id="fName" name="name" type="text" data-i18n-ph="form_name_ph" placeholder="Marco" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="fContact" data-i18n="form_contact_l">Telegram / WhatsApp / phone</label>
+          <input id="fContact" name="contact" type="text" data-i18n-ph="form_contact_ph" placeholder="@marco or +49 …" autocomplete="tel" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="fEmail" data-i18n="form_email_l">Email</label>
+          <input id="fEmail" name="email" type="email" data-i18n-ph="form_email_ph" placeholder="marco@trattoria.de" autocomplete="email" maxlength="150">
+        </div>
+        <div class="form-actions">
+          <button type="button" id="sendTg" class="btn btn-tg" data-channel="telegram"><span data-i18n="form_btn_tg">Send to Telegram</span> <span class="arr">→</span></button>
+          <div class="form-or" data-i18n="form_or">or</div>
+          <button type="button" id="sendMail" class="btn btn-mail" data-channel="email"><span data-i18n="form_btn_mail">Send to Email</span> <span class="arr">→</span></button>
+        </div>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-foot" data-i18n="form_foot">Pick your channel — both reach us in seconds. No spam, no calls you didn't ask for.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-in">
+    <a class="logo" href="./vavilon-company.html" title="Vavilon"><span class="logo-img" role="img" aria-hidden="true"></span><span class="logo-word">Vavilon</span></a>
+    <small data-i18n="footer_l1">Web &amp; ads for restaurants across Europe · EN / DE / FR / PL</small>
+    <small data-i18n="footer_l2">© 2026 Vavilon · Written contract · EU VAT invoice</small>
+  </div>
+</footer>
+
+<!-- Mobile sticky CTA -->
+<div class="mobilebar" id="mobilebar">
+  <p class="mb-txt" data-i18n="mb_txt"><b>€1,490 fixed</b> · live in 14 days<br>60-day guarantee</p>
+  <a href="#contact" class="btn btn-paper" data-i18n="mb_btn">Free audit →</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* shared inline SVGs reused inside translated strings */
+  var UND  = '<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 8, 120 20, 170 13 S 270 10, 296 15"/></svg>';
+  var ARR2 = '<svg viewBox="0 0 52 44" aria-hidden="true"><path d="M46 40 C 30 38, 14 30, 10 8 M10 8 l-6 10 M10 8 l11 4"/></svg>';
+
+  /* =================== TRANSLATIONS =================== */
+  var I18N = {
+    /* ---------------- ENGLISH ---------------- */
+    en: {
+      _title: "Vavilon — More reservations for your restaurant in 14 days",
+      logo_tag: "Web &amp; ads for restaurants",
+      nav_offer: "The bill", nav_guarantee: "Guarantee", nav_process: "How it works", nav_faq: "FAQ", nav_cta: "Free audit", nav_back: "← All offers",
+      hero_eyebrow: "Restaurants &amp; cafés · across the EU · EN / DE / FR / PL",
+      hero_h1: `More reservations in&nbsp;14&nbsp;days. Or we <span class="u">work for free.${UND}</span>`,
+      hero_sub: `We build a landing page that turns Google searches into booked tables, then run your <strong>Google&nbsp;&amp;&nbsp;Meta ads</strong>. One fixed price — <strong>€1,490</strong>, everything included. If 60 days pass without a single qualified booking, we keep working at our own cost until it comes.`,
+      hero_cta1: "Get a free audit", hero_cta2: "See what's on the bill",
+      hero_micro: `<b>✓</b> 15-minute audit, no obligation &nbsp;·&nbsp; <b>✓</b> Reply same day &nbsp;·&nbsp; <b>✓</b> You keep everything we build`,
+      tent_aria: "Reserved card: launch in 14 days, fixed price €1,490, 60-day guarantee, copy in EN, DE, FR, PL",
+      tent_reserved: "· Reserved ·", tent_for: "for your restaurant",
+      tent_launch_l: "Launch", tent_launch_v: "14 days", tent_price_l: "Price", tent_price_v: "€1,490 fixed",
+      tent_guar_l: "Guarantee", tent_guar_v: "60 days", tent_copy_l: "Copy", tent_copy_v: "EN·DE·FR·PL",
+      tent_note: "— we'll hold the table",
+      prob_eyebrow: "The problem", prob_h2: "Tuesday, 7:40&nbsp;pm. Six empty tables.",
+      prob_lede: `Right now someone three streets away is typing <em>“restaurant near me”</em> into Google. They'll book the first place that looks good on their phone. The food doesn't decide who gets that table — the search results do.`,
+      p1_h: "They can't find you", p1_p: `If your restaurant isn't in the first results on Google or in their Instagram feed, the booking goes to whoever is — <strong>tonight</strong>.`,
+      p2_h: "Your website doesn't take bookings", p2_p: `A PDF menu and a phone number. Visitors look, hesitate, leave. No form, no reason to act now — <strong>no reservation</strong>.`,
+      p3_h: "Boosted posts burn money", p3_p: `Ads without geo-targeting and conversion tracking pay for clicks from people who will <strong>never walk through your door</strong>.`,
+      p4_h: "Everything depends on luck", p4_p: `Walk-ins and word of mouth can't be planned. A quiet week just… happens. <strong>A system</strong> is the difference between hoping and knowing.`,
+      napkin_aria: "Quick revenue estimate", napkin_title: "Back-of-napkin math", napkin_sub: "What extra bookings are worth",
+      napkin_check_l: "Average bill per table", napkin_tables_l: "Extra booked tables per week",
+      napkin_week_l: "Extra revenue / week", napkin_month_l: "Extra revenue / month",
+      napkin_foot: "Sliders, not promises. The promise is the 60-day guarantee below.",
+      pay_one: "The whole system costs €1,490 — once. Pays for itself in about a week.",
+      pay_many: "The whole system costs €1,490 — once. Pays for itself in about {w} weeks.",
+      offer_eyebrow: "The offer", offer_h2: "Everything on one bill. No surprises after.",
+      op1: `<b>One fixed price.</b> No hourly rates, no “it depends”, no invoice you didn't expect. You see the whole bill before you order.`,
+      op2: `<b>Built for one job:</b> turning local searches and scrolls into reservations — not a brochure site.`,
+      op3: `<b>You own it all.</b> The page, the ad accounts, the data. Leave any time, keep everything.`,
+      offer_cta: "Start with a free audit",
+      t_meta: `GUEST: YOUR RESTAURANT · TABLE: YOURS<br>ORDER Nº 001 — “BOOKED TABLES” SYSTEM`,
+      ti1_nm: `1× Landing page — design &amp; build<small>mobile-first · loads under 2s · booking form</small>`,
+      ti2_nm: `1× Conversion copy by native speakers<small>headline · offer · CTA — your market's language</small>`,
+      ti3_nm: `1× Google Ads — setup &amp; launch<small>local search campaigns · geo-targeting</small>`,
+      ti4_nm: `1× Meta Ads — Facebook &amp; Instagram<small>audiences · visual creatives</small>`,
+      ti5_nm: `+ GA4, Meta Pixel &amp; conversion tracking`,
+      ti6_nm: `+ Instant booking alerts<small>Telegram + email, the second a request lands</small>`,
+      ti7_nm: `+ 30 days of support &amp; unlimited edits`,
+      onhouse: "ON THE HOUSE", onhouse2: "ON THE HOUSE", onhouse3: "ON THE HOUSE",
+      t_market: "MARKET VALUE", t_youpay: "YOU PAY",
+      t_split: `one-time · all-inclusive — or <b>€990</b> upfront + <b>€149/mo</b> (hosting, support, ads monitoring)`,
+      t_notinc: `<b>NOT ON THIS BILL:</b> your ad budget. It goes straight to Google &amp; Meta from accounts you own — we recommend €300–600/mo to start.`,
+      t_foot: "WRITTEN CONTRACT · EU VAT INVOICE · NO LOCK-IN", t_thanks: "— THANK YOU, COME AGAIN —",
+      t_note: `${ARR2} the page, the accounts, the data — all stays yours`,
+      gtee_eyebrow: "No small print", gtee_h2: "A guarantee that pays you back.",
+      gtee_lede: `You're not paying €1,490 for “one booking”. Here's exactly what we put on the line — in numbers, in writing, before you pay a cent.`,
+      stamp_top: "★ Vavilon ★", stamp_mid: "60 days", stamp_bot: `bookings or<br>we work free`,
+      cert_label: "Performance guarantee · in your written contract",
+      cert_quote: `With an ad budget of just <em>€400/month</em>, we guarantee at least <em>10 qualified bookings</em> in your first 60 days — enough to cover what you paid us.`,
+      cert_t1: `<b>Miss the 10? We work for free.</b> We keep building and managing your ads at zero extra fee until you reach them. You don't pay us another euro.`,
+      cert_t2: `<b>Still short after 90 days? We refund half.</b> If the system genuinely hasn't delivered, you get 50% of your fee back — no debate.`,
+      cert_t3: `<b>“Qualified booking” is defined together, in writing,</b> before we start — a real reservation request from your area, through your page or ads. No grey zones.`,
+      cert_t4: `<b>You keep everything either way</b> — the landing page, the ad accounts, the tracking. Built once, yours for good.`,
+      cert_fine: "Fair conditions, both ways: minimum ad budget €400/mo · you approve each step within 48h · target area and offer as agreed at kickoff.",
+      cert_sign: "— the Vavilon team",
+      proc_eyebrow: "How it works", proc_h2: "Day 1 to day 14. Then the bookings.",
+      proc_lede: "A fixed route we've walked before — you approve every step, we do the work.",
+      day1_chip: "Days 1–2", day1_h: "Discovery call", day1_p: "Your restaurant, your guests, your area — and what makes you different from the place around the corner.",
+      day2_chip: "Days 3–9", day2_h: "Page &amp; copy", day2_p: "We write the offer, build the page, wire up the booking form. You review and approve before anything goes live.",
+      day3_chip: "Days 10–13", day3_h: "Ads &amp; tracking", day3_p: "Google and Meta campaigns built with geo-targeting, audiences and conversion tracking from the first click.",
+      day4_chip: "Day 14", day4_h: "Launch", day4_p: "Everything goes live. Booking alerts land in your Telegram and inbox the moment a request comes in.",
+      day5_chip: "Day 15+", day5_h: "Tune &amp; report", day5_p: "Weekly check on bids, creatives and targeting — until reservations come in steadily, not occasionally.",
+      note_eyebrow: "A note from the founder", note_h2: "Why it's €1,490 and not €5,300.",
+      note_p1: "Fair question — agencies quote €4,000–6,000 for the same scope, so the price looks suspicious. Here's the honest answer.",
+      note_p2: `<strong>We only do this one thing, for one kind of business.</strong> Restaurant landing pages and restaurant ads. After enough of them, the research, the structure and the launch stop being expensive guesswork and become a tight, repeatable process. You're not paying for our learning curve.`,
+      note_p3: `<strong>And the guarantee keeps us honest.</strong> If you don't get bookings, we work for free — so we simply can't afford to take projects we don't believe in, or to do them halfway.`,
+      note_cap: "We take on a maximum of 4 new restaurants per month", note_sign: "— Vavilon",
+      faq_eyebrow: "Fair questions", faq_h2: "Asked before you had to.",
+      q1: "Is the ad budget included in the €1,490?",
+      a1: `<b>No — and you wouldn't want it to be.</b> The €1,490 covers the page, the ad setup and the first month of management. The ad spend goes directly from your account to Google and Meta, so you see and control every euro. We recommend €300–600/mo to start for a restaurant.`,
+      q2: "What exactly counts as a “qualified booking”?",
+      a2: `A real reservation request or inquiry from someone in your target area that came through your landing page or ads. <b>We agree on the exact definition in writing before starting</b> — so the guarantee has no grey areas.`,
+      q3: "Who owns the page and the ad accounts?",
+      a3: `<b>You do, from day one.</b> The landing page, the Google and Meta accounts, the pixel data — everything is set up under your ownership. If we ever part ways, you keep it all. No hostage situations.`,
+      q4: "We already have a website. Can you just run the ads?",
+      a4: `First we audit it — free. <b>If your site can convert traffic, we launch ads on it.</b> If it can't, we'll show you exactly what's blocking the bookings and quote a focused landing page instead. You decide with the facts in hand.`,
+      q5: "Do you work in our language?",
+      a5: `Yes. Page and ad copy are written by native speakers in <b>the language your guests actually use</b> — English, German, French or Polish. Other EU languages on request.`,
+      q6: "What happens after the first month?",
+      a6: `Two options: continue at <b>€149/mo</b> (hosting, monitoring, ad optimisation, unlimited small edits) — or take full ownership and run it yourself. <b>No lock-in, no exit fees</b>, and we hand everything over properly. Note: the ad budget (€400+/mo to Google &amp; Meta) is paid directly by you to the platforms — it's separate from our fee.`,
+      contact_eyebrow: "Free audit", contact_h2: "Let's look at your restaurant.",
+      contact_lede: `Send your details — we'll check how your restaurant shows up on Google, what your site does with visitors, and where ad money would leak. You get a <strong>short, honest punch list within a day</strong>, whether or not you ever hire us.`,
+      contact_tg_l: "Telegram", contact_email_l: "Email",
+      contact_cap: "⏚ 4 restaurant slots per month — current month fills first-come.",
+      form_title: "Get your free audit", form_sub: "Takes 20 seconds. We reply the same day — by Telegram or email, your call.",
+      form_rest_l: "Restaurant &amp; city", form_rest_ph: "Trattoria Nonna, Nuremberg",
+      form_name_l: "Your name", form_name_ph: "Marco",
+      form_contact_l: "Telegram / WhatsApp / phone", form_contact_ph: "@marco or +49 …",
+      form_email_l: "Email", form_email_ph: "marco@trattoria.de",
+      form_btn_tg: "Send to Telegram", form_or: "or", form_btn_mail: "Send to Email",
+      form_foot: `Pick your channel — both reach us in seconds. No spam, no calls you didn't ask for.`,
+      footer_l1: "Web &amp; ads for restaurants across Europe · EN / DE / FR / PL",
+      footer_l2: "© 2026 Vavilon · Written contract · EU VAT invoice",
+      mb_txt: `<b>€1,490 fixed</b> · live in 14 days<br>60-day guarantee`, mb_btn: "Free audit →"
+    },
+
+    /* ---------------- DEUTSCH ---------------- */
+    de: {
+      _title: "Vavilon — Mehr Reservierungen für Ihr Restaurant in 14 Tagen",
+      logo_tag: "Web &amp; Werbung für Restaurants",
+      nav_offer: "Die Rechnung", nav_guarantee: "Garantie", nav_process: "So läuft's", nav_faq: "FAQ", nav_cta: "Gratis-Analyse", nav_back: "← Alle Angebote",
+      hero_eyebrow: "Restaurants &amp; Cafés · europaweit · EN / DE / FR / PL",
+      hero_h1: `Mehr Reservierungen in 14 Tagen. Sonst <span class="u">arbeiten wir gratis.${UND}</span>`,
+      hero_sub: `Wir bauen eine Landingpage, die aus Google-Suchen reservierte Tische macht, und schalten Ihre <strong>Google-&amp;-Meta-Anzeigen</strong>. Ein Festpreis — <strong>€1,490</strong>, alles inklusive. Vergehen 60 Tage ohne eine einzige qualifizierte Reservierung, arbeiten wir auf eigene Kosten weiter, bis sie kommt.`,
+      hero_cta1: "Gratis-Analyse anfordern", hero_cta2: "Die Rechnung ansehen",
+      hero_micro: `<b>✓</b> 15-Minuten-Analyse, unverbindlich &nbsp;·&nbsp; <b>✓</b> Antwort am selben Tag &nbsp;·&nbsp; <b>✓</b> Sie behalten alles, was wir bauen`,
+      tent_aria: "Reserviert-Karte: Start in 14 Tagen, Festpreis €1,490, 60 Tage Garantie, Texte auf EN, DE, FR, PL",
+      tent_reserved: "· Reserviert ·", tent_for: "für Ihr Restaurant",
+      tent_launch_l: "Start", tent_launch_v: "14 Tage", tent_price_l: "Preis", tent_price_v: "€1,490 fix",
+      tent_guar_l: "Garantie", tent_guar_v: "60 Tage", tent_copy_l: "Texte", tent_copy_v: "EN·DE·FR·PL",
+      tent_note: "— wir halten den Tisch frei",
+      prob_eyebrow: "Das Problem", prob_h2: "Dienstag, 19:40 Uhr. Sechs leere Tische.",
+      prob_lede: `Gerade jetzt tippt jemand drei Straßen weiter <em>„Restaurant in der Nähe“</em> bei Google ein. Reserviert wird beim ersten Laden, der auf dem Handy gut aussieht. Nicht das Essen entscheidet über den Tisch — die Suchergebnisse tun es.`,
+      p1_h: "Man findet Sie nicht", p1_p: `Stehen Sie bei Google oder im Instagram-Feed nicht ganz oben, geht die Reservierung an den, der es tut — <strong>noch heute Abend</strong>.`,
+      p2_h: "Ihre Website nimmt keine Reservierungen an", p2_p: `Eine PDF-Karte und eine Telefonnummer. Besucher schauen, zögern, gehen. Kein Formular, kein Grund zu handeln — <strong>keine Reservierung</strong>.`,
+      p3_h: "Beworbene Posts verbrennen Geld", p3_p: `Anzeigen ohne Geo-Targeting und Conversion-Tracking bezahlen Klicks von Leuten, die <strong>nie durch Ihre Tür gehen</strong>.`,
+      p4_h: "Alles hängt vom Zufall ab", p4_p: `Laufkundschaft und Mundpropaganda lassen sich nicht planen. Eine ruhige Woche passiert einfach. <strong>Ein System</strong> ist der Unterschied zwischen Hoffen und Wissen.`,
+      napkin_aria: "Schnelle Umsatzschätzung", napkin_title: "Überschlag auf der Serviette", napkin_sub: "Was zusätzliche Reservierungen wert sind",
+      napkin_check_l: "Durchschnittliche Rechnung pro Tisch", napkin_tables_l: "Zusätzliche Tische pro Woche",
+      napkin_week_l: "Mehrumsatz / Woche", napkin_month_l: "Mehrumsatz / Monat",
+      napkin_foot: "Regler, keine Versprechen. Das Versprechen ist die 60-Tage-Garantie unten.",
+      pay_one: "Das ganze System kostet einmalig €1,490. Es zahlt sich in etwa einer Woche zurück.",
+      pay_many: "Das ganze System kostet einmalig €1,490. Es zahlt sich in etwa {w} Wochen zurück.",
+      offer_eyebrow: "Das Angebot", offer_h2: "Alles auf einer Rechnung. Keine Überraschungen danach.",
+      op1: `<b>Ein Festpreis.</b> Keine Stundensätze, kein „kommt darauf an“, keine unerwartete Rechnung. Sie sehen die ganze Rechnung, bevor Sie bestellen.`,
+      op2: `<b>Für eine Aufgabe gebaut:</b> aus lokalen Suchen und Scrollen Reservierungen machen — keine Broschüren-Website.`,
+      op3: `<b>Alles gehört Ihnen.</b> Die Seite, die Werbekonten, die Daten. Jederzeit kündbar, alles bleibt bei Ihnen.`,
+      offer_cta: "Mit der Gratis-Analyse starten",
+      t_meta: `GAST: IHR RESTAURANT · TISCH: IHRER<br>BESTELLUNG Nr. 001 — SYSTEM „RESERVIERTE TISCHE“`,
+      ti1_nm: `1× Landingpage — Design &amp; Umsetzung<small>mobile-first · lädt unter 2s · Reservierungsformular</small>`,
+      ti2_nm: `1× Conversion-Texte von Muttersprachlern<small>Headline · Angebot · CTA — in der Sprache Ihres Marktes</small>`,
+      ti3_nm: `1× Google Ads — Einrichtung &amp; Start<small>lokale Suchkampagnen · Geo-Targeting</small>`,
+      ti4_nm: `1× Meta Ads — Facebook &amp; Instagram<small>Zielgruppen · visuelle Creatives</small>`,
+      ti5_nm: `+ GA4, Meta Pixel &amp; Conversion-Tracking`,
+      ti6_nm: `+ Sofortige Reservierungs-Alerts<small>Telegram + E-Mail, sobald eine Anfrage eingeht</small>`,
+      ti7_nm: `+ 30 Tage Support &amp; unbegrenzte Änderungen`,
+      onhouse: "GEHT AUFS HAUS", onhouse2: "GEHT AUFS HAUS", onhouse3: "GEHT AUFS HAUS",
+      t_market: "MARKTWERT", t_youpay: "SIE ZAHLEN",
+      t_split: `einmalig · alles inklusive — oder <b>€990</b> vorab + <b>€149/Mon.</b> (Hosting, Support, Anzeigen-Monitoring)`,
+      t_notinc: `<b>NICHT AUF DIESER RECHNUNG:</b> Ihr Werbebudget. Es geht direkt an Google &amp; Meta von Konten, die Ihnen gehören — zum Start empfehlen wir €300–600/Mon.`,
+      t_foot: "SCHRIFTLICHER VERTRAG · EU-RECHNUNG MIT MWST. · KEINE BINDUNG", t_thanks: "— DANKE, BIS BALD —",
+      t_note: `${ARR2} die Seite, die Konten, die Daten — alles bleibt bei Ihnen`,
+      gtee_eyebrow: "Kein Kleingedrucktes", gtee_h2: "Eine Garantie, die sich für Sie auszahlt.",
+      gtee_lede: `Sie zahlen €1,490 nicht für „eine Reservierung“. Hier steht genau, was wir aufs Spiel setzen — in Zahlen, schriftlich, bevor Sie einen Cent zahlen.`,
+      stamp_top: "★ Vavilon ★", stamp_mid: "60 Tage", stamp_bot: `Reservierungen<br>oder gratis`,
+      cert_label: "Leistungsgarantie · in Ihrem schriftlichen Vertrag",
+      cert_quote: `Schon ab einem Werbebudget von <em>€400/Monat</em> garantieren wir mindestens <em>10 qualifizierte Reservierungen</em> in Ihren ersten 60 Tagen — genug, um Ihre Zahlung an uns zu decken.`,
+      cert_t1: `<b>Keine 10? Wir arbeiten gratis weiter.</b> Wir bauen und betreuen Ihre Anzeigen ohne Mehrkosten weiter, bis Sie sie erreichen. Sie zahlen uns keinen Euro mehr.`,
+      cert_t2: `<b>Nach 90 Tagen immer noch zu wenig? Hälfte zurück.</b> Hat das System wirklich nicht geliefert, bekommen Sie 50 % Ihres Honorars zurück — ohne Diskussion.`,
+      cert_t3: `<b>„Qualifizierte Reservierung“ definieren wir gemeinsam, schriftlich,</b> bevor wir starten — eine echte Reservierungsanfrage aus Ihrer Region, über Ihre Seite oder Anzeigen. Keine Grauzonen.`,
+      cert_t4: `<b>Sie behalten ohnehin alles</b> — die Landingpage, die Werbekonten, das Tracking. Einmal gebaut, für immer Ihres.`,
+      cert_fine: "Faire Bedingungen für beide Seiten: Mindest-Werbebudget €400/Mon. · Sie geben jeden Schritt binnen 48 Std. frei · Zielregion und Angebot wie zum Start vereinbart.",
+      cert_sign: "— das Vavilon-Team",
+      proc_eyebrow: "So läuft's", proc_h2: "Von Tag 1 bis Tag 14. Dann die Reservierungen.",
+      proc_lede: "Ein fester Ablauf, den wir kennen — Sie geben jeden Schritt frei, wir machen die Arbeit.",
+      day1_chip: "Tag 1–2", day1_h: "Kennenlern-Call", day1_p: "Ihr Restaurant, Ihre Gäste, Ihre Gegend — und was Sie vom Laden um die Ecke unterscheidet.",
+      day2_chip: "Tag 3–9", day2_h: "Seite &amp; Text", day2_p: "Wir schreiben das Angebot, bauen die Seite, richten das Reservierungsformular ein. Sie prüfen und geben frei, bevor etwas live geht.",
+      day3_chip: "Tag 10–13", day3_h: "Anzeigen &amp; Tracking", day3_p: "Google- und Meta-Kampagnen mit Geo-Targeting, Zielgruppen und Conversion-Tracking ab dem ersten Klick.",
+      day4_chip: "Tag 14", day4_h: "Launch", day4_p: "Alles geht live. Reservierungs-Alerts landen in Ihrem Telegram und Postfach, sobald eine Anfrage kommt.",
+      day5_chip: "Ab Tag 15", day5_h: "Optimieren &amp; berichten", day5_p: "Wöchentliche Prüfung von Geboten, Creatives und Targeting — bis Reservierungen stetig kommen, nicht zufällig.",
+      note_eyebrow: "Ein Wort vom Gründer", note_h2: "Warum €1,490 und nicht €5,300.",
+      note_p1: "Berechtigte Frage — Agenturen verlangen für denselben Umfang €4,000–6,000, der Preis wirkt also verdächtig. Hier die ehrliche Antwort.",
+      note_p2: `<strong>Wir machen nur diese eine Sache, für eine Art Betrieb.</strong> Restaurant-Landingpages und Restaurant-Werbung. Nach genügend davon werden Recherche, Aufbau und Start kein teures Rätselraten mehr, sondern ein straffer, wiederholbarer Prozess. Sie zahlen nicht für unsere Lernkurve.`,
+      note_p3: `<strong>Und die Garantie hält uns ehrlich.</strong> Bekommen Sie keine Reservierungen, arbeiten wir gratis — wir können es uns also nicht leisten, Projekte anzunehmen, an die wir nicht glauben, oder sie halbherzig zu machen.`,
+      note_cap: "Wir nehmen maximal 4 neue Restaurants pro Monat an", note_sign: "— Vavilon",
+      faq_eyebrow: "Berechtigte Fragen", faq_h2: "Beantwortet, bevor Sie fragen mussten.",
+      q1: "Ist das Werbebudget in den €1,490 enthalten?",
+      a1: `<b>Nein — und das wäre auch nicht in Ihrem Sinne.</b> Die €1,490 decken die Seite, die Anzeigen-Einrichtung und den ersten Monat Betreuung. Das Werbebudget geht direkt von Ihrem Konto an Google und Meta, Sie sehen und steuern jeden Euro. Zum Start empfehlen wir €300–600/Mon. für ein Restaurant.`,
+      q2: "Was zählt genau als „qualifizierte Reservierung“?",
+      a2: `Eine echte Reservierungsanfrage von jemandem aus Ihrer Zielregion, die über Ihre Landingpage oder Anzeigen kam. <b>Die genaue Definition halten wir vor dem Start schriftlich fest</b> — damit die Garantie keine Grauzonen hat.`,
+      q3: "Wem gehören die Seite und die Werbekonten?",
+      a3: `<b>Ihnen, ab Tag eins.</b> Landingpage, Google- und Meta-Konten, Pixel-Daten — alles wird unter Ihrem Eigentum eingerichtet. Trennen sich unsere Wege, behalten Sie alles. Keine Geiselhaft.`,
+      q4: "Wir haben schon eine Website. Schalten Sie nur die Anzeigen?",
+      a4: `Zuerst prüfen wir sie — kostenlos. <b>Kann Ihre Seite Traffic umwandeln, schalten wir Anzeigen darauf.</b> Wenn nicht, zeigen wir Ihnen genau, was die Reservierungen blockiert, und bieten stattdessen eine fokussierte Landingpage an. Sie entscheiden mit den Fakten.`,
+      q5: "Arbeiten Sie in unserer Sprache?",
+      a5: `Ja. Seiten- und Anzeigentexte schreiben Muttersprachler in <b>der Sprache, die Ihre Gäste wirklich nutzen</b> — Englisch, Deutsch, Französisch oder Polnisch. Weitere EU-Sprachen auf Anfrage.`,
+      q6: "Was passiert nach dem ersten Monat?",
+      a6: `Zwei Optionen: weiter für <b>€149/Mon.</b> (Hosting, Monitoring, Anzeigen-Optimierung, unbegrenzte kleine Änderungen) — oder volle Eigenregie. <b>Keine Bindung, keine Ausstiegsgebühr</b>, und wir übergeben alles sauber. Hinweis: Das Werbebudget (€400+/Mon. an Google &amp; Meta) zahlen Sie direkt an die Plattformen — getrennt von unserem Honorar.`,
+      contact_eyebrow: "Gratis-Analyse", contact_h2: "Schauen wir uns Ihr Restaurant an.",
+      contact_lede: `Schicken Sie Ihre Daten — wir prüfen, wie Ihr Restaurant bei Google erscheint, was Ihre Seite mit Besuchern macht und wo Werbegeld versickert. Sie bekommen <strong>binnen eines Tages eine kurze, ehrliche Liste</strong>, ob Sie uns beauftragen oder nicht.`,
+      contact_tg_l: "Telegram", contact_email_l: "E-Mail",
+      contact_cap: "⏚ 4 Restaurant-Plätze pro Monat — der laufende Monat füllt sich zuerst.",
+      form_title: "Ihre Gratis-Analyse", form_sub: "Dauert 20 Sekunden. Wir antworten am selben Tag — per Telegram oder E-Mail, Sie entscheiden.",
+      form_rest_l: "Restaurant &amp; Stadt", form_rest_ph: "Trattoria Nonna, Nürnberg",
+      form_name_l: "Ihr Name", form_name_ph: "Marco",
+      form_contact_l: "Telegram / WhatsApp / Telefon", form_contact_ph: "@marco oder +49 …",
+      form_email_l: "E-Mail", form_email_ph: "marco@trattoria.de",
+      form_btn_tg: "An Telegram senden", form_or: "oder", form_btn_mail: "An E-Mail senden",
+      form_foot: `Wählen Sie Ihren Kanal — beide erreichen uns in Sekunden. Kein Spam, keine ungefragten Anrufe.`,
+      footer_l1: "Web &amp; Werbung für Restaurants in ganz Europa · EN / DE / FR / PL",
+      footer_l2: "© 2026 Vavilon · Schriftlicher Vertrag · EU-Rechnung mit MwSt.",
+      mb_txt: `<b>€1,490 fix</b> · in 14 Tagen live<br>60 Tage Garantie`, mb_btn: "Gratis-Analyse →"
+    },
+
+    /* ---------------- FRANÇAIS ---------------- */
+    fr: {
+      _title: "Vavilon — Plus de réservations pour votre restaurant en 14 jours",
+      logo_tag: "Web &amp; publicité pour restaurants",
+      nav_offer: "L'addition", nav_guarantee: "Garantie", nav_process: "Comment ça marche", nav_faq: "FAQ", nav_cta: "Audit gratuit", nav_back: "← Toutes les offres",
+      hero_eyebrow: "Restaurants &amp; cafés · partout en Europe · EN / DE / FR / PL",
+      hero_h1: `Plus de réservations en 14 jours. Sinon, on travaille <span class="u">gratuitement.${UND}</span>`,
+      hero_sub: `On crée une landing page qui transforme les recherches Google en tables réservées, puis on gère vos <strong>publicités Google &amp; Meta</strong>. Un prix fixe — <strong>€1,490</strong>, tout compris. Si 60 jours passent sans une seule réservation qualifiée, on continue à nos frais jusqu'à ce qu'elle arrive.`,
+      hero_cta1: "Demander un audit gratuit", hero_cta2: "Voir l'addition",
+      hero_micro: `<b>✓</b> Audit de 15 minutes, sans engagement &nbsp;·&nbsp; <b>✓</b> Réponse le jour même &nbsp;·&nbsp; <b>✓</b> Vous gardez tout ce qu'on construit`,
+      tent_aria: "Carte Réservé : lancement en 14 jours, prix fixe €1,490, garantie 60 jours, textes en EN, DE, FR, PL",
+      tent_reserved: "· Réservé ·", tent_for: "pour votre restaurant",
+      tent_launch_l: "Lancement", tent_launch_v: "14 jours", tent_price_l: "Prix", tent_price_v: "€1,490 fixe",
+      tent_guar_l: "Garantie", tent_guar_v: "60 jours", tent_copy_l: "Textes", tent_copy_v: "EN·DE·FR·PL",
+      tent_note: "— on garde la table",
+      prob_eyebrow: "Le problème", prob_h2: "Mardi, 19h40. Six tables vides.",
+      prob_lede: `En ce moment, à trois rues d'ici, quelqu'un tape <em>« restaurant près de moi »</em> sur Google. Il réservera la première adresse qui rend bien sur son téléphone. Ce n'est pas la cuisine qui décide de la table — ce sont les résultats de recherche.`,
+      p1_h: "On ne vous trouve pas", p1_p: `Si votre restaurant n'est pas en haut des résultats Google ou dans le fil Instagram, la réservation part chez celui qui y est — <strong>ce soir même</strong>.`,
+      p2_h: "Votre site ne prend pas de réservations", p2_p: `Un menu en PDF et un numéro de téléphone. Les visiteurs regardent, hésitent, partent. Pas de formulaire, aucune raison d'agir — <strong>aucune réservation</strong>.`,
+      p3_h: "Les posts sponsorisés brûlent du budget", p3_p: `Des pubs sans géociblage ni suivi des conversions paient des clics de gens qui <strong>ne franchiront jamais votre porte</strong>.`,
+      p4_h: "Tout dépend de la chance", p4_p: `Le passage et le bouche-à-oreille ne se planifient pas. Une semaine creuse, ça arrive, c'est tout. <strong>Un système</strong>, c'est la différence entre espérer et savoir.`,
+      napkin_aria: "Estimation rapide du chiffre d'affaires", napkin_title: "Calcul sur un coin de nappe", napkin_sub: "Ce que valent des réservations en plus",
+      napkin_check_l: "Addition moyenne par table", napkin_tables_l: "Tables réservées en plus par semaine",
+      napkin_week_l: "CA supplémentaire / semaine", napkin_month_l: "CA supplémentaire / mois",
+      napkin_foot: "Des curseurs, pas des promesses. La promesse, c'est la garantie 60 jours ci-dessous.",
+      pay_one: "Le système complet coûte €1,490, une seule fois. Rentabilisé en une semaine environ.",
+      pay_many: "Le système complet coûte €1,490, une seule fois. Rentabilisé en {w} semaines environ.",
+      offer_eyebrow: "L'offre", offer_h2: "Tout sur une seule addition. Aucune surprise ensuite.",
+      op1: `<b>Un prix fixe.</b> Pas de taux horaire, pas de « ça dépend », pas de facture inattendue. Vous voyez toute l'addition avant de commander.`,
+      op2: `<b>Conçu pour une seule mission :</b> transformer les recherches et le scroll local en réservations — pas un site vitrine.`,
+      op3: `<b>Tout vous appartient.</b> La page, les comptes publicitaires, les données. Partez quand vous voulez, gardez tout.`,
+      offer_cta: "Commencer par un audit gratuit",
+      t_meta: `CLIENT : VOTRE RESTAURANT · TABLE : LA VÔTRE<br>COMMANDE Nº 001 — SYSTÈME « TABLES RÉSERVÉES »`,
+      ti1_nm: `1× Landing page — design &amp; développement<small>mobile-first · charge en moins de 2s · formulaire</small>`,
+      ti2_nm: `1× Textes de conversion par des natifs<small>titre · offre · CTA — dans la langue de votre marché</small>`,
+      ti3_nm: `1× Google Ads — configuration &amp; lancement<small>campagnes de recherche locale · géociblage</small>`,
+      ti4_nm: `1× Meta Ads — Facebook &amp; Instagram<small>audiences · visuels créatifs</small>`,
+      ti5_nm: `+ GA4, Meta Pixel &amp; suivi des conversions`,
+      ti6_nm: `+ Alertes de réservation instantanées<small>Telegram + e-mail, dès qu'une demande arrive</small>`,
+      ti7_nm: `+ 30 jours de support &amp; retouches illimitées`,
+      onhouse: "OFFERT", onhouse2: "OFFERT", onhouse3: "OFFERT",
+      t_market: "VALEUR MARCHÉ", t_youpay: "VOUS PAYEZ",
+      t_split: `paiement unique · tout compris — ou <b>€990</b> à l'avance + <b>€149/mois</b> (hébergement, support, suivi des pubs)`,
+      t_notinc: `<b>PAS SUR CETTE ADDITION :</b> votre budget publicitaire. Il va directement à Google &amp; Meta depuis des comptes qui sont à vous — on conseille €300–600/mois pour démarrer.`,
+      t_foot: "CONTRAT ÉCRIT · FACTURE TVA UE · SANS ENGAGEMENT", t_thanks: "— MERCI, À BIENTÔT —",
+      t_note: `${ARR2} la page, les comptes, les données — tout reste à vous`,
+      gtee_eyebrow: "Aucune clause cachée", gtee_h2: "Une garantie qui vous rembourse.",
+      gtee_lede: `Vous ne payez pas €1,490 pour « une réservation ». Voici précisément ce qu'on met en jeu — en chiffres, par écrit, avant que vous versiez un centime.`,
+      stamp_top: "★ Vavilon ★", stamp_mid: "60 jours", stamp_bot: `réservations<br>ou gratuit`,
+      cert_label: "Garantie de résultat · dans votre contrat écrit",
+      cert_quote: `Avec un budget pub de seulement <em>€400/mois</em>, on garantit au moins <em>10 réservations qualifiées</em> sur vos 60 premiers jours — de quoi couvrir ce que vous nous avez payé.`,
+      cert_t1: `<b>Moins de 10 ? On travaille gratuitement.</b> On continue à construire et gérer vos pubs sans frais supplémentaires jusqu'à ce que vous les atteigniez. Vous ne nous payez pas un euro de plus.`,
+      cert_t2: `<b>Toujours en dessous après 90 jours ? On rembourse la moitié.</b> Si le système n'a vraiment pas livré, vous récupérez 50 % de vos honoraires — sans discussion.`,
+      cert_t3: `<b>La « réservation qualifiée » se définit ensemble, par écrit,</b> avant de commencer — une vraie demande de réservation de votre zone, via votre page ou vos pubs. Aucune zone grise.`,
+      cert_t4: `<b>Vous gardez tout dans tous les cas</b> — la landing page, les comptes publicitaires, le suivi. Construit une fois, à vous pour toujours.`,
+      cert_fine: "Conditions justes, des deux côtés : budget pub minimum €400/mois · vous validez chaque étape sous 48 h · zone cible et offre comme convenu au lancement.",
+      cert_sign: "— l'équipe Vavilon",
+      proc_eyebrow: "Comment ça marche", proc_h2: "Du jour 1 au jour 14. Puis les réservations.",
+      proc_lede: "Un parcours balisé qu'on connaît — vous validez chaque étape, on fait le travail.",
+      day1_chip: "Jours 1–2", day1_h: "Appel découverte", day1_p: "Votre restaurant, vos clients, votre quartier — et ce qui vous distingue de l'adresse au coin de la rue.",
+      day2_chip: "Jours 3–9", day2_h: "Page &amp; texte", day2_p: "On écrit l'offre, on construit la page, on branche le formulaire. Vous relisez et validez avant toute mise en ligne.",
+      day3_chip: "Jours 10–13", day3_h: "Pubs &amp; suivi", day3_p: "Campagnes Google et Meta avec géociblage, audiences et suivi des conversions dès le premier clic.",
+      day4_chip: "Jour 14", day4_h: "Lancement", day4_p: "Tout passe en ligne. Les alertes de réservation arrivent sur votre Telegram et votre boîte mail dès qu'une demande tombe.",
+      day5_chip: "Jour 15+", day5_h: "Optimiser &amp; reporter", day5_p: "Contrôle hebdo des enchères, visuels et ciblage — jusqu'à ce que les réservations arrivent régulièrement, pas par hasard.",
+      note_eyebrow: "Un mot du fondateur", note_h2: "Pourquoi €1,490 et pas €5,300.",
+      note_p1: "Question légitime — les agences facturent €4,000–6,000 pour le même périmètre, le prix paraît donc suspect. Voici la réponse honnête.",
+      note_p2: `<strong>On ne fait que cette seule chose, pour un seul type d'établissement.</strong> Des landing pages et des pubs pour restaurants. Après un certain nombre, la recherche, la structure et le lancement cessent d'être un pari coûteux pour devenir un processus serré et répétable. Vous ne payez pas notre courbe d'apprentissage.`,
+      note_p3: `<strong>Et la garantie nous tient honnêtes.</strong> Sans réservations, on travaille gratuitement — on ne peut donc pas se permettre des projets auxquels on ne croit pas, ni de les faire à moitié.`,
+      note_cap: "On accepte au maximum 4 nouveaux restaurants par mois", note_sign: "— Vavilon",
+      faq_eyebrow: "Questions légitimes", faq_h2: "Répondu avant même de demander.",
+      q1: "Le budget publicitaire est-il inclus dans les €1,490 ?",
+      a1: `<b>Non — et vous n'y auriez pas intérêt.</b> Les €1,490 couvrent la page, la configuration des pubs et le premier mois de gestion. Le budget pub va directement de votre compte vers Google et Meta : vous voyez et contrôlez chaque euro. On recommande €300–600/mois pour démarrer.`,
+      q2: "Qu'est-ce qui compte exactement comme « réservation qualifiée » ?",
+      a2: `Une vraie demande de réservation venant de quelqu'un de votre zone cible, arrivée via votre landing page ou vos pubs. <b>On fixe la définition exacte par écrit avant de commencer</b> — pour que la garantie n'ait aucune zone grise.`,
+      q3: "À qui appartiennent la page et les comptes publicitaires ?",
+      a3: `<b>À vous, dès le premier jour.</b> Landing page, comptes Google et Meta, données du pixel — tout est configuré à votre nom. Si nos chemins se séparent, vous gardez tout. Aucune prise d'otage.`,
+      q4: "On a déjà un site. Pouvez-vous juste gérer les pubs ?",
+      a4: `On l'audite d'abord — gratuitement. <b>Si votre site convertit le trafic, on lance les pubs dessus.</b> Sinon, on vous montre précisément ce qui bloque les réservations et on propose une landing page ciblée. Vous décidez avec les faits en main.`,
+      q5: "Travaillez-vous dans notre langue ?",
+      a5: `Oui. Les textes de la page et des pubs sont écrits par des natifs dans <b>la langue que vos clients utilisent vraiment</b> — anglais, allemand, français ou polonais. Autres langues de l'UE sur demande.`,
+      q6: "Que se passe-t-il après le premier mois ?",
+      a6: `Deux options : continuer à <b>€149/mois</b> (hébergement, monitoring, optimisation des pubs, petites retouches illimitées) — ou tout reprendre vous-même. <b>Sans engagement, sans frais de sortie</b>, et on vous remet tout proprement. À noter : le budget publicitaire (€400+/mois vers Google &amp; Meta) est réglé directement par vous aux plateformes — indépendamment de nos honoraires.`,
+      contact_eyebrow: "Audit gratuit", contact_h2: "Regardons votre restaurant ensemble.",
+      contact_lede: `Envoyez vos infos — on vérifie comment votre restaurant apparaît sur Google, ce que votre site fait des visiteurs et où le budget pub fuit. Vous recevez <strong>une liste courte et honnête sous un jour</strong>, que vous nous engagiez ou non.`,
+      contact_tg_l: "Telegram", contact_email_l: "E-mail",
+      contact_cap: "⏚ 4 places de restaurant par mois — le mois en cours se remplit en premier.",
+      form_title: "Votre audit gratuit", form_sub: "20 secondes. On répond le jour même — par Telegram ou e-mail, comme vous préférez.",
+      form_rest_l: "Restaurant &amp; ville", form_rest_ph: "Trattoria Nonna, Lyon",
+      form_name_l: "Votre nom", form_name_ph: "Marc",
+      form_contact_l: "Telegram / WhatsApp / téléphone", form_contact_ph: "@marc ou +33 …",
+      form_email_l: "E-mail", form_email_ph: "marc@trattoria.fr",
+      form_btn_tg: "Envoyer sur Telegram", form_or: "ou", form_btn_mail: "Envoyer par e-mail",
+      form_foot: `Choisissez votre canal — les deux nous arrivent en quelques secondes. Pas de spam, pas d'appels non sollicités.`,
+      footer_l1: "Web &amp; publicité pour restaurants partout en Europe · EN / DE / FR / PL",
+      footer_l2: "© 2026 Vavilon · Contrat écrit · Facture TVA UE",
+      mb_txt: `<b>€1,490 fixe</b> · en ligne en 14 jours<br>garantie 60 jours`, mb_btn: "Audit gratuit →"
+    },
+
+    /* ---------------- POLSKI ---------------- */
+    pl: {
+      _title: "Vavilon — Więcej rezerwacji dla Twojej restauracji w 14 dni",
+      logo_tag: "Strony i reklama dla restauracji",
+      nav_offer: "Rachunek", nav_guarantee: "Gwarancja", nav_process: "Jak to działa", nav_faq: "FAQ", nav_cta: "Darmowy audyt", nav_back: "← Wszystkie oferty",
+      hero_eyebrow: "Restauracje i kawiarnie · w całej UE · EN / DE / FR / PL",
+      hero_h1: `Więcej rezerwacji w 14 dni. Albo <span class="u">pracujemy za darmo.${UND}</span>`,
+      hero_sub: `Tworzymy landing page, który zamienia wyszukiwania w Google w zarezerwowane stoliki, i prowadzimy Twoje <strong>reklamy Google i Meta</strong>. Jedna stała cena — <strong>€1,490</strong>, wszystko w komplecie. Jeśli przez 60 dni nie pojawi się ani jedna kwalifikowana rezerwacja, pracujemy dalej na własny koszt, aż się pojawi.`,
+      hero_cta1: "Zamów darmowy audyt", hero_cta2: "Zobacz rachunek",
+      hero_micro: `<b>✓</b> 15-minutowy audyt, bez zobowiązań &nbsp;·&nbsp; <b>✓</b> Odpowiedź tego samego dnia &nbsp;·&nbsp; <b>✓</b> Wszystko, co tworzymy, zostaje Twoje`,
+      tent_aria: "Karta Zarezerwowane: start w 14 dni, stała cena €1,490, gwarancja 60 dni, teksty w EN, DE, FR, PL",
+      tent_reserved: "· Zarezerwowane ·", tent_for: "dla Twojej restauracji",
+      tent_launch_l: "Start", tent_launch_v: "14 dni", tent_price_l: "Cena", tent_price_v: "€1,490 stałe",
+      tent_guar_l: "Gwarancja", tent_guar_v: "60 dni", tent_copy_l: "Teksty", tent_copy_v: "EN·DE·FR·PL",
+      tent_note: "— trzymamy stolik",
+      prob_eyebrow: "Problem", prob_h2: "Wtorek, 19:40. Sześć pustych stolików.",
+      prob_lede: `Właśnie teraz ktoś trzy ulice dalej wpisuje w Google <em>„restauracja w pobliżu”</em>. Zarezerwuje pierwsze miejsce, które dobrze wygląda na telefonie. O stoliku nie decyduje jedzenie — decydują wyniki wyszukiwania.`,
+      p1_h: "Nie mogą Cię znaleźć", p1_p: `Jeśli Twojej restauracji nie ma na górze Google ani w feedzie na Instagramie, rezerwacja idzie do tego, kto tam jest — <strong>jeszcze dziś wieczorem</strong>.`,
+      p2_h: "Twoja strona nie przyjmuje rezerwacji", p2_p: `Menu w PDF i numer telefonu. Odwiedzający patrzą, wahają się, wychodzą. Brak formularza, brak powodu, żeby działać — <strong>brak rezerwacji</strong>.`,
+      p3_h: "Promowane posty przepalają budżet", p3_p: `Reklamy bez geotargetowania i śledzenia konwersji płacą za kliknięcia ludzi, którzy <strong>nigdy nie wejdą przez Twoje drzwi</strong>.`,
+      p4_h: "Wszystko zależy od przypadku", p4_p: `Goście z ulicy i poczta pantoflowa nie dają się zaplanować. Spokojny tydzień po prostu się zdarza. <strong>System</strong> to różnica między nadzieją a pewnością.`,
+      napkin_aria: "Szybkie oszacowanie przychodu", napkin_title: "Obliczenia na serwetce", napkin_sub: "Ile są warte dodatkowe rezerwacje",
+      napkin_check_l: "Średni rachunek na stolik", napkin_tables_l: "Dodatkowe stoliki tygodniowo",
+      napkin_week_l: "Dodatkowy przychód / tydzień", napkin_month_l: "Dodatkowy przychód / miesiąc",
+      napkin_foot: "Suwaki, nie obietnice. Obietnicą jest gwarancja 60 dni poniżej.",
+      pay_one: "Cały system kosztuje €1,490 — jednorazowo. Zwraca się w około tydzień.",
+      pay_many: "Cały system kosztuje €1,490 — jednorazowo. Zwraca się w około {w} tygodni.",
+      offer_eyebrow: "Oferta", offer_h2: "Wszystko na jednym rachunku. Żadnych niespodzianek później.",
+      op1: `<b>Jedna stała cena.</b> Bez stawek godzinowych, bez „to zależy”, bez nieoczekiwanej faktury. Widzisz cały rachunek, zanim zamówisz.`,
+      op2: `<b>Zbudowane do jednego zadania:</b> zamiany lokalnych wyszukiwań i scrollowania w rezerwacje — to nie wizytówka.`,
+      op3: `<b>Wszystko należy do Ciebie.</b> Strona, konta reklamowe, dane. Odejdź w każdej chwili, zatrzymaj wszystko.`,
+      offer_cta: "Zacznij od darmowego audytu",
+      t_meta: `GOŚĆ: TWOJA RESTAURACJA · STOLIK: TWÓJ<br>ZAMÓWIENIE Nº 001 — SYSTEM „ZAREZERWOWANE STOLIKI”`,
+      ti1_nm: `1× Landing page — projekt i wykonanie<small>mobile-first · ładuje się poniżej 2s · formularz</small>`,
+      ti2_nm: `1× Teksty sprzedażowe od native speakerów<small>nagłówek · oferta · CTA — w języku Twojego rynku</small>`,
+      ti3_nm: `1× Google Ads — konfiguracja i start<small>lokalne kampanie w wyszukiwarce · geotargetowanie</small>`,
+      ti4_nm: `1× Meta Ads — Facebook i Instagram<small>grupy odbiorców · kreacje wizualne</small>`,
+      ti5_nm: `+ GA4, Meta Pixel i śledzenie konwersji`,
+      ti6_nm: `+ Natychmiastowe alerty o rezerwacjach<small>Telegram + e-mail, gdy tylko wpłynie zgłoszenie</small>`,
+      ti7_nm: `+ 30 dni wsparcia i nielimitowane poprawki`,
+      onhouse: "NA KOSZT FIRMY", onhouse2: "NA KOSZT FIRMY", onhouse3: "NA KOSZT FIRMY",
+      t_market: "WARTOŚĆ RYNKOWA", t_youpay: "PŁACISZ",
+      t_split: `jednorazowo · wszystko w cenie — lub <b>€990</b> z góry + <b>€149/mies.</b> (hosting, wsparcie, monitoring reklam)`,
+      t_notinc: `<b>POZA TYM RACHUNKIEM:</b> Twój budżet reklamowy. Idzie wprost do Google i Meta z kont, które należą do Ciebie — na start polecamy €300–600/mies.`,
+      t_foot: "UMOWA PISEMNA · FAKTURA VAT UE · BEZ ZOBOWIĄZAŃ", t_thanks: "— DZIĘKUJEMY, ZAPRASZAMY PONOWNIE —",
+      t_note: `${ARR2} strona, konta, dane — wszystko zostaje Twoje`,
+      gtee_eyebrow: "Bez drobnego druku", gtee_h2: "Gwarancja, która Ci się zwraca.",
+      gtee_lede: `Nie płacisz €1,490 za „jedną rezerwację”. Oto dokładnie, co stawiamy na szali — w liczbach, na piśmie, zanim zapłacisz choćby grosz.`,
+      stamp_top: "★ Vavilon ★", stamp_mid: "60 dni", stamp_bot: `rezerwacje<br>albo za darmo`,
+      cert_label: "Gwarancja wyniku · w Twojej pisemnej umowie",
+      cert_quote: `Już przy budżecie reklamowym <em>€400/miesiąc</em> gwarantujemy co najmniej <em>10 kwalifikowanych rezerwacji</em> w pierwszych 60 dniach — tyle, by pokryć to, co nam zapłaciłeś.`,
+      cert_t1: `<b>Mniej niż 10? Pracujemy za darmo.</b> Dalej budujemy i prowadzimy Twoje reklamy bez dodatkowych opłat, aż je osiągniesz. Nie płacisz nam ani euro więcej.`,
+      cert_t2: `<b>Wciąż za mało po 90 dniach? Zwracamy połowę.</b> Jeśli system naprawdę nie dowiózł, dostajesz 50% honorarium z powrotem — bez dyskusji.`,
+      cert_t3: `<b>„Kwalifikowaną rezerwację” ustalamy wspólnie, na piśmie,</b> zanim zaczniemy — realne zgłoszenie rezerwacji z Twojego rejonu, przez Twoją stronę lub reklamy. Żadnych szarych stref.`,
+      cert_t4: `<b>I tak zatrzymujesz wszystko</b> — landing page, konta reklamowe, śledzenie. Zbudowane raz, Twoje na zawsze.`,
+      cert_fine: "Uczciwe warunki dla obu stron: minimalny budżet reklamowy €400/mies. · akceptujesz każdy etap w ciągu 48 godz. · rejon i oferta zgodnie z ustaleniami na starcie.",
+      cert_sign: "— zespół Vavilon",
+      proc_eyebrow: "Jak to działa", proc_h2: "Od dnia 1 do dnia 14. Potem rezerwacje.",
+      proc_lede: "Sprawdzona, stała ścieżka — Ty akceptujesz każdy krok, my robimy robotę.",
+      day1_chip: "Dni 1–2", day1_h: "Rozmowa wstępna", day1_p: "Twoja restauracja, Twoi goście, Twoja okolica — i to, co odróżnia Cię od lokalu za rogiem.",
+      day2_chip: "Dni 3–9", day2_h: "Strona i teksty", day2_p: "Piszemy ofertę, budujemy stronę, podłączamy formularz rezerwacji. Sprawdzasz i akceptujesz, zanim cokolwiek ruszy.",
+      day3_chip: "Dni 10–13", day3_h: "Reklamy i śledzenie", day3_p: "Kampanie Google i Meta z geotargetowaniem, grupami odbiorców i śledzeniem konwersji od pierwszego kliknięcia.",
+      day4_chip: "Dzień 14", day4_h: "Start", day4_p: "Wszystko rusza. Alerty o rezerwacjach trafiają na Twój Telegram i skrzynkę w chwili, gdy wpłynie zgłoszenie.",
+      day5_chip: "Dzień 15+", day5_h: "Optymalizacja i raporty", day5_p: "Cotygodniowy przegląd stawek, kreacji i targetowania — aż rezerwacje będą wpływać regularnie, a nie od święta.",
+      note_eyebrow: "Słowo od założyciela", note_h2: "Dlaczego €1,490, a nie €5,300.",
+      note_p1: "Słuszne pytanie — agencje liczą za ten sam zakres €4,000–6,000, więc cena wygląda podejrzanie. Oto szczera odpowiedź.",
+      note_p2: `<strong>Robimy tylko tę jedną rzecz, dla jednego typu biznesu.</strong> Landing pages i reklamy dla restauracji. Po odpowiedniej liczbie projektów research, struktura i start przestają być kosztownym zgadywaniem, a stają się zwartym, powtarzalnym procesem. Nie płacisz za naszą krzywą uczenia.`,
+      note_p3: `<strong>A gwarancja trzyma nas w ryzach.</strong> Jeśli nie masz rezerwacji, pracujemy za darmo — więc po prostu nie możemy sobie pozwolić na projekty, w które nie wierzymy, ani na robienie ich po łebkach.`,
+      note_cap: "Przyjmujemy maksymalnie 4 nowe restauracje miesięcznie", note_sign: "— Vavilon",
+      faq_eyebrow: "Słuszne pytania", faq_h2: "Odpowiedzi, zanim musiałeś zapytać.",
+      q1: "Czy budżet reklamowy jest wliczony w €1,490?",
+      a1: `<b>Nie — i nie byłoby to w Twoim interesie.</b> €1,490 obejmuje stronę, konfigurację reklam i pierwszy miesiąc prowadzenia. Budżet reklamowy idzie wprost z Twojego konta do Google i Meta, więc widzisz i kontrolujesz każde euro. Na start polecamy €300–600/mies. dla restauracji.`,
+      q2: "Co dokładnie liczy się jako „kwalifikowana rezerwacja”?",
+      a2: `Realne zgłoszenie rezerwacji od kogoś z Twojego rejonu docelowego, które przyszło przez Twoją landing page lub reklamy. <b>Dokładną definicję spisujemy na piśmie przed startem</b> — żeby gwarancja nie miała szarych stref.`,
+      q3: "Do kogo należą strona i konta reklamowe?",
+      a3: `<b>Do Ciebie, od pierwszego dnia.</b> Landing page, konta Google i Meta, dane piksela — wszystko zakładamy na Twoją własność. Jeśli nasze drogi się rozejdą, zatrzymujesz wszystko. Żadnego trzymania jak zakładnika.`,
+      q4: "Mamy już stronę. Możecie tylko prowadzić reklamy?",
+      a4: `Najpierw ją audytujemy — za darmo. <b>Jeśli Twoja strona konwertuje ruch, uruchamiamy na niej reklamy.</b> Jeśli nie, pokażemy dokładnie, co blokuje rezerwacje, i zaproponujemy dedykowaną landing page. Decydujesz z faktami w ręku.`,
+      q5: "Czy pracujecie w naszym języku?",
+      a5: `Tak. Teksty strony i reklam piszą native speakerzy w <b>języku, którego naprawdę używają Twoi goście</b> — angielskim, niemieckim, francuskim lub polskim. Inne języki UE na życzenie.`,
+      q6: "Co się dzieje po pierwszym miesiącu?",
+      a6: `Dwie opcje: kontynuacja za <b>€149/mies.</b> (hosting, monitoring, optymalizacja reklam, nielimitowane drobne poprawki) — albo przejmujesz wszystko na własność. <b>Bez zobowiązań, bez opłat za wyjście</b>, a my przekazujemy wszystko jak należy. Uwaga: budżet reklamowy (€400+/mies. do Google &amp; Meta) opłacasz bezpośrednio do platform — niezależnie od naszego wynagrodzenia.`,
+      contact_eyebrow: "Darmowy audyt", contact_h2: "Przyjrzyjmy się Twojej restauracji.",
+      contact_lede: `Wyślij swoje dane — sprawdzimy, jak Twoja restauracja wyświetla się w Google, co Twoja strona robi z odwiedzającymi i gdzie ucieka budżet reklamowy. Dostaniesz <strong>krótką, szczerą listę w ciągu doby</strong>, niezależnie od tego, czy nas zatrudnisz.`,
+      contact_tg_l: "Telegram", contact_email_l: "E-mail",
+      contact_cap: "⏚ 4 miejsca na restauracje miesięcznie — bieżący miesiąc zapełnia się pierwszy.",
+      form_title: "Twój darmowy audyt", form_sub: "Zajmuje 20 sekund. Odpowiadamy tego samego dnia — przez Telegram albo e-mail, jak wolisz.",
+      form_rest_l: "Restauracja i miasto", form_rest_ph: "Trattoria Nonna, Kraków",
+      form_name_l: "Twoje imię", form_name_ph: "Marek",
+      form_contact_l: "Telegram / WhatsApp / telefon", form_contact_ph: "@marek lub +48 …",
+      form_email_l: "E-mail", form_email_ph: "marek@trattoria.pl",
+      form_btn_tg: "Wyślij na Telegram", form_or: "lub", form_btn_mail: "Wyślij e-mailem",
+      form_foot: `Wybierz swój kanał — oba docierają do nas w sekundach. Bez spamu, bez niechcianych telefonów.`,
+      footer_l1: "Strony i reklama dla restauracji w całej Europie · EN / DE / FR / PL",
+      footer_l2: "© 2026 Vavilon · Umowa pisemna · Faktura VAT UE",
+      mb_txt: `<b>€1,490 stałe</b> · online w 14 dni<br>gwarancja 60 dni`, mb_btn: "Darmowy audyt →"
+    }
+  };
+
+  /* =================== LANGUAGE ENGINE =================== */
+  var SUPPORTED = ['en','de','fr','pl'];
+  var LANG = 'en';
+
+  function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+  function fmt(n){ return '€' + Math.round(n).toLocaleString('en-US').replace(/,/g, '\u202F'); }
+
+  function calc(){
+    var c = document.getElementById('calcCheck'), t = document.getElementById('calcTables');
+    if(!c || !t) return;
+    var check = +c.value, tables = +t.value;
+    var week = check * tables, month = week * 4.33;
+    var oc = document.getElementById('outCheck'); if(oc) oc.textContent = '€' + check;
+    var ot = document.getElementById('outTables'); if(ot) ot.textContent = tables;
+    var ow = document.getElementById('outWeek'); if(ow) ow.textContent = fmt(week);
+    var om = document.getElementById('outMonth'); if(om) om.textContent = '≈ ' + fmt(month);
+    var weeks = Math.max(1, Math.ceil(1490 / week));
+    var d = I18N[LANG] || I18N.en;
+    var tpl = (weeks === 1) ? d.pay_one : d.pay_many;
+    var op = document.getElementById('outPayback'); if(op) op.textContent = tpl.replace('{w}', weeks);
+  }
+
+  // Defense-in-depth: i18n strings are developer-controlled and only
+  // contain benign tags (<strong>, <br>, etc.), but we still strip any
+  // script tags, inline event handlers, and javascript: URIs before
+  // injecting — so a bad translation can never become an XSS hole.
+  function safeI18n(s){
+    var out = String(s);
+    // remove inline script blocks (tags and content)
+    out = out.replace(/<[s]cript[\s\S]*?<\/[s]cript\s*>/gi, '');
+    // remove any remaining dangerous standalone tags
+    out = out.replace(/<\/?\s*([s]cript|iframe|object|embed|link|meta)\b[^>]*>/gi, '');
+    // strip inline event-handler attributes (onclick=, onerror=, ...)
+    out = out.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    // neutralise javascript: and data: URIs
+    out = out.replace(/(javascript|data)\s*:/gi, '');
+    return out;
+  }
+
+  function applyLang(code){
+    if(!I18N[code]) code = 'en';
+    LANG = code;
+    var d = I18N[code];
+    document.documentElement.lang = code;
+    if(d._title) document.title = d._title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n'); if(d[k] != null) el.innerHTML = safeI18n(d[k]);
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-ph'); if(d[k] != null) el.setAttribute('placeholder', d[k]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-aria'); if(d[k] != null) el.setAttribute('aria-label', d[k]);
+    });
+    document.querySelectorAll('#langSwitch button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-setlang') === code);
+    });
+    store('vav_lang', code);
+    calc();
+  }
+
+  /* init language: saved pref → apply silently; otherwise show the chooser (English underneath) */
+  var saved = load('vav_lang');
+  if(SUPPORTED.indexOf(saved) >= 0){
+    applyLang(saved);
+  } else {
+    applyLang('en');
+  }
+
+  document.querySelectorAll('[data-setlang]').forEach(function(b){
+    b.addEventListener('click', function(){
+      applyLang(b.getAttribute('data-setlang'));
+    });
+  });
+
+  /* =================== NAPKIN CALCULATOR BINDINGS =================== */
+  (function(){
+    var c = document.getElementById('calcCheck'),
+        t = document.getElementById('calcTables');
+    if(c) c.addEventListener('input', calc);
+    if(t) t.addEventListener('input', calc);
+    calc(); /* initial paint */
+  })();
+
+  /* =================== DESIGNER CURSOR (inertia ink ring) =================== */
+  (function(){
+    var fine = window.matchMedia('(pointer:fine)').matches;
+    if(!fine) return;
+    var dot = document.createElement('div'); dot.className = 'cur-dot';
+    var ring = document.createElement('div'); ring.className = 'cur-ring';
+    document.body.appendChild(ring); document.body.appendChild(dot);
+    document.documentElement.classList.add('has-cur');
+    var mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
+    window.addEventListener('mousemove', function(e){
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+      var t = e.target.closest('a,button,input,details,summary,label,.range-wrap,input[type=range]');
+      ring.classList.toggle('hot', !!t);
+      var dark = e.target.closest('.hero,.process,.contact');
+      ring.classList.toggle('lite', !!dark);
+      dot.classList.toggle('lite', !!dark);
+    });
+    (function loop(){
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(loop);
+    })();
+    window.addEventListener('mousedown', function(){ ring.classList.add('down'); });
+    window.addEventListener('mouseup', function(){ ring.classList.remove('down'); });
+  })();
+
+  /* =================== SECURE FORM SUBMISSION =================== */
+  /* Two-channel form: user picks Telegram OR email.
+     Both buttons post to the same Cloudflare Worker with a `channel`
+     field. The Worker forwards to the requested channel only.
+     Bot token NEVER lives in this file — it stays in Worker env vars.
+     If the Worker is unreachable, the chosen button falls back to a
+     native action (open Telegram chat or mailto). */
+  (function(){
+    var form = document.getElementById('auditForm');
+    if(!form) return;
+
+    /* ---- CONFIG: replace with your Worker URL after deploy ----
+       NOTE: the default *.workers.dev URL is already allowed by the
+       page CSP (connect-src). If you switch to a CUSTOM domain for the
+       Worker, add that exact origin to the connect-src directive in the
+       Content-Security-Policy <meta> tag at the top of this file, or the
+       browser will block the request. */
+    var ENDPOINT = 'https://vavilon-form.khtimur629.workers.dev/';
+    var TG_HANDLE = 'https://t.me/VavilonCloud';
+    var MAIL_TO   = 'vaviloncompany@inbox.ru';
+    /* ---------------------------------------------------------- */
+
+    var fRest = document.getElementById('fRest'),
+        fName = document.getElementById('fName'),
+        fContact = document.getElementById('fContact'),
+        fEmail = document.getElementById('fEmail'),
+        btnTg = document.getElementById('sendTg'),
+        btnMail = document.getElementById('sendMail'),
+        statusEl = document.getElementById('formStatus');
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var lastSubmit = 0;
+    var COOLDOWN_MS = 20000;
+
+    function tr(en, de, fr, pl){
+      return ({en:en,de:de,fr:fr,pl:pl})[LANG] || en;
+    }
+    function setStatus(msg, kind){
+      statusEl.textContent = msg;
+      statusEl.className = 'form-status show form-status-' + kind;
+    }
+    function clearStatus(){ statusEl.className = 'form-status'; statusEl.textContent = ''; }
+    function markErr(el){ el.classList.add('err'); }
+    function clearErr(el){ el.classList.remove('err'); }
+
+    function values(channel){
+      return {
+        channel: channel,
+        business: fRest.value.trim(),
+        name: fName.value.trim(),
+        contact: fContact.value.trim(),
+        email: fEmail.value.trim(),
+        website: (form.querySelector('input[name=website]') || {}).value || '',
+        phonex: (form.querySelector('input[name=phonex]') || {}).value || '',
+        lang: LANG || 'en',
+        source: 'vavilon-restaurants',
+        ts: Date.now()
+      };
+    }
+
+    function validate(v, channel){
+      [fRest, fName, fContact, fEmail].forEach(clearErr);
+      if(v.business.length < 2 || v.business.length > 200){ markErr(fRest); return 'business'; }
+      if(v.name.length < 2 || v.name.length > 100){ markErr(fName); return 'name'; }
+      if(channel === 'email'){
+        if(!v.email){ markErr(fEmail); return 'need_email'; }
+        if(!EMAIL_RE.test(v.email)){ markErr(fEmail); return 'email_format'; }
+      } else {
+        if(!v.contact && !v.email){ markErr(fContact); markErr(fEmail); return 'need_contact'; }
+        if(v.email && !EMAIL_RE.test(v.email)){ markErr(fEmail); return 'email_format'; }
+      }
+      if(v.contact.length > 100){ markErr(fContact); return 'contact_long'; }
+      return null;
+    }
+
+    function buildText(v){
+      var L = ['Free audit request — Vavilon (restaurants)', ''];
+      L.push('Restaurant: ' + (v.business || '—'));
+      L.push('Name: ' + (v.name || '—'));
+      if(v.contact) L.push('Contact: ' + v.contact);
+      if(v.email) L.push('Email: ' + v.email);
+      return L.join('\n');
+    }
+
+    function fallbackTelegram(v){
+      var msg = buildText(v);
+      window.open(TG_HANDLE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    }
+    function fallbackEmail(v){
+      var subject = 'Free audit request — ' + (v.business || 'restaurant');
+      var body = 'Hi Vavilon,\n\nI\'d like a free audit.\n\n' + buildText(v).split('\n').slice(2).join('\n') + '\n\nThanks!';
+      window.location.href = 'mailto:' + MAIL_TO +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+    }
+
+    function send(channel){
+      clearStatus();
+
+      var now = Date.now();
+      if(now - lastSubmit < COOLDOWN_MS){
+        var secs = Math.ceil((COOLDOWN_MS - (now - lastSubmit))/1000);
+        setStatus(tr(
+          'Please wait '+secs+'s before sending again.',
+          'Bitte warten Sie noch '+secs+' s, bevor Sie erneut senden.',
+          'Patientez encore '+secs+' s avant de renvoyer.',
+          'Poczekaj jeszcze '+secs+' s przed ponownym wysłaniem.'
+        ), 'info');
+        return;
+      }
+
+      var v = values(channel);
+      var err = validate(v, channel);
+      if(err){
+        var map = {
+          business:     tr('Please fill in restaurant & city.','Bitte Restaurant &amp; Stadt ausfüllen.','Indiquez votre restaurant &amp; ville.','Wpisz restaurację i miasto.'),
+          name:         tr('Please add your name.','Bitte Ihren Namen eingeben.','Veuillez entrer votre nom.','Wpisz swoje imię.'),
+          need_email:   tr('Email is required for the email channel.','Für den E-Mail-Versand ist eine E-Mail erforderlich.','L\'email est requis pour ce canal.','Email jest wymagany dla tego kanału.'),
+          need_contact: tr('Add Telegram/phone or email — at least one.','Mindestens Telegram/Telefon oder E-Mail angeben.','Telegram/téléphone ou email — au moins un.','Podaj Telegram/telefon lub email — przynajmniej jedno.'),
+          email_format: tr('That email doesn\'t look right.','Diese E-Mail sieht nicht richtig aus.','Cet email ne paraît pas valide.','Ten email wygląda nieprawidłowo.'),
+          contact_long: tr('Contact field is too long.','Kontaktfeld ist zu lang.','Le champ contact est trop long.','Pole kontaktu jest za długie.')
+        };
+        setStatus(map[err] || tr('Please check the form.','Bitte prüfen Sie das Formular.','Veuillez vérifier le formulaire.','Sprawdź formularz.'), 'error');
+        return;
+      }
+
+      if(v.website || v.phonex){
+        setStatus(tr('Sent.','Gesendet.','Envoyé.','Wysłano.'), 'success');
+        return;
+      }
+
+      var btn = (channel === 'telegram') ? btnTg : btnMail;
+      var otherBtn = (channel === 'telegram') ? btnMail : btnTg;
+      btn.disabled = true; otherBtn.disabled = true;
+      var label = btn.querySelector('span');
+      var origLabel = label.textContent;
+      label.textContent = tr('Sending…','Senden…','Envoi…','Wysyłanie…');
+
+      var controller = new AbortController();
+      var timeout = setTimeout(function(){ controller.abort(); }, 12000);
+
+      fetch(ENDPOINT, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(v),
+        signal: controller.signal
+      })
+      .then(function(r){
+        clearTimeout(timeout);
+        if(!r.ok) throw new Error('http_'+r.status);
+        return r.json();
+      })
+      .then(function(data){
+        if(data && data.ok){
+          lastSubmit = Date.now();
+          if(channel === 'telegram'){
+            setStatus(tr(
+              "Sent to Telegram. We'll reply today.",
+              'An Telegram gesendet. Wir melden uns heute.',
+              'Envoyé sur Telegram. Réponse aujourd\'hui.',
+              'Wysłano na Telegram. Odpowiemy dzisiaj.'
+            ), 'success');
+          } else {
+            setStatus(tr(
+              "Sent by email. We'll reply today.",
+              'Per E-Mail gesendet. Wir melden uns heute.',
+              'Envoyé par email. Réponse aujourd\'hui.',
+              'Wysłano e-mailem. Odpowiemy dzisiaj.'
+            ), 'success');
+          }
+          form.reset();
+        } else {
+          throw new Error('server');
+        }
+      })
+      .catch(function(){
+        /* Worker unavailable → graceful fallback to native action */
+        if(channel === 'telegram'){
+          setStatus(tr(
+            'Opening Telegram with your request — just press send there.',
+            'Telegram wird geöffnet — dort einfach Senden drücken.',
+            'Ouverture de Telegram — il suffit d\'y appuyer sur Envoyer.',
+            'Otwieramy Telegram — wystarczy nacisnąć Wyślij.'
+          ), 'info');
+          try { fallbackTelegram(v); } catch(e){}
+        } else {
+          setStatus(tr(
+            'Opening your email app with the message pre-filled.',
+            'Wir öffnen Ihre E-Mail-App mit vorausgefüllter Nachricht.',
+            'Ouverture de votre messagerie avec un message pré-rempli.',
+            'Otwieramy aplikację pocztową z gotową wiadomością.'
+          ), 'info');
+          try { fallbackEmail(v); } catch(e){}
+        }
+      })
+      .then(function(){
+        btn.disabled = false; otherBtn.disabled = false;
+        label.textContent = origLabel;
+      });
+    }
+
+    btnTg.addEventListener('click', function(){ send('telegram'); });
+    btnMail.addEventListener('click', function(){ send('email'); });
+
+    [fRest, fName, fContact, fEmail].forEach(function(f){
+      f.addEventListener('input', function(){ if(f.value.trim()) clearErr(f); });
+    });
+  })();
+
+  /* =================== REVEALS + TICKET PRINT =================== */
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(reduce){
+      document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+      document.querySelectorAll('.t-line').forEach(function(el){ el.classList.add('in'); });
+      var r = document.getElementById('rail'); if(r) r.classList.add('printed');
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+    var rail = document.getElementById('rail');
+    if(rail){
+      var rio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            rail.classList.add('printed');
+            rail.querySelectorAll('.t-line').forEach(function(el){ el.classList.add('in'); });
+            rio.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      rio.observe(rail);
+    }
+  })();
+
+  /* =================== HEADER SCROLL + MOBILE BAR =================== */
+  (function(){
+    var header = document.getElementById('header'), bar = document.getElementById('mobilebar');
+    var hero = document.getElementById('top'), contact = document.getElementById('contact');
+    function onScroll(){
+      var y = window.scrollY || window.pageYOffset;
+      if(header) header.classList.toggle('scrolled', y > 12);
+      if(bar){
+        var pastHero = hero ? (y > hero.offsetHeight * 0.6) : (y > 500);
+        var inContact = false;
+        if(contact){ var r = contact.getBoundingClientRect(); inContact = r.top < innerHeight && r.bottom > 0; }
+        bar.classList.toggle('show', pastHero && !inContact);
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+})();
+</script>
+</body>
+</html>
